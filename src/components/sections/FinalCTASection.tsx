@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 
 const FinalCTASection = () => {
   return (
@@ -26,7 +27,7 @@ const FinalCTASection = () => {
                className="bg-primary text-secondary hover:bg-primary-dark shadow-xl group font-bold text-lg px-8 py-6"
             >
                JOIN THE #2004M00VE NOW
-              <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
           </div>
 

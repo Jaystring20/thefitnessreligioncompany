@@ -1,4 +1,5 @@
- import { XCircle, AlertTriangle } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { CancelCircleIcon, AlertCircleIcon } from '@hugeicons/core-free-icons';
 
 const ProblemSection = () => {
   const painPoints = [
@@ -54,7 +55,7 @@ const ProblemSection = () => {
                >
                  <div className="flex items-center gap-3 mb-3">
                    <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
-                     <XCircle className="w-5 h-5 text-destructive" />
+                      <HugeiconsIcon icon={CancelCircleIcon} size={20} className="text-destructive" />
                    </div>
                    <h4 className="font-display text-lg text-foreground">{point.title}</h4>
                  </div>
@@ -66,7 +67,7 @@ const ProblemSection = () => {
            {/* The Pattern */}
            <div className="mt-12 glass-light-card dark:glass-dark-card rounded-xl p-6 border-l-4 border-l-destructive animate-fade-in">
              <div className="flex items-start gap-4">
-               <AlertTriangle className="w-6 h-6 text-destructive shrink-0 mt-1" />
+                <HugeiconsIcon icon={AlertCircleIcon} size={24} className="text-destructive shrink-0 mt-1" />
                <div>
                  <p className="text-foreground font-semibold mb-2">The Pattern You Know Too Well</p>
                  <p className="text-muted-foreground">

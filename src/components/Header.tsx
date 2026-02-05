@@ -1,4 +1,4 @@
-import { Moon, Sun, Menu, X } from 'lucide-react';
+ import { Moon, Sun, List, X } from '@phosphor-icons/react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
@@ -68,12 +68,12 @@ const Header = () => {
              
             {/* Theme Toggle */}
             <Button variant="ghost" size="icon" onClick={toggleTheme} className="rounded-full" aria-label="Toggle theme">
-              {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+               {theme === 'light' ? <Moon size={20} weight="duotone" /> : <Sun size={20} weight="duotone" />}
             </Button>
 
             {/* Mobile Menu Toggle */}
             <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden rounded-full" aria-label="Toggle menu">
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+               {mobileMenuOpen ? <X size={20} weight="duotone" /> : <List size={20} weight="duotone" />}
             </Button>
           </div>
         </div>

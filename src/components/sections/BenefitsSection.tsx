@@ -1,34 +1,36 @@
- import { Award, Gift, Star, Trophy, Flame, Users } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { Award01Icon, GiftIcon, StarIcon, AwardIcon, FireIcon, UserGroupIcon } from '@hugeicons/core-free-icons';
+ import type { IconSvgElement } from '@hugeicons/react';
 
 const BenefitsSection = () => {
   const benefits = [
     {
-       icon: Award,
+       icon: Award01Icon,
        title: "Become A 2004 Ambassador",
        description: "Official digital certificate, physical event lanyard, and public recognition as someone who doesn't quit."
     },
     {
-       icon: Gift,
+       icon: GiftIcon,
        title: "Exclusive Prizes",
        description: "Gym memberships, smoothie vouchers, wearable tech, and cash prizes for top performers."
     },
     {
-       icon: Star,
+       icon: StarIcon,
        title: "VIP Event Access",
        description: "Priority entry, front-row positioning, and recognition on stage at the April 4th Experience."
     },
     {
-       icon: Trophy,
+       icon: AwardIcon,
        title: "Leaderboard Recognition",
        description: "Top performers get featured across all social media channels. You become living proof."
     },
     {
-       icon: Flame,
+       icon: FireIcon,
        title: "Streak Insurance",
        description: "Missed a day? Invite two people, and your streak gets saved. Discipline isn't perfection—it's persistence."
     },
     {
-       icon: Users,
+       icon: UserGroupIcon,
        title: "Tribe Connection",
        description: "People who check on you when you don't post. People who celebrate your streaks. A real community."
     }
@@ -44,7 +46,7 @@ const BenefitsSection = () => {
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary-dark dark:text-secondary font-semibold text-sm mb-6">
-             <Gift className="w-4 h-4" />
+              <HugeiconsIcon icon={GiftIcon} size={16} />
              <span>Complete 20 of 30 Days</span>
            </div>
            <h2 className="mb-4">Your Consistency Doesn't Just Pay Off. It Transforms Who You Are.</h2>
@@ -62,7 +64,7 @@ const BenefitsSection = () => {
                style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
             >
                <div className="w-14 h-14 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-all duration-300">
-                 <benefit.icon className="w-7 h-7 text-secondary group-hover:scale-110 transition-transform duration-300" />
+                  <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={28} className="text-secondary group-hover:scale-110 transition-transform duration-300" />
               </div>
                <h4 className="text-lg font-display text-card-foreground mb-2 group-hover:text-secondary transition-colors duration-300 normal-case">
                 {benefit.title}

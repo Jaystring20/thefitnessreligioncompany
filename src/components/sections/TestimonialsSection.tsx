@@ -1,4 +1,5 @@
-import { Quote, Star } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { QuoteDownIcon, StarIcon } from '@hugeicons/core-free-icons';
 
 const TestimonialsSection = () => {
   const testimonials = [
@@ -41,7 +42,7 @@ const TestimonialsSection = () => {
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto">
            <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-4 py-2 mb-6 animate-fade-in">
-            <Star className="w-4 h-4 text-secondary fill-secondary" />
+             <HugeiconsIcon icon={StarIcon} size={16} className="text-secondary" />
              <span className="text-sm font-semibold">Real Transformation Stories</span>
           </div>
            <h2 className="mb-4 animate-slide-up">Real People. Real Transformation. Real Nigeria.</h2>
@@ -60,7 +61,7 @@ const TestimonialsSection = () => {
             >
               {/* Quote Icon */}
                <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                 <Quote className="w-6 h-6 text-secondary" />
+                  <HugeiconsIcon icon={QuoteDownIcon} size={24} className="text-secondary" />
               </div>
 
               {/* Type Badge */}
