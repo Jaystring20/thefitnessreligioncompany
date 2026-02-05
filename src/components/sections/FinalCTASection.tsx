@@ -5,50 +5,34 @@ const FinalCTASection = () => {
   return (
     <section className="relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 hero-gradient opacity-90"></div>
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjEiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div>
+       <div className="absolute inset-0 bg-secondary"></div>
+       <div className="absolute inset-0 blueprint-grid opacity-10"></div>
       
       <div className="section-container relative">
-        <div className="max-w-4xl mx-auto text-center space-y-8 text-white">
-          {/* Logo */}
-          <div className="flex justify-center mb-6">
-            <div className="grid grid-cols-2 gap-2 w-16 h-16">
-              <div className="rounded-md bg-white/90"></div>
-              <div className="rounded-md bg-secondary"></div>
-              <div className="rounded-md bg-secondary"></div>
-              <div className="rounded-md bg-white/90"></div>
-            </div>
-          </div>
+         <div className="max-w-4xl mx-auto text-center space-y-8 text-primary">
+           {/* Big Number */}
+           <p className="font-display text-8xl md:text-9xl">2004</p>
 
-          <h2 className="text-white">Ready to Design With Clarity?</h2>
+           <h2 className="text-primary normal-case">Your Legacy Starts With 2004. But It Doesn't End There.</h2>
           
-          <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
-            Start with a quick style assessment and a focused consultation, then let us guide 
-            you toward a space that finally feels intentional.
+           <p className="text-xl text-primary/80 max-w-2xl mx-auto leading-relaxed">
+             Join 10,000+ Nigerians building discipline, community, and resilience—one step, one second, one rep at a time. The challenge starts now. Will you move?
           </p>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
             <Button 
               size="lg" 
-              className="bg-white text-primary hover:bg-white/90 shadow-xl group font-semibold"
+               className="bg-primary text-secondary hover:bg-primary-dark shadow-xl group font-bold text-lg px-8 py-6"
             >
-              Take the Free Style Assessment
+               JOIN THE #2004M00VE NOW
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-primary"
-            >
-              Book a Consultation Now
             </Button>
           </div>
 
-          {/* Contact Info */}
-          <div className="pt-12 text-white/80 text-sm space-y-2">
-            <p>🇳🇬 Serving clients across Nigeria</p>
-            <p>📧 hello@innerspaceinteriors.com • 📱 +234 XXX XXX XXXX</p>
+           {/* Proverb */}
+           <div className="pt-8 text-primary/70 text-sm">
+             <p className="italic">"Ara kíkú ni ìpìlẹ̀ ọrọ̀" — A strong body is the foundation of wealth</p>
           </div>
         </div>
       </div>

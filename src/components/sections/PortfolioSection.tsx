@@ -1,102 +1,77 @@
-import { ArrowUpRight } from 'lucide-react';
-import officeImg from '@/assets/portfolio-office.jpg';
-import exteriorImg from '@/assets/portfolio-exterior.jpg';
-import gymImg from '@/assets/portfolio-gym.jpg';
-import salonImg from '@/assets/portfolio-salon.jpg';
+ import { Calendar, MapPin, Trophy, Music, Dumbbell, Medal } from 'lucide-react';
+ import { Button } from '@/components/ui/button';
 
-const PortfolioSection = () => {
-  const projects = [
+ const EventSection = () => {
+   const features = [
     {
-      title: "Office & Conference Room Interiors",
-      description: "Executive spaces designed for productivity and professionalism",
-      image: officeImg,
-      tags: ["Corporate", "Modern"]
+       icon: Trophy,
+       title: "20K 4 GLORY MARATHON",
+       description: "Run it. Jog it. Walk it. Finish it. For glory, endurance, and prizes."
     },
     {
-      title: "Exterior Wall Painting",
-      description: "Bold, artistic finishes that transform building facades",
-      image: exteriorImg,
-      tags: ["Decorative", "Artistic"]
+       icon: Dumbbell,
+       title: "HYDROX 2004SECS BOOTCAMP",
+       description: "Elite 25-person rotations every 33 minutes. E go hot. E go sweet."
     },
     {
-      title: "Gym & Home Cinema Spaces",
-      description: "Functional luxury for entertainment and wellness",
-      image: gymImg,
-      tags: ["Luxury", "Functional"]
+       icon: Music,
+       title: "THE VIBE VILLAGE",
+       description: "Food, smoothies, music, TikTok challenges, and masterclasses."
     },
     {
-      title: "Salon & Beauty Interiors",
-      description: "Stylish, welcoming environments for beauty businesses",
-      image: salonImg,
-      tags: ["Commercial", "Chic"]
+       icon: Medal,
+       title: "REDEMPTION PAVILION",
+       description: "Exchange your digital certificate for your physical Ambassador lanyard."
     }
   ];
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Background Orbs */}
-      <div className="hero-orb hero-orb-mustard w-[350px] h-[350px] -top-20 -right-20 opacity-30"></div>
-      <div className="hero-orb hero-orb-teal w-[300px] h-[300px] bottom-0 -left-20 opacity-25"></div>
+     <section id="event" className="relative overflow-hidden bg-primary text-primary-foreground">
+       {/* Background */}
+       <div className="absolute inset-0 blueprint-grid opacity-20"></div>
       
       <div className="section-container relative z-10">
-        <div className="section-header max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 glass-light dark:glass-dark-card rounded-full px-4 py-2 mb-6 animate-fade-in">
-            <span className="text-sm font-medium text-foreground/80">Our Work</span>
+         <div className="section-header max-w-3xl mx-auto text-center">
+           <div className="inline-flex items-center gap-2 bg-secondary text-primary rounded-full px-4 py-2 mb-6 animate-fade-in">
+             <Calendar className="w-4 h-4" />
+             <span className="text-sm font-semibold">APRIL 4TH, 2026</span>
           </div>
-          <h2 className="mb-4 animate-slide-up">See What's Possible for Your Space</h2>
-          <p className="text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            From homes to offices, salons to gyms—explore our portfolio of intentional, beautiful interiors.
+           <h2 className="mb-4 animate-slide-up text-primary-foreground">The 2004 M00VE Experience</h2>
+           <p className="text-lg text-primary-foreground/80 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+             After 30 days of discipline, we celebrate like only Nigerians can. 10,000+ strong.
           </p>
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {projects.map((project, index) => (
+         {/* Event Features Grid */}
+         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
+           {features.map((feature, index) => (
             <div 
               key={index}
-              className={`group glass-light-card dark:glass-dark-card rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-strong opacity-0 animate-slide-up`}
+               className="bg-primary-light/20 backdrop-blur rounded-xl p-6 text-center animate-slide-up hover:-translate-y-1 transition-transform"
               style={{ animationDelay: `${0.1 * (index + 1)}s`, animationFillMode: 'forwards' }}
             >
-              {/* Image */}
-              <div className="relative aspect-[3/2] overflow-hidden m-2 rounded-xl">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
-                {/* Hover Icon */}
-                <div className="absolute bottom-4 right-4 w-10 h-10 rounded-full glass-light dark:glass-dark flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-                  <ArrowUpRight className="w-5 h-5 text-primary" />
-                </div>
+               <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-4">
+                 <feature.icon className="w-6 h-6 text-secondary" />
               </div>
-
-              {/* Content */}
-              <div className="p-6 space-y-3">
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIndex) => (
-                    <span 
-                      key={tagIndex}
-                      className="px-3 py-1 text-xs font-semibold rounded-full bg-primary/10 dark:bg-primary/20 text-primary border border-primary/20 dark:border-primary/30"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h4 className="text-xl font-display font-bold text-card-foreground group-hover:text-primary transition-colors duration-300">
-                  {project.title}
-                </h4>
-                <p className="text-muted-foreground">
-                  {project.description}
-                </p>
-              </div>
+               <h4 className="font-display text-lg mb-2">{feature.title}</h4>
+               <p className="text-primary-foreground/70 text-sm">{feature.description}</p>
             </div>
           ))}
         </div>
+
+         {/* Event Details */}
+         <div className="text-center space-y-4">
+           <div className="flex flex-wrap justify-center gap-6 text-sm text-primary-foreground/80">
+             <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-secondary" /> Lagos, Nigeria</span>
+             <span>🎟️ FREE for 2004 Ambassadors | ₦2,000 general</span>
+           </div>
+           <Button size="lg" className="bg-secondary hover:bg-secondary-dark text-primary font-bold mt-6">
+             REGISTER FOR APRIL 4TH
+           </Button>
+         </div>
       </div>
     </section>
   );
 };
 
-export default PortfolioSection;
+ export default EventSection;

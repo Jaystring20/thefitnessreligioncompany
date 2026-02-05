@@ -2,7 +2,6 @@ import { Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
-import logo from '@/assets/logo.png';
 const Header = () => {
   const {
     theme,
@@ -13,14 +12,14 @@ const Header = () => {
     label: 'Home',
     href: '#home'
   }, {
-    label: 'How It Works',
+     label: 'How It Works',
     href: '#how-it-works'
   }, {
-    label: 'Portfolio',
-    href: '#portfolio'
+     label: 'Rewards',
+     href: '#rewards'
   }, {
-    label: 'About',
-    href: '#about'
+     label: 'Event',
+     href: '#event'
   }, {
     label: 'Testimonials',
     href: '#testimonials'
@@ -42,9 +41,15 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-3">
-            <img src={logo} alt="Innerspace Logo" className="h-14 w-14" />
-            <span className="font-display font-bold text-xl tracking-tight">INNER SPACE</span>
+           <div className="flex items-center gap-2">
+             <span className="font-display text-2xl tracking-tight">
+               <span className="text-foreground">20</span>
+               <span className="text-secondary">0</span>
+               <span className="text-secondary">4</span>
+               <span className="text-foreground ml-1">M</span>
+               <span className="text-secondary">00</span>
+               <span className="text-foreground">VE</span>
+             </span>
           </div>
 
           {/* Desktop Navigation */}
@@ -55,7 +60,12 @@ const Header = () => {
           </nav>
 
           {/* Right Side Actions */}
-          <div className="flex items-center gap-2">
+           <div className="flex items-center gap-3">
+             {/* Join CTA */}
+             <Button size="sm" className="hidden sm:flex bg-secondary hover:bg-secondary-dark text-primary font-semibold">
+               Join Now
+             </Button>
+             
             {/* Theme Toggle */}
             <Button variant="ghost" size="icon" onClick={toggleTheme} className="rounded-full" aria-label="Toggle theme">
               {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
@@ -74,6 +84,9 @@ const Header = () => {
               {navItems.map(item => <button key={item.href} onClick={() => scrollToSection(item.href)} className="text-left px-4 py-2 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors">
                   {item.label}
                 </button>)}
+               <Button className="mx-4 mt-2 bg-secondary hover:bg-secondary-dark text-primary font-semibold">
+                 Join Now
+               </Button>
             </div>
           </nav>}
       </div>

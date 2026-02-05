@@ -1,51 +1,55 @@
-import { Target, Users, Clock, Heart, Lightbulb, Shield } from 'lucide-react';
+ import { Award, Gift, Star, Trophy, Flame, Users } from 'lucide-react';
 
 const BenefitsSection = () => {
   const benefits = [
     {
-      icon: Target,
-      title: "Clarity Instead of Confusion",
-      description: "No more guessing or random Pinterest screenshots. Get clear, guided design directions."
+       icon: Award,
+       title: "Become A 2004 Ambassador",
+       description: "Official digital certificate, physical event lanyard, and public recognition as someone who doesn't quit."
     },
     {
-      icon: Heart,
-      title: "Intentional, Aligned Decisions",
-      description: "Every choice reflects your personality, lifestyle, and vision—not just trends."
+       icon: Gift,
+       title: "Exclusive Prizes",
+       description: "Gym memberships, smoothie vouchers, wearable tech, and cash prizes for top performers."
     },
     {
-      icon: Users,
-      title: "Professional Support",
-      description: "Work with an experienced design team that understands Nigerian spaces and style."
+       icon: Star,
+       title: "VIP Event Access",
+       description: "Priority entry, front-row positioning, and recognition on stage at the April 4th Experience."
     },
     {
-      icon: Clock,
-      title: "Time and Energy Saved",
-      description: "Skip the stress of coordinating with multiple artisans. We handle the complexity."
+       icon: Trophy,
+       title: "Leaderboard Recognition",
+       description: "Top performers get featured across all social media channels. You become living proof."
     },
     {
-      icon: Lightbulb,
-      title: "Spaces That Truly Reflect You",
-      description: "Move beyond 'almost right' to interiors that genuinely feel like yours."
+       icon: Flame,
+       title: "Streak Insurance",
+       description: "Missed a day? Invite two people, and your streak gets saved. Discipline isn't perfection—it's persistence."
     },
     {
-      icon: Shield,
-      title: "Risk-Free Process",
-      description: "See directions before committing. Make informed decisions with confidence."
+       icon: Users,
+       title: "Tribe Connection",
+       description: "People who check on you when you don't post. People who celebrate your streaks. A real community."
     }
   ];
 
   return (
-    <section className="relative bg-gradient-to-b from-background to-muted/30 overflow-hidden">
+     <section id="rewards" className="relative bg-gradient-to-b from-background to-muted/30 overflow-hidden">
       {/* Background orbs */}
-      <div className="hero-orb hero-orb-mustard w-64 h-64 -top-32 -left-32 opacity-20" />
-      <div className="hero-orb hero-orb-teal w-80 h-80 top-1/2 -right-40 opacity-15" />
-      <div className="hero-orb hero-orb-mustard w-48 h-48 bottom-10 left-1/3 opacity-20" />
+       <div className="hero-orb hero-orb-lime w-64 h-64 -top-32 -left-32 opacity-20" />
+       <div className="hero-orb hero-orb-coral w-80 h-80 top-1/2 -right-40 opacity-15" />
+       <div className="hero-orb hero-orb-navy w-48 h-48 bottom-10 left-1/3 opacity-20" />
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-          <h2 className="mb-4">Why People Choose Innerspace</h2>
+           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary-dark dark:text-secondary font-semibold text-sm mb-6">
+             <Gift className="w-4 h-4" />
+             <span>Complete 20 of 30 Days</span>
+           </div>
+           <h2 className="mb-4">Your Consistency Doesn't Just Pay Off. It Transforms Who You Are.</h2>
           <p className="text-lg text-muted-foreground">
-            More than just decoration—we help you create spaces that support how you live, work, and thrive.
+             "Ọmọ tí a kò bá kọ́, ilẹ̀ á kọ́ ọ́" — The child not corrected by people will be corrected by the earth (Yoruba)
           </p>
         </div>
 
@@ -54,12 +58,13 @@ const BenefitsSection = () => {
           {benefits.map((benefit, index) => (
             <div 
               key={index}
-              className={`group glass-light-card dark:glass-dark-card rounded-2xl p-6 border border-border/50 hover:border-primary/30 shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-2 animate-slide-up animate-stagger-${(index % 3) + 1}`}
+               className="group glass-light-card dark:glass-dark-card rounded-2xl p-6 border border-border/50 hover:border-secondary/30 shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-2 animate-slide-up"
+               style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
             >
-              <div className="w-14 h-14 rounded-xl glass-light dark:glass-dark border border-primary/20 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:border-primary/40 transition-all duration-300">
-                <benefit.icon className="w-7 h-7 text-primary group-hover:scale-110 transition-transform duration-300" />
+               <div className="w-14 h-14 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-all duration-300">
+                 <benefit.icon className="w-7 h-7 text-secondary group-hover:scale-110 transition-transform duration-300" />
               </div>
-              <h4 className="text-lg font-display font-bold text-card-foreground mb-2 group-hover:text-primary transition-colors duration-300">
+               <h4 className="text-lg font-display text-card-foreground mb-2 group-hover:text-secondary transition-colors duration-300 normal-case">
                 {benefit.title}
               </h4>
               <p className="text-muted-foreground text-sm leading-relaxed">

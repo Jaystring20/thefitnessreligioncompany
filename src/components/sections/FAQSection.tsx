@@ -8,28 +8,24 @@ import {
 const FAQSection = () => {
   const faqs = [
     {
-      question: "How does a virtual consultation work?",
-      answer: "Our virtual consultation is simple: you fill out an online form sharing details about your space, upload photos, and tell us your budget and goals. Our team reviews everything and connects with you to discuss design directions. It's flexible, fits your schedule, and gives us everything we need to guide you effectively."
+       question: "Do I need a gym membership?",
+       answer: "Not at all. You can do 2004 steps (walk anywhere), 2004 seconds (home workout, dancing, or cycling), or complete the 2004 reps Legacy Target across the 30 days (gym optional)."
     },
     {
-      question: "Do you only work in Lagos?",
-      answer: "No! While we're based in Lagos, we support clients across Nigeria. Our tech-enabled process allows us to work with you remotely through virtual consultations, and we coordinate with trusted local artisans for on-site work when needed."
+       question: "What if I miss a day?",
+       answer: "Use Streak Insurance. Invite two people, and your streak gets saved. Life dey happen. We've built resilience into the system."
     },
     {
-      question: "Is the Style Assessment free?",
-      answer: "Yes, the Style Assessment is completely free! It's a quick quiz designed to help you discover your design personality and give you clarity on your preferences. There's no obligation—just valuable insight into what style resonates with you."
+       question: "Is this really free?",
+       answer: "Yes. The 30-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete 20+ days)."
     },
     {
-      question: "Can you handle full interiors or only wall painting?",
-      answer: "We do both! Our expertise ranges from decorative wall painting and finishes to complete interior transformations. Whether you need a feature wall, a full office redesign, or anything in between, we tailor our services to your specific needs."
+       question: "How do I track my progress?",
+       answer: "Submit daily proof via our WhatsApp Channel. We track your streak and update the leaderboard so you can see your progress and compete for top positions."
     },
     {
-      question: "What kind of budget do I need?",
-      answer: "Budgets vary based on scope, space size, and materials. During consultation, we discuss your budget openly and create design directions that align with what you're comfortable spending. We're committed to delivering intentional, beautiful results regardless of budget level."
-    },
-    {
-      question: "What spaces do you design for?",
-      answer: "We work on a wide range of spaces: residential homes (living rooms, bedrooms, kitchens), corporate offices and conference rooms, salons and beauty studios, gyms, home cinemas, mini bars, and more. If it's a space that matters to you, we can help design it."
+       question: "What if I'm a complete beginner?",
+       answer: "Perfect. 2004 is designed for every level. Start with 2004 steps—just a 20-minute walk. That's it. Small small, we go build am together."
     }
   ];
 
@@ -41,9 +37,9 @@ const FAQSection = () => {
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-          <h2 className="mb-4">Frequently Asked Questions</h2>
+           <h2 className="mb-4 normal-case">Frequently Asked Questions</h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about working with Innerspace.
+             Everything you need to know about the #2004M00VE challenge.
           </p>
         </div>
 
