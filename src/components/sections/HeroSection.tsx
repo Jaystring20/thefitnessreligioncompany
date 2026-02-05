@@ -1,4 +1,5 @@
- import { ArrowRight, Zap, Footprints, Timer, Dumbbell } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { ArrowRight02Icon, FlashIcon, BodyPartMuscleIcon, Timer02Icon, Dumbbell01Icon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
 
 const HeroSection = () => {
@@ -18,7 +19,7 @@ const HeroSection = () => {
            <div className="space-y-8">
             {/* Badge */}
              <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-4 py-2 animate-fade-in">
-               <Zap className="w-4 h-4" />
+                <HugeiconsIcon icon={FlashIcon} size={16} />
                <span className="text-sm font-semibold tracking-wide">THE 2004 M00VE EXPERIENCE</span>
             </div>
             
@@ -36,17 +37,17 @@ const HeroSection = () => {
              {/* 2004 Principle Cards */}
              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
                <div className="glass-light-card dark:glass-dark-card rounded-xl p-5 text-center animate-slide-up" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
-                 <Footprints className="w-8 h-8 text-secondary mx-auto mb-2" />
+                  <HugeiconsIcon icon={BodyPartMuscleIcon} size={32} className="text-secondary mx-auto mb-2" />
                  <p className="font-display text-2xl text-foreground">2004 STEPS</p>
                  <p className="text-sm text-muted-foreground">For walkers & runners</p>
                </div>
                <div className="glass-light-card dark:glass-dark-card rounded-xl p-5 text-center animate-slide-up" style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}>
-                 <Timer className="w-8 h-8 text-secondary mx-auto mb-2" />
+                  <HugeiconsIcon icon={Timer02Icon} size={32} className="text-secondary mx-auto mb-2" />
                  <p className="font-display text-2xl text-foreground">2004 SECONDS</p>
                  <p className="text-sm text-muted-foreground">For home workouts</p>
                </div>
                <div className="glass-light-card dark:glass-dark-card rounded-xl p-5 text-center animate-slide-up" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
-                 <Dumbbell className="w-8 h-8 text-secondary mx-auto mb-2" />
+                  <HugeiconsIcon icon={Dumbbell01Icon} size={32} className="text-secondary mx-auto mb-2" />
                  <p className="font-display text-2xl text-foreground">2004 REPS</p>
                  <p className="text-sm text-muted-foreground">For gym enthusiasts</p>
                </div>
@@ -64,7 +65,7 @@ const HeroSection = () => {
                <Button size="lg" className="bg-secondary hover:bg-secondary-dark text-primary font-bold group relative overflow-hidden text-lg px-8 py-6">
                 <span className="relative z-10 flex items-center">
                    JOIN THE #2004M00VE NOW
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                   <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-1" />
                 </span>
               </Button>
                <Button size="lg" variant="outline" className="border-2 border-foreground/20 hover:border-secondary hover:text-secondary transition-all duration-300 text-lg px-8 py-6">

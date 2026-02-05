@@ -1,5 +1,7 @@
  import { Button } from '@/components/ui/button';
- import { ArrowRight, CheckCircle, Camera, Users, Send } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { ArrowRight02Icon, CheckmarkCircle01Icon, Camera01Icon, UserGroupIcon, SentIcon } from '@hugeicons/core-free-icons';
+ import type { IconSvgElement } from '@hugeicons/react';
 
 const HowItWorksSection = () => {
   const steps = [
@@ -7,28 +9,28 @@ const HowItWorksSection = () => {
        number: "01",
        title: "DO",
        description: "Complete your daily 2004—whether steps, seconds, or your daily share of the 2004-rep Legacy Target. This is your non-negotiable. Your daily promise to yourself.",
-       icon: CheckCircle,
+       icon: CheckmarkCircle01Icon,
        color: "secondary"
     },
     {
       number: "02",
        title: "POST (Drop Your Receipt)",
        description: "Share a screenshot or 7–15 second video on Instagram, TikTok, or Facebook. Use #2004M00VE and tag @fitnessreligion. When you post am, you don put mouth for public.",
-       icon: Camera,
+       icon: Camera01Icon,
       color: "secondary"
     },
     {
       number: "03",
        title: "TAG",
        description: "Nominate two friends to join the movement. Keep it growing. Because there's strength in numbers—igwe bu ike—and the more people who join, the stronger the tribe becomes.",
-       icon: Users,
+       icon: UserGroupIcon,
        color: "secondary"
      },
      {
        number: "04",
        title: "VALIDATE",
        description: "Submit your proof via our WhatsApp Channel. We track your streak, update the leaderboard, and keep your progress on record. Your consistency counts.",
-       icon: Send,
+       icon: SentIcon,
        color: "secondary"
     }
   ];
@@ -67,7 +69,7 @@ const HowItWorksSection = () => {
                  
                  {/* Icon */}
                  <div className="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                   <step.icon className="w-6 h-6 text-secondary" />
+                    <HugeiconsIcon icon={step.icon as IconSvgElement} size={24} className="text-secondary" />
                 </div>
                  
                  {/* Content */}
@@ -82,7 +84,7 @@ const HowItWorksSection = () => {
          <div className="text-center mt-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
            <Button size="lg" className="bg-secondary hover:bg-secondary-dark text-primary font-bold group">
              JOIN THE WHATSAPP CHANNEL
-            <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+             <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>
       </div>

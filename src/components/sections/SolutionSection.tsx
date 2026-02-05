@@ -1,19 +1,21 @@
- import { CheckCircle2, Zap, Target, Users, Flame } from 'lucide-react';
+ import { HugeiconsIcon } from '@hugeicons/react';
+ import { FlashIcon, Target01Icon, UserGroupIcon, FireIcon } from '@hugeicons/core-free-icons';
+ import type { IconSvgElement } from '@hugeicons/react';
 
 const SolutionSection = () => {
   const benefits = [
      {
-       icon: Target,
+       icon: Target01Icon,
        title: "2004 Is The Floor, Not The Ceiling",
        description: "We don't position 2004 as the maximum. We position it as the minimum. Do your 2004—anything extra is your personal bonus."
      },
      {
-       icon: Users,
+       icon: UserGroupIcon,
        title: "Built For Community",
        description: "When you're grinding solo, e hard to maintain. We need our people. The #2004M00VE tribe keeps you accountable."
      },
      {
-       icon: Flame,
+       icon: FireIcon,
        title: "Purpose Beyond Appearance",
        description: "You need a reason bigger than your reflection. You need a reason connected to your legacy."
      }
@@ -28,7 +30,7 @@ const SolutionSection = () => {
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary-dark dark:text-secondary font-semibold text-sm mb-6">
-             <Zap className="w-4 h-4" />
+              <HugeiconsIcon icon={FlashIcon} size={16} />
              <span>The Birth of 2004</span>
           </div>
            <h2 className="mb-4 normal-case">
@@ -62,7 +64,7 @@ const SolutionSection = () => {
                style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
              >
                <div className="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4">
-                 <benefit.icon className="w-6 h-6 text-secondary" />
+                  <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={24} className="text-secondary" />
                </div>
                <h4 className="font-display text-lg text-foreground mb-2 normal-case">{benefit.title}</h4>
                <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
