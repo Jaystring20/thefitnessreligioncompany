@@ -368,4 +368,283 @@
    .smooth-scroll {
      scroll-behavior: smooth;
    }
+   
+   /* ===== NOSTALGIC DESIGN ELEMENTS ===== */
+   
+   /* Blueprint Frame with Corner Accents */
+   .blueprint-frame {
+     position: relative;
+   }
+   
+   .blueprint-frame::before,
+   .blueprint-frame::after {
+     content: '';
+     position: absolute;
+     width: 40px;
+     height: 40px;
+     pointer-events: none;
+   }
+   
+   .blueprint-frame::before {
+     top: -8px;
+     left: -8px;
+     border-top: 3px solid hsl(16 100% 55%);
+     border-left: 3px solid hsl(16 100% 55%);
+   }
+   
+   .blueprint-frame::after {
+     bottom: -8px;
+     right: -8px;
+     border-bottom: 3px solid hsl(16 100% 55%);
+     border-right: 3px solid hsl(16 100% 55%);
+   }
+   
+   /* Individual Corner Bracket Classes */
+   .blueprint-corner-tl {
+     position: relative;
+   }
+   
+   .blueprint-corner-tl::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 32px;
+     height: 32px;
+     border-top: 3px solid hsl(16 100% 55%);
+     border-left: 3px solid hsl(16 100% 55%);
+     pointer-events: none;
+   }
+   
+   .blueprint-corner-tr {
+     position: relative;
+   }
+   
+   .blueprint-corner-tr::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     right: 0;
+     width: 32px;
+     height: 32px;
+     border-top: 3px solid hsl(16 100% 55%);
+     border-right: 3px solid hsl(16 100% 55%);
+     pointer-events: none;
+   }
+   
+   .blueprint-corner-bl {
+     position: relative;
+   }
+   
+   .blueprint-corner-bl::before {
+     content: '';
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 32px;
+     height: 32px;
+     border-bottom: 3px solid hsl(16 100% 55%);
+     border-left: 3px solid hsl(16 100% 55%);
+     pointer-events: none;
+   }
+   
+   .blueprint-corner-br {
+     position: relative;
+   }
+   
+   .blueprint-corner-br::before {
+     content: '';
+     position: absolute;
+     bottom: 0;
+     right: 0;
+     width: 32px;
+     height: 32px;
+     border-bottom: 3px solid hsl(16 100% 55%);
+     border-right: 3px solid hsl(16 100% 55%);
+     pointer-events: none;
+   }
+   
+   /* Athlete Photo Effects (B&W + Motion) */
+   .athlete-photo {
+     filter: grayscale(100%) contrast(1.1);
+     transition: filter 0.5s ease;
+   }
+   
+   .athlete-photo:hover {
+     filter: grayscale(0%) contrast(1);
+   }
+   
+   .athlete-photo-container {
+     position: relative;
+     overflow: hidden;
+   }
+   
+   .athlete-photo-container::before {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(
+       135deg,
+       transparent 60%,
+       hsl(100 70% 45% / 0.15) 100%
+     );
+     pointer-events: none;
+     z-index: 1;
+   }
+   
+   /* Motion Blur Effect on Edges */
+   .motion-blur-edge {
+     position: relative;
+   }
+   
+   .motion-blur-edge::after {
+     content: '';
+     position: absolute;
+     top: 0;
+     right: -20px;
+     width: 40px;
+     height: 100%;
+     background: linear-gradient(90deg, transparent, hsl(var(--background)));
+     filter: blur(8px);
+     pointer-events: none;
+   }
+   
+   /* Section Divider Blueprint Style */
+   .section-divider-blueprint {
+     position: relative;
+     height: 1px;
+     background: linear-gradient(
+       90deg,
+       transparent 0%,
+       hsl(222 47% 20% / 0.2) 20%,
+       hsl(222 47% 20% / 0.2) 80%,
+       transparent 100%
+     );
+   }
+   
+   .section-divider-blueprint::before,
+   .section-divider-blueprint::after {
+     content: '';
+     position: absolute;
+     top: -4px;
+     width: 8px;
+     height: 8px;
+     border: 1px solid hsl(222 47% 20% / 0.3);
+     transform: rotate(45deg);
+   }
+   
+   .section-divider-blueprint::before {
+     left: 20%;
+   }
+   
+   .section-divider-blueprint::after {
+     right: 20%;
+   }
+   
+   .dark .section-divider-blueprint {
+     background: linear-gradient(
+       90deg,
+       transparent 0%,
+       hsl(100 70% 50% / 0.2) 20%,
+       hsl(100 70% 50% / 0.2) 80%,
+       transparent 100%
+     );
+   }
+   
+   .dark .section-divider-blueprint::before,
+   .dark .section-divider-blueprint::after {
+     border-color: hsl(100 70% 50% / 0.3);
+   }
+   
+   /* Partner Logo Styles */
+   .partner-logo {
+     filter: grayscale(100%) opacity(0.7);
+     transition: all 0.4s ease;
+   }
+   
+   .partner-logo:hover {
+     filter: grayscale(0%) opacity(1);
+     transform: scale(1.05);
+   }
+   
+   /* Geometric Accent Shapes */
+   .geometric-accent-lime {
+     position: absolute;
+     background: hsl(100 70% 45% / 0.1);
+     border-radius: 4px;
+     pointer-events: none;
+   }
+   
+   .geometric-accent-coral {
+     position: absolute;
+     background: hsl(16 100% 55% / 0.1);
+     border-radius: 4px;
+     pointer-events: none;
+   }
+   
+   /* Wireframe Overlay for Architectural Elements */
+   .wireframe-overlay {
+     position: absolute;
+     pointer-events: none;
+     opacity: 0.15;
+   }
+   
+   .wireframe-line {
+     stroke: hsl(222 47% 20%);
+     stroke-width: 1;
+     fill: none;
+   }
+   
+   .dark .wireframe-line {
+     stroke: hsl(100 70% 50%);
+   }
+   
+   /* Dense Blueprint Grid Variant */
+   .blueprint-grid-dense {
+     background-image: 
+       linear-gradient(hsl(222 47% 20% / 0.08) 1px, transparent 1px),
+       linear-gradient(90deg, hsl(222 47% 20% / 0.08) 1px, transparent 1px),
+       linear-gradient(hsl(222 47% 20% / 0.04) 1px, transparent 1px),
+       linear-gradient(90deg, hsl(222 47% 20% / 0.04) 1px, transparent 1px);
+     background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+   }
+   
+   .dark .blueprint-grid-dense {
+     background-image: 
+       linear-gradient(hsl(100 70% 50% / 0.1) 1px, transparent 1px),
+       linear-gradient(90deg, hsl(100 70% 50% / 0.1) 1px, transparent 1px),
+       linear-gradient(hsl(100 70% 50% / 0.05) 1px, transparent 1px),
+       linear-gradient(90deg, hsl(100 70% 50% / 0.05) 1px, transparent 1px);
+     background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+   }
+   
+   /* Architectural Cross Pattern */
+   .architectural-cross {
+     position: relative;
+   }
+   
+   .architectural-cross::before {
+     content: '';
+     position: absolute;
+     top: 50%;
+     left: 0;
+     right: 0;
+     height: 1px;
+     background: hsl(222 47% 20% / 0.1);
+   }
+   
+   .architectural-cross::after {
+     content: '';
+     position: absolute;
+     left: 50%;
+     top: 0;
+     bottom: 0;
+     width: 1px;
+     background: hsl(222 47% 20% / 0.1);
+   }
+   
+   .dark .architectural-cross::before,
+   .dark .architectural-cross::after {
+     background: hsl(100 70% 50% / 0.1);
+   }
  }
