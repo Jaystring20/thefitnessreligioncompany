@@ -38,7 +38,7 @@ const Header = () => {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-secondary/95 backdrop-blur-md shadow-lg border-b border-primary/20' 
+          ? 'bg-primary/95 backdrop-blur-md shadow-lg border-b border-accent/20' 
           : 'bg-transparent'
       }`}
     >
@@ -48,10 +48,10 @@ const Header = () => {
           <div className="flex items-center gap-2">
             <span className="font-display text-xl md:text-2xl tracking-tight">
               <span className="text-white">20</span>
-              <span className="text-primary">0</span>
-              <span className="text-primary">4</span>
+              <span className="text-secondary">0</span>
+              <span className="text-secondary">4</span>
               <span className="text-white ml-0.5">M</span>
-              <span className="text-primary">00</span>
+              <span className="text-accent">00</span>
               <span className="text-white">VE</span>
             </span>
           </div>
@@ -62,7 +62,7 @@ const Header = () => {
               <button 
                 key={item.href} 
                 onClick={() => scrollToSection(item.href)} 
-                className="text-sm font-medium text-white/80 hover:text-primary transition-colors"
+                className="text-sm font-medium text-white/80 hover:text-secondary transition-colors"
               >
                 {item.label}
               </button>
@@ -74,7 +74,7 @@ const Header = () => {
             {/* Join CTA */}
             <Button 
               size="sm" 
-              className="hidden sm:flex bg-primary hover:bg-primary-dark text-primary-foreground font-semibold border-2 border-primary"
+              className="hidden sm:flex bg-secondary hover:bg-secondary-dark text-secondary-foreground font-semibold border-2 border-secondary"
             >
               Join Now
             </Button>
@@ -84,7 +84,7 @@ const Header = () => {
               variant="ghost" 
               size="icon" 
               onClick={toggleTheme} 
-              className="rounded-full text-white hover:text-primary hover:bg-white/10" 
+              className="rounded-full text-white hover:text-accent hover:bg-white/10" 
               aria-label="Toggle theme"
             >
               {theme === 'light' ? <Moon size={20} weight="duotone" /> : <Sun size={20} weight="duotone" />}
@@ -95,7 +95,7 @@ const Header = () => {
               variant="ghost" 
               size="icon" 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-              className="md:hidden rounded-full text-white hover:text-primary" 
+              className="md:hidden rounded-full text-white hover:text-secondary" 
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X size={20} weight="duotone" /> : <List size={20} weight="duotone" />}
@@ -105,18 +105,18 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-primary/20 animate-fade-in bg-secondary">
+          <nav className="md:hidden py-4 border-t border-accent/20 animate-fade-in bg-primary">
             <div className="flex flex-col gap-2">
               {navItems.map(item => (
                 <button 
                   key={item.href} 
                   onClick={() => scrollToSection(item.href)} 
-                  className="text-left px-4 py-3 text-base font-medium text-white/80 hover:text-primary hover:bg-white/5 rounded-lg transition-colors"
+                  className="text-left px-4 py-3 text-base font-medium text-white/80 hover:text-secondary hover:bg-white/5 rounded-lg transition-colors"
                 >
                   {item.label}
                 </button>
               ))}
-              <Button className="mx-4 mt-2 bg-primary hover:bg-primary-dark text-primary-foreground font-semibold border-2 border-primary">
+              <Button className="mx-4 mt-2 bg-secondary hover:bg-secondary-dark text-secondary-foreground font-semibold border-2 border-secondary">
                 Join Now
               </Button>
             </div>
