@@ -1,90 +1,87 @@
-import { Button } from '@/components/ui/button';
-import styleIcon from '@/assets/style-assessment-icon.png';
-import consultIcon from '@/assets/consultation-icon.png';
-import designIcon from '@/assets/design-direction-icon.png';
-import { ArrowRight } from 'lucide-react';
+ import { Button } from '@/components/ui/button';
+ import { ArrowRight, CheckCircle, Camera, Users, Send } from 'lucide-react';
 
 const HowItWorksSection = () => {
   const steps = [
     {
-      number: "01",
-      title: "Discover Your Style",
-      description: "Take our quick Style Assessment quiz to identify your design personality. Choose from profiles like Modern Minimalist, Cozy Contemporary, Afro-Chic, Luxe Executive, and more.",
-      icon: styleIcon,
-      color: "primary"
+       number: "01",
+       title: "DO",
+       description: "Complete your daily 2004—whether steps, seconds, or your daily share of the 2004-rep Legacy Target. This is your non-negotiable. Your daily promise to yourself.",
+       icon: CheckCircle,
+       color: "secondary"
     },
     {
       number: "02",
-      title: "Book a Smart Consultation",
-      description: "Fill out our online booking form, upload photos of your space, share your budget and goals. Our team reviews everything to understand your vision.",
-      icon: consultIcon,
+       title: "POST (Drop Your Receipt)",
+       description: "Share a screenshot or 7–15 second video on Instagram, TikTok, or Facebook. Use #2004M00VE and tag @fitnessreligion. When you post am, you don put mouth for public.",
+       icon: Camera,
       color: "secondary"
     },
     {
       number: "03",
-      title: "See, Refine, and Plan Your Transformation",
-      description: "Receive guided design directions tailored to your lifestyle and budget. Refine details with our team and move forward with clarity and confidence.",
-      icon: designIcon,
-      color: "primary"
+       title: "TAG",
+       description: "Nominate two friends to join the movement. Keep it growing. Because there's strength in numbers—igwe bu ike—and the more people who join, the stronger the tribe becomes.",
+       icon: Users,
+       color: "secondary"
+     },
+     {
+       number: "04",
+       title: "VALIDATE",
+       description: "Submit your proof via our WhatsApp Channel. We track your streak, update the leaderboard, and keep your progress on record. Your consistency counts.",
+       icon: Send,
+       color: "secondary"
     }
   ];
 
   return (
     <section className="relative bg-muted/30 overflow-hidden">
       {/* Background orbs */}
-      <div className="hero-orb hero-orb-teal w-72 h-72 -top-36 left-1/4 opacity-20" />
-      <div className="hero-orb hero-orb-mustard w-56 h-56 bottom-20 -right-28 opacity-25" />
-      <div className="hero-orb hero-orb-teal w-40 h-40 bottom-0 left-10 opacity-15" />
+       <div className="hero-orb hero-orb-lime w-72 h-72 -top-36 left-1/4 opacity-20" />
+       <div className="hero-orb hero-orb-coral w-56 h-56 bottom-20 -right-28 opacity-25" />
+       <div className="hero-orb hero-orb-navy w-40 h-40 bottom-0 left-10 opacity-15" />
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-          <h2 className="mb-4">How Innerspace Helps You Design With Clarity</h2>
+           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm mb-6">
+             <span>THE 4-STEP SYSTEM</span>
+           </div>
+           <h2 className="mb-4">The Process Is Simple. The Transformation Is Profound.</h2>
           <p className="text-lg text-muted-foreground">
-            Our simple three-step process takes you from confusion to confidence—with professional guidance every step of the way.
+             "Ana-eme ihe n'ike, ma ana-emezuo ya n'amamihe" — Things are started with strength, but completed with wisdom (Igbo)
           </p>
         </div>
 
         {/* Steps */}
-        <div className="space-y-12 max-w-4xl mx-auto">
+         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {steps.map((step, index) => (
             <div 
               key={index}
-              className={`relative animate-slide-up animate-stagger-${index + 1}`}
+               className="relative animate-slide-up"
+               style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
             >
-              {/* Connector Line */}
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute left-[60px] top-[120px] w-0.5 h-[calc(100%+3rem)] bg-gradient-to-b from-primary to-secondary opacity-30"></div>
-              )}
-
-              <div className="flex flex-col md:flex-row gap-6 items-start group">
-                {/* Number & Icon */}
-                <div className="shrink-0 relative">
-                  <div className="w-[120px] h-[120px] rounded-2xl glass-light-card dark:glass-dark-card border border-border/50 shadow-medium flex items-center justify-center transition-all duration-300 group-hover:shadow-lg group-hover:scale-105">
-                    <img src={step.icon} alt={step.title} className="w-16 h-16" />
-                  </div>
-                  <div className={`absolute -top-3 -right-3 w-12 h-12 rounded-full ${step.color === 'primary' ? 'bg-primary' : 'bg-secondary'} flex items-center justify-center text-white font-display font-bold shadow-lg animate-float`}>
-                    {step.number}
-                  </div>
+               <div className="glass-light-card dark:glass-dark-card rounded-xl p-6 h-full group hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+                 {/* Number Badge */}
+                 <div className="w-10 h-10 rounded-full bg-secondary text-primary font-display text-lg flex items-center justify-center mb-4">
+                   {step.number}
                 </div>
-
-                {/* Content */}
-                <div className="flex-1 space-y-3 pt-2 glass-light dark:glass-dark rounded-xl p-5 border border-border/30 transition-all duration-300 group-hover:border-primary/30">
-                  <h3 className="text-2xl font-display font-bold text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {step.description}
-                  </p>
+                 
+                 {/* Icon */}
+                 <div className="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                   <step.icon className="w-6 h-6 text-secondary" />
                 </div>
+                 
+                 {/* Content */}
+                 <h4 className="font-display text-xl text-foreground mb-2">{step.title}</h4>
+                 <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-16 animate-fade-in" style={{ animationDelay: '0.6s' }}>
-          <Button size="lg" variant="hero" className="group glass-light dark:glass-dark">
-            Start with the Free Style Assessment
+         <div className="text-center mt-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+           <Button size="lg" className="bg-secondary hover:bg-secondary-dark text-primary font-bold group">
+             JOIN THE WHATSAPP CHANNEL
             <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>

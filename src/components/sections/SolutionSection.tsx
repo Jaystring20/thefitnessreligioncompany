@@ -1,60 +1,79 @@
-import { CheckCircle2, Sparkles } from 'lucide-react';
-import TechEnabledDemo from '../TechEnabledDemo';
+ import { CheckCircle2, Zap, Target, Users, Flame } from 'lucide-react';
 
 const SolutionSection = () => {
   const benefits = [
-    "Clarify your design personality via Style Assessment",
-    "Use smart consultation to brief our team online",
-    "Receive curated design directions that fit your lifestyle and budget",
-    "Transform homes, offices, salons, gyms, and more"
+     {
+       icon: Target,
+       title: "2004 Is The Floor, Not The Ceiling",
+       description: "We don't position 2004 as the maximum. We position it as the minimum. Do your 2004—anything extra is your personal bonus."
+     },
+     {
+       icon: Users,
+       title: "Built For Community",
+       description: "When you're grinding solo, e hard to maintain. We need our people. The #2004M00VE tribe keeps you accountable."
+     },
+     {
+       icon: Flame,
+       title: "Purpose Beyond Appearance",
+       description: "You need a reason bigger than your reflection. You need a reason connected to your legacy."
+     }
   ];
 
   return (
     <section className="relative overflow-hidden">
       {/* Background orbs */}
-      <div className="hero-orb hero-orb-teal w-64 h-64 top-20 -left-32 opacity-20" />
-      <div className="hero-orb hero-orb-mustard w-48 h-48 bottom-20 -right-24 opacity-15" />
+       <div className="hero-orb hero-orb-lime w-64 h-64 top-20 -left-32 opacity-20" />
+       <div className="hero-orb hero-orb-coral w-48 h-48 bottom-20 -right-24 opacity-15" />
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6">
-            <Sparkles className="w-4 h-4" />
-            <span>The Innerspace Difference</span>
+           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary-dark dark:text-secondary font-semibold text-sm mb-6">
+             <Zap className="w-4 h-4" />
+             <span>The Birth of 2004</span>
           </div>
-          <h2 className="mb-4">
-            A Guided Design Journey for Nigerians Who Want Their Space to Feel Intentional
+           <h2 className="mb-4 normal-case">
+             2004 Wasn't Invented. It Was Discovered Through Struggle.
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Innerspace is a Nigerian interior decorating studio that brings structure to your design process. 
-            We focus on wall finishes, decorative painting, and full interiors—with a tech-enabled approach 
-            that keeps you in control every step of the way.
+           <p className="text-lg text-muted-foreground mb-4">
+             Our founder was stuck in the same cycle. Gym memberships gathering dust. Fitness apps he couldn't sustain. 
+             Promises to himself that he kept breaking.
+           </p>
+           <p className="text-lg text-muted-foreground">
+             One day, he stopped asking "How do I get motivated?" and started asking: 
+             <span className="font-semibold text-foreground"> "What's the absolute minimum I can do today that would still count as progress?"</span>
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-          {/* Benefits List */}
-          <div className="space-y-4">
-            {benefits.map((benefit, index) => (
-              <div 
-                key={index}
-                className="flex items-start gap-4 p-5 glass-light-card dark:glass-dark-card rounded-xl 
-                  hover:shadow-medium transition-all duration-300 animate-slide-up"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="shrink-0 w-12 h-12 rounded-lg glass-light dark:glass-dark flex items-center justify-center">
-                  <CheckCircle2 className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <p className="font-semibold text-card-foreground">{benefit}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+         {/* The Answer: 2004 */}
+         <div className="max-w-4xl mx-auto mb-12">
+           <div className="glass-light-card dark:glass-dark-card rounded-2xl p-8 border-l-4 border-l-secondary text-center animate-slide-up">
+             <p className="font-display text-6xl md:text-8xl text-secondary mb-4">2004</p>
+             <p className="text-lg text-foreground font-semibold">The answer wasn't zero. But it also wasn't the punishing two-hour gym session.</p>
+             <p className="text-muted-foreground mt-2">A number small enough that excuses couldn't touch it, but significant enough to create real momentum.</p>
+           </div>
+         </div>
 
-          {/* Tech-Enabled Demo */}
-          <div className="animate-slide-up" style={{ animationDelay: '200ms' }}>
-            <TechEnabledDemo />
-          </div>
+         {/* Benefits Grid */}
+         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+           {benefits.map((benefit, index) => (
+             <div 
+               key={index}
+               className="glass-light-card dark:glass-dark-card rounded-xl p-6 hover:shadow-medium transition-all duration-300 animate-slide-up hover:-translate-y-1"
+               style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+             >
+               <div className="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4">
+                 <benefit.icon className="w-6 h-6 text-secondary" />
+               </div>
+               <h4 className="font-display text-lg text-foreground mb-2 normal-case">{benefit.title}</h4>
+               <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
+             </div>
+           ))}
+         </div>
+ 
+         {/* Proverb */}
+         <div className="text-center mt-12 animate-fade-in">
+           <p className="text-sm italic text-muted-foreground">"Sannu sannu, da gudu, rago ya kama kura"</p>
+           <p className="text-xs text-muted-foreground mt-1">Slowly with speed, the tortoise caught the rat — Hausa</p>
         </div>
       </div>
     </section>
