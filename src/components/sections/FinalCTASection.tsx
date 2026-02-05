@@ -4,15 +4,16 @@ import { Button } from '@/components/ui/button';
 
 const FinalCTASection = () => {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden cinematic-vignette">
       {/* Background */}
        <div className="absolute inset-0 bg-secondary"></div>
-       <div className="absolute inset-0 blueprint-grid opacity-10"></div>
+       <div className="absolute inset-0 gradient-mesh opacity-20"></div>
+       <div className="surreal-orb surreal-orb-navy w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-30"></div>
       
       <div className="section-container relative">
          <div className="max-w-4xl mx-auto text-center space-y-8 text-primary">
            {/* Big Number */}
-           <p className="font-display text-8xl md:text-9xl">2004</p>
+           <p className="font-display text-8xl md:text-9xl text-glow">2004</p>
 
            <h2 className="text-primary normal-case">Your Legacy Starts With 2004. But It Doesn't End There.</h2>
           

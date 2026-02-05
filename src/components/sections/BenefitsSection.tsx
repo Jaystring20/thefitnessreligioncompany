@@ -37,11 +37,12 @@ const BenefitsSection = () => {
   ];
 
   return (
-     <section id="rewards" className="relative bg-gradient-to-b from-background to-muted/30 overflow-hidden">
+     <section id="rewards" className="relative bg-gradient-to-b from-background to-muted/30 overflow-hidden cinematic-vignette">
       {/* Background orbs */}
-       <div className="hero-orb hero-orb-lime w-64 h-64 -top-32 -left-32 opacity-20" />
-       <div className="hero-orb hero-orb-coral w-80 h-80 top-1/2 -right-40 opacity-15" />
-       <div className="hero-orb hero-orb-navy w-48 h-48 bottom-10 left-1/3 opacity-20" />
+       <div className="surreal-orb surreal-orb-lime w-72 h-72 -top-36 -left-36 opacity-40" />
+       <div className="surreal-orb surreal-orb-coral w-96 h-96 top-1/2 -right-48 opacity-30" />
+       <div className="surreal-orb surreal-orb-navy w-56 h-56 bottom-10 left-1/3 opacity-30" />
+       <div className="absolute inset-0 gradient-mesh opacity-40"></div>
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
@@ -60,10 +61,10 @@ const BenefitsSection = () => {
           {benefits.map((benefit, index) => (
             <div 
               key={index}
-               className="group glass-light-card dark:glass-dark-card rounded-2xl p-6 border border-border/50 hover:border-secondary/30 shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-2 animate-slide-up"
+               className="group surreal-card rounded-2xl p-6 transition-all duration-300 animate-slide-up depth-card"
                style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
             >
-               <div className="w-14 h-14 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-all duration-300">
+               <div className="w-14 h-14 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-all duration-300 surreal-glow">
                   <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={28} className="text-secondary group-hover:scale-110 transition-transform duration-300" />
               </div>
                <h4 className="text-lg font-display text-card-foreground mb-2 group-hover:text-secondary transition-colors duration-300 normal-case">

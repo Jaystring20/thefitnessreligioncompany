@@ -6,12 +6,13 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden min-h-[90vh] flex items-center">
       {/* Animated Background Orbs */}
-       <div className="hero-orb hero-orb-lime w-[500px] h-[500px] -top-20 -left-40 animate-float opacity-60"></div>
-       <div className="hero-orb hero-orb-coral w-[400px] h-[400px] top-1/2 -right-32 animate-float-delayed opacity-50"></div>
-       <div className="hero-orb hero-orb-navy w-[300px] h-[300px] bottom-0 left-1/3 animate-pulse-glow opacity-40"></div>
+       <div className="surreal-orb surreal-orb-lime w-[600px] h-[600px] -top-32 -left-48 animate-float opacity-70"></div>
+       <div className="surreal-orb surreal-orb-coral w-[500px] h-[500px] top-1/2 -right-40 animate-float-delayed opacity-60"></div>
+       <div className="surreal-orb surreal-orb-navy w-[400px] h-[400px] bottom-0 left-1/3 animate-pulse-glow opacity-50"></div>
       
-       {/* Blueprint Grid Pattern */}
-       <div className="absolute inset-0 blueprint-grid"></div>
+       {/* Gradient Mesh Background */}
+       <div className="absolute inset-0 gradient-mesh"></div>
+       <div className="absolute inset-0 cinematic-vignette"></div>
       
       <div className="section-container relative z-10">
          <div className="max-w-5xl mx-auto text-center">
@@ -36,17 +37,17 @@ const HeroSection = () => {
 
              {/* 2004 Principle Cards */}
              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-               <div className="glass-light-card dark:glass-dark-card rounded-xl p-5 text-center animate-slide-up" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
+               <div className="surreal-card rounded-xl p-5 text-center animate-slide-up depth-card" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
                   <HugeiconsIcon icon={BodyPartMuscleIcon} size={32} className="text-secondary mx-auto mb-2" />
                  <p className="font-display text-2xl text-foreground">2004 STEPS</p>
                  <p className="text-sm text-muted-foreground">For walkers & runners</p>
                </div>
-               <div className="glass-light-card dark:glass-dark-card rounded-xl p-5 text-center animate-slide-up" style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}>
+               <div className="surreal-card rounded-xl p-5 text-center animate-slide-up depth-card" style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}>
                   <HugeiconsIcon icon={Timer02Icon} size={32} className="text-secondary mx-auto mb-2" />
                  <p className="font-display text-2xl text-foreground">2004 SECONDS</p>
                  <p className="text-sm text-muted-foreground">For home workouts</p>
                </div>
-               <div className="glass-light-card dark:glass-dark-card rounded-xl p-5 text-center animate-slide-up" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
+               <div className="surreal-card rounded-xl p-5 text-center animate-slide-up depth-card" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
                   <HugeiconsIcon icon={Dumbbell01Icon} size={32} className="text-secondary mx-auto mb-2" />
                  <p className="font-display text-2xl text-foreground">2004 REPS</p>
                  <p className="text-sm text-muted-foreground">For gym enthusiasts</p>

@@ -18,10 +18,11 @@ const ProblemSection = () => {
   ];
 
   return (
-    <section className="relative bg-muted/50 overflow-hidden">
+    <section className="relative bg-muted/50 overflow-hidden cinematic-vignette">
       {/* Background orbs */}
-       <div className="hero-orb hero-orb-coral w-64 h-64 -top-32 -right-32 opacity-30" />
-       <div className="hero-orb hero-orb-navy w-48 h-48 bottom-0 left-1/4 opacity-20" />
+       <div className="surreal-orb surreal-orb-coral w-72 h-72 -top-36 -right-36 opacity-40" />
+       <div className="surreal-orb surreal-orb-navy w-56 h-56 bottom-0 left-1/4 opacity-30" />
+       <div className="absolute inset-0 gradient-mesh opacity-50"></div>
       
       <div className="section-container relative z-10">
          {/* Proverb opener */}
@@ -50,7 +51,7 @@ const ProblemSection = () => {
              {painPoints.map((point, index) => (
                <div 
                  key={index}
-                 className={`glass-light-card dark:glass-dark-card rounded-xl p-6 border border-border/50 shadow-soft animate-slide-up hover:border-destructive/30 transition-all duration-300`}
+                 className={`surreal-card rounded-xl p-6 animate-slide-up hover:border-destructive/30 transition-all duration-300 depth-card`}
                  style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
                >
                  <div className="flex items-center gap-3 mb-3">
@@ -65,7 +66,7 @@ const ProblemSection = () => {
            </div>
 
            {/* The Pattern */}
-           <div className="mt-12 glass-light-card dark:glass-dark-card rounded-xl p-6 border-l-4 border-l-destructive animate-fade-in">
+           <div className="mt-12 surreal-card rounded-xl p-6 border-l-4 border-l-destructive animate-fade-in neon-highlight-coral">
              <div className="flex items-start gap-4">
                 <HugeiconsIcon icon={AlertCircleIcon} size={24} className="text-destructive shrink-0 mt-1" />
                <div>

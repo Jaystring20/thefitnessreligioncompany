@@ -34,10 +34,11 @@ const TestimonialsSection = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden cinematic-vignette">
       {/* Background Orbs */}
-       <div className="hero-orb hero-orb-lime w-[400px] h-[400px] top-1/4 -left-32 opacity-25 animate-float"></div>
-       <div className="hero-orb hero-orb-coral w-[300px] h-[300px] bottom-1/4 -right-24 opacity-20 animate-float-delayed"></div>
+       <div className="surreal-orb surreal-orb-lime w-[500px] h-[500px] top-1/4 -left-40 opacity-40 animate-float"></div>
+       <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] bottom-1/4 -right-32 opacity-30 animate-float-delayed"></div>
+       <div className="absolute inset-0 gradient-mesh opacity-40"></div>
       
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto">
@@ -56,16 +57,16 @@ const TestimonialsSection = () => {
           {testimonials.map((testimonial, index) => (
             <div 
               key={index}
-               className="glass-light-card dark:glass-dark-card rounded-2xl p-8 relative group transition-all duration-500 hover:-translate-y-2 hover:shadow-strong opacity-0 animate-slide-up"
+               className="surreal-card rounded-2xl p-8 relative group transition-all duration-500 opacity-0 animate-slide-up depth-card"
               style={{ animationDelay: `${0.1 * (index + 1)}s`, animationFillMode: 'forwards' }}
             >
               {/* Quote Icon */}
-               <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+               <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 surreal-glow">
                   <HugeiconsIcon icon={QuoteDownIcon} size={24} className="text-secondary" />
               </div>
 
               {/* Type Badge */}
-               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/10 dark:bg-secondary/20 text-secondary-dark dark:text-secondary text-xs font-semibold mb-4">
+               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/20 text-secondary text-xs font-semibold mb-4 neon-highlight">
                 {testimonial.type}
               </div>
 
