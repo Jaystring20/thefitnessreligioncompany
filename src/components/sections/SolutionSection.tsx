@@ -22,10 +22,11 @@ const SolutionSection = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden cinematic-vignette">
       {/* Background orbs */}
-       <div className="hero-orb hero-orb-lime w-64 h-64 top-20 -left-32 opacity-20" />
-       <div className="hero-orb hero-orb-coral w-48 h-48 bottom-20 -right-24 opacity-15" />
+       <div className="surreal-orb surreal-orb-lime w-80 h-80 top-20 -left-40 opacity-40" />
+       <div className="surreal-orb surreal-orb-coral w-64 h-64 bottom-20 -right-32 opacity-30" />
+       <div className="absolute inset-0 gradient-mesh opacity-40"></div>
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
@@ -48,8 +49,8 @@ const SolutionSection = () => {
 
          {/* The Answer: 2004 */}
          <div className="max-w-4xl mx-auto mb-12">
-           <div className="glass-light-card dark:glass-dark-card rounded-2xl p-8 border-l-4 border-l-secondary text-center animate-slide-up">
-             <p className="font-display text-6xl md:text-8xl text-secondary mb-4">2004</p>
+           <div className="surreal-card rounded-2xl p-8 border-l-4 border-l-secondary text-center animate-slide-up neon-highlight depth-card">
+             <p className="font-display text-6xl md:text-8xl text-secondary mb-4 text-glow">2004</p>
              <p className="text-lg text-foreground font-semibold">The answer wasn't zero. But it also wasn't the punishing two-hour gym session.</p>
              <p className="text-muted-foreground mt-2">A number small enough that excuses couldn't touch it, but significant enough to create real momentum.</p>
            </div>
@@ -60,10 +61,10 @@ const SolutionSection = () => {
            {benefits.map((benefit, index) => (
              <div 
                key={index}
-               className="glass-light-card dark:glass-dark-card rounded-xl p-6 hover:shadow-medium transition-all duration-300 animate-slide-up hover:-translate-y-1"
+               className="surreal-card rounded-xl p-6 transition-all duration-300 animate-slide-up depth-card"
                style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
              >
-               <div className="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4">
+               <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 surreal-glow">
                   <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={24} className="text-secondary" />
                </div>
                <h4 className="font-display text-lg text-foreground mb-2 normal-case">{benefit.title}</h4>

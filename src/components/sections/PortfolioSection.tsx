@@ -28,9 +28,11 @@
   ];
 
   return (
-     <section id="event" className="relative overflow-hidden bg-primary text-primary-foreground">
-       {/* Background */}
-       <div className="absolute inset-0 blueprint-grid opacity-20"></div>
+     <section id="event" className="relative overflow-hidden bg-primary text-primary-foreground cinematic-vignette">
+       {/* Background - Surreal Style */}
+       <div className="absolute inset-0 gradient-mesh opacity-30"></div>
+       <div className="surreal-orb surreal-orb-lime w-96 h-96 -top-48 -left-48 opacity-30"></div>
+       <div className="surreal-orb surreal-orb-coral w-72 h-72 bottom-20 -right-36 opacity-25"></div>
       
       <div className="section-container relative z-10">
          <div className="section-header max-w-3xl mx-auto text-center">
@@ -49,10 +51,10 @@
            {features.map((feature, index) => (
             <div 
               key={index}
-               className="bg-primary-light/20 backdrop-blur rounded-xl p-6 text-center animate-slide-up hover:-translate-y-1 transition-transform"
+               className="glass-intense rounded-xl p-6 text-center animate-slide-up depth-card neon-highlight"
               style={{ animationDelay: `${0.1 * (index + 1)}s`, animationFillMode: 'forwards' }}
             >
-               <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-4">
+               <div className="w-12 h-12 rounded-full bg-secondary/30 flex items-center justify-center mx-auto mb-4 surreal-glow">
                   <HugeiconsIcon icon={feature.icon as IconSvgElement} size={24} className="text-secondary" />
               </div>
                <h4 className="font-display text-lg mb-2">{feature.title}</h4>

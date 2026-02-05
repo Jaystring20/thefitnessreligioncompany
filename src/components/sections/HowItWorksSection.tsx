@@ -36,11 +36,12 @@ const HowItWorksSection = () => {
   ];
 
   return (
-    <section className="relative bg-muted/30 overflow-hidden">
+    <section className="relative bg-muted/30 overflow-hidden cinematic-vignette">
       {/* Background orbs */}
-       <div className="hero-orb hero-orb-lime w-72 h-72 -top-36 left-1/4 opacity-20" />
-       <div className="hero-orb hero-orb-coral w-56 h-56 bottom-20 -right-28 opacity-25" />
-       <div className="hero-orb hero-orb-navy w-40 h-40 bottom-0 left-10 opacity-15" />
+       <div className="surreal-orb surreal-orb-lime w-80 h-80 -top-40 left-1/4 opacity-40" />
+       <div className="surreal-orb surreal-orb-coral w-64 h-64 bottom-20 -right-32 opacity-35" />
+       <div className="surreal-orb surreal-orb-navy w-48 h-48 bottom-0 left-10 opacity-25" />
+       <div className="absolute inset-0 gradient-mesh opacity-50"></div>
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
@@ -61,14 +62,14 @@ const HowItWorksSection = () => {
                className="relative animate-slide-up"
                style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
             >
-               <div className="glass-light-card dark:glass-dark-card rounded-xl p-6 h-full group hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
+               <div className="surreal-card rounded-xl p-6 h-full group transition-all duration-300 depth-card">
                  {/* Number Badge */}
-                 <div className="w-10 h-10 rounded-full bg-secondary text-primary font-display text-lg flex items-center justify-center mb-4">
+                 <div className="w-10 h-10 rounded-full bg-secondary text-primary font-display text-lg flex items-center justify-center mb-4 surreal-glow">
                    {step.number}
                 </div>
                  
                  {/* Icon */}
-                 <div className="w-12 h-12 rounded-xl bg-secondary/10 dark:bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                 <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
                     <HugeiconsIcon icon={step.icon as IconSvgElement} size={24} className="text-secondary" />
                 </div>
                  
