@@ -4,118 +4,122 @@
  @tailwind components;
  @tailwind utilities;
  
- /* 2004 M00VE Design System - Bold, Athletic, Movement-Based Wellness */
+/* 2004 M00VE Design System - Bold, Athletic, Cinematic, INVERTED */
+
+@layer base {
+  :root {
+    /* INVERTED COLOR SCHEME - Lime Green Primary, Navy as Accent */
+    /* Inspired by The Discovery Lagos + Cinematic Teal Grading */
+    
+    --background: 85 60% 95%;
+    --foreground: 222 47% 15%;
+
+    --card: 85 50% 98%;
+    --card-foreground: 222 47% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 15%;
+
+    /* Primary: LIME GREEN (The Hero Color) */
+    --primary: 82 85% 45%;
+    --primary-foreground: 222 47% 12%;
+    --primary-light: 82 85% 55%;
+    --primary-dark: 82 85% 38%;
+
+    /* Secondary: Deep Teal/Navy (Cinematic Contrast) */
+    --secondary: 200 60% 20%;
+    --secondary-foreground: 82 85% 50%;
+    --secondary-light: 200 50% 30%;
+    --secondary-dark: 200 70% 12%;
+
+    /* Accent: Vibrant Coral/Orange (Energy Pops) */
+    --accent-energy: 12 100% 55%;
+    --accent-energy-light: 12 100% 65%;
+    --accent-energy-dark: 12 100% 45%;
+
+    /* Neutrals */
+    --muted: 85 20% 90%;
+    --muted-foreground: 200 20% 40%;
+
+    --accent: 82 40% 90%;
+    --accent-foreground: 222 47% 15%;
+
+    --destructive: 0 84.2% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 85 20% 85%;
+    --input: 85 20% 85%;
+    --ring: 82 85% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradients - Clean, No Glow */
+    --gradient-primary: linear-gradient(135deg, hsl(82 85% 45%) 0%, hsl(82 85% 38%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(200 60% 20%) 0%, hsl(200 70% 12%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(200 70% 12%) 0%, hsl(200 60% 18%) 100%);
+    --gradient-energy: linear-gradient(135deg, hsl(12 100% 55%) 0%, hsl(12 100% 45%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(85 60% 95%) 0%, hsl(85 50% 92%) 100%);
+    --gradient-teal: linear-gradient(180deg, hsl(200 50% 15%) 0%, hsl(200 60% 20%) 50%, hsl(200 50% 15%) 100%);
+
+    /* Shadows - Bold, No Glow */
+    --shadow-soft: 0 2px 8px -2px hsl(200 60% 20% / 0.1);
+    --shadow-medium: 0 8px 24px -4px hsl(200 60% 20% / 0.15);
+    --shadow-strong: 0 16px 48px -8px hsl(200 60% 20% / 0.25);
+    --shadow-lime: 0 8px 32px -4px hsl(82 85% 45% / 0.2);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
  
- @layer base {
-   :root {
-     /* Brand Colors - Deep Navy + Lime + Coral/Orange */
-     --background: 210 20% 98%;
-     --foreground: 222 47% 18%;
- 
-     --card: 0 0% 100%;
-     --card-foreground: 222 47% 18%;
- 
-     --popover: 0 0% 100%;
-     --popover-foreground: 222 47% 18%;
- 
-     /* Primary: Deep Navy Blue */
-     --primary: 222 47% 20%;
-     --primary-foreground: 0 0% 100%;
-     --primary-light: 222 47% 35%;
-     --primary-dark: 222 47% 12%;
- 
-     /* Secondary: Energetic Lime Green */
-     --secondary: 100 70% 45%;
-     --secondary-foreground: 222 47% 18%;
-     --secondary-light: 100 70% 55%;
-     --secondary-dark: 100 70% 35%;
- 
-     /* Accent: Vibrant Coral/Orange */
-     --accent-energy: 16 100% 55%;
-     --accent-energy-light: 16 100% 65%;
-     --accent-energy-dark: 16 100% 45%;
- 
-     /* Neutrals */
-     --muted: 210 15% 93%;
-     --muted-foreground: 222 10% 45%;
- 
-     --accent: 100 40% 92%;
-     --accent-foreground: 222 47% 18%;
- 
-     --destructive: 0 84.2% 60.2%;
-     --destructive-foreground: 0 0% 100%;
- 
-     --border: 210 12% 88%;
-     --input: 210 12% 88%;
-     --ring: 100 70% 45%;
- 
-     --radius: 0.75rem;
- 
-     /* Gradients */
-     --gradient-primary: linear-gradient(135deg, hsl(222 47% 20%) 0%, hsl(222 47% 12%) 100%);
-     --gradient-secondary: linear-gradient(135deg, hsl(100 70% 45%) 0%, hsl(100 70% 35%) 100%);
-     --gradient-hero: linear-gradient(135deg, hsl(222 47% 20%) 0%, hsl(100 70% 45%) 100%);
-     --gradient-energy: linear-gradient(135deg, hsl(100 70% 45%) 0%, hsl(16 100% 55%) 100%);
-     --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%) 0%, hsl(210 15% 95%) 100%);
- 
-     /* Shadows */
-     --shadow-soft: 0 2px 8px -2px hsl(222 47% 18% / 0.08);
-     --shadow-medium: 0 8px 24px -4px hsl(222 47% 18% / 0.12);
-     --shadow-strong: 0 16px 48px -8px hsl(222 47% 18% / 0.20);
-     --shadow-navy: 0 8px 32px -4px hsl(222 47% 20% / 0.30);
-     --shadow-lime: 0 8px 32px -4px hsl(100 70% 45% / 0.30);
- 
-     /* Transitions */
-     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-     --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-   }
- 
-   .dark {
-     /* Dark Mode - Deep Navy Base */
-     --background: 222 47% 8%;
-     --foreground: 210 15% 92%;
- 
-     --card: 222 40% 12%;
-     --card-foreground: 210 15% 92%;
- 
-     --popover: 222 40% 12%;
-     --popover-foreground: 210 15% 92%;
- 
-     --primary: 100 70% 50%;
-     --primary-foreground: 222 47% 8%;
-     --primary-light: 100 70% 60%;
-     --primary-dark: 100 70% 40%;
- 
-     --secondary: 16 100% 55%;
-     --secondary-foreground: 222 47% 8%;
-     --secondary-light: 16 100% 65%;
-     --secondary-dark: 16 100% 45%;
- 
-     --muted: 222 30% 18%;
-     --muted-foreground: 210 10% 65%;
- 
-     --accent: 222 30% 22%;
-     --accent-foreground: 100 70% 50%;
- 
-     --destructive: 0 62.8% 50.6%;
-     --destructive-foreground: 210 15% 92%;
- 
-     --border: 222 30% 22%;
-     --input: 222 30% 22%;
-     --ring: 100 70% 50%;
- 
-     --gradient-primary: linear-gradient(135deg, hsl(100 70% 50%) 0%, hsl(100 70% 40%) 100%);
-     --gradient-secondary: linear-gradient(135deg, hsl(16 100% 55%) 0%, hsl(16 100% 45%) 100%);
-     --gradient-hero: linear-gradient(135deg, hsl(100 70% 50%) 0%, hsl(16 100% 55%) 100%);
-     --gradient-subtle: linear-gradient(180deg, hsl(222 47% 8%) 0%, hsl(222 40% 12%) 100%);
- 
-     --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
-     --shadow-medium: 0 8px 24px -4px hsl(0 0% 0% / 0.4);
-     --shadow-strong: 0 16px 48px -8px hsl(0 0% 0% / 0.5);
-     --shadow-navy: 0 8px 32px -4px hsl(100 70% 50% / 0.3);
-     --shadow-lime: 0 8px 32px -4px hsl(100 70% 50% / 0.4);
-   }
- }
+  .dark {
+    /* Dark Mode - Cinematic Teal Base */
+    --background: 200 50% 8%;
+    --foreground: 85 30% 92%;
+
+    --card: 200 45% 12%;
+    --card-foreground: 85 30% 92%;
+
+    --popover: 200 45% 12%;
+    --popover-foreground: 85 30% 92%;
+
+    /* Primary: LIME GREEN stays dominant */
+    --primary: 82 85% 50%;
+    --primary-foreground: 200 60% 8%;
+    --primary-light: 82 85% 60%;
+    --primary-dark: 82 85% 40%;
+
+    /* Secondary: Coral/Orange for contrast */
+    --secondary: 12 100% 55%;
+    --secondary-foreground: 200 60% 8%;
+    --secondary-light: 12 100% 65%;
+    --secondary-dark: 12 100% 45%;
+
+    --muted: 200 40% 18%;
+    --muted-foreground: 85 20% 70%;
+
+    --accent: 200 40% 22%;
+    --accent-foreground: 82 85% 50%;
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 85 30% 92%;
+
+    --border: 200 40% 20%;
+    --input: 200 40% 20%;
+    --ring: 82 85% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(82 85% 50%) 0%, hsl(82 85% 40%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(12 100% 55%) 0%, hsl(12 100% 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(200 50% 8%) 0%, hsl(200 45% 12%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(200 50% 8%) 0%, hsl(200 45% 12%) 100%);
+    --gradient-teal: linear-gradient(180deg, hsl(200 50% 10%) 0%, hsl(200 55% 15%) 50%, hsl(200 50% 10%) 100%);
+
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 8px 24px -4px hsl(0 0% 0% / 0.4);
+    --shadow-strong: 0 16px 48px -8px hsl(0 0% 0% / 0.5);
+    --shadow-lime: 0 8px 32px -4px hsl(82 85% 50% / 0.15);
+  }
+}
  
  @layer base {
    * {
@@ -153,24 +157,20 @@
     line-height: 0.9;
   }
 
-  /* Hero Number - Giant 2004 */
+  /* Hero Number - Giant 2004 - NO GLOW, SOLID BOLD */
   .hero-number {
     @apply font-display;
     font-size: clamp(8rem, 25vw, 16rem);
     line-height: 1;
-    text-shadow: 
-      0 0 40px hsl(100 70% 45% / 0.5),
-      0 0 80px hsl(100 70% 45% / 0.3),
-      0 0 120px hsl(100 70% 45% / 0.1);
+    /* NO text-shadow glow - solid color only */
   }
 
   .hero-number-dark {
-    @apply font-display text-primary;
+    @apply font-display;
     font-size: clamp(6rem, 20vw, 12rem);
     line-height: 1;
-    text-shadow: 
-      0 0 40px hsl(222 47% 20% / 0.5),
-      0 0 80px hsl(222 47% 20% / 0.3);
+    color: hsl(200 60% 15%);
+    /* NO text-shadow glow - solid color only */
   }
 }
  
@@ -407,242 +407,236 @@
      transform: scale(1.05);
    }
 
-   /* ===== HYPER-REALISTIC SURREAL DESIGN ELEMENTS ===== */
-   
-   /* Surreal Neon Glow Effect */
-   .surreal-glow {
-     box-shadow: 
-       0 0 20px hsl(100 70% 45% / 0.3),
-       0 0 60px hsl(100 70% 45% / 0.1);
-   }
-   
-   .surreal-glow-coral {
-     box-shadow: 
-       0 0 20px hsl(16 100% 55% / 0.3),
-       0 0 60px hsl(16 100% 55% / 0.1);
-   }
-   
-   /* Gradient Mesh Background */
-   .gradient-mesh {
-     background: 
-       radial-gradient(ellipse at 20% 30%, hsl(100 70% 45% / 0.15) 0%, transparent 50%),
-       radial-gradient(ellipse at 80% 70%, hsl(16 100% 55% / 0.1) 0%, transparent 50%),
-       radial-gradient(ellipse at 50% 50%, hsl(222 47% 20% / 0.05) 0%, transparent 70%);
-   }
-   
-   .dark .gradient-mesh {
-     background: 
-       radial-gradient(ellipse at 20% 30%, hsl(100 70% 50% / 0.2) 0%, transparent 50%),
-       radial-gradient(ellipse at 80% 70%, hsl(16 100% 55% / 0.15) 0%, transparent 50%),
-       radial-gradient(ellipse at 50% 50%, hsl(222 47% 30% / 0.1) 0%, transparent 70%);
-   }
-   
-   /* Intense Glass Morphism */
-   .glass-intense {
-     background: rgba(255, 255, 255, 0.08);
-     backdrop-filter: blur(20px);
-     -webkit-backdrop-filter: blur(20px);
-     border: 1px solid rgba(255, 255, 255, 0.15);
-   }
-   
-   .dark .glass-intense {
-     background: rgba(0, 0, 0, 0.3);
-     border: 1px solid rgba(255, 255, 255, 0.1);
-   }
-   
-   /* Neon Highlight Border */
-   .neon-highlight {
-     border: 1px solid hsl(100 70% 45% / 0.5);
-     box-shadow: 
-       inset 0 0 20px hsl(100 70% 45% / 0.1),
-       0 0 30px hsl(100 70% 45% / 0.15);
-   }
-   
-   .neon-highlight-coral {
-     border: 1px solid hsl(16 100% 55% / 0.5);
-     box-shadow: 
-       inset 0 0 20px hsl(16 100% 55% / 0.1),
-       0 0 30px hsl(16 100% 55% / 0.15);
-   }
-   
-   /* Surreal Background Orbs - Vivid & Saturated */
-   .surreal-orb {
-     position: absolute;
-     border-radius: 50%;
-     filter: blur(60px);
-     mix-blend-mode: screen;
-     pointer-events: none;
-   }
-   
-   .surreal-orb-lime {
-     background: radial-gradient(
-       circle,
-       hsl(100 80% 55% / 0.5) 0%,
-       hsl(100 70% 45% / 0.3) 40%,
-       transparent 70%
-     );
-   }
-   
-   .surreal-orb-coral {
-     background: radial-gradient(
-       circle,
-       hsl(16 100% 60% / 0.4) 0%,
-       hsl(16 100% 55% / 0.2) 40%,
-       transparent 70%
-     );
-   }
-   
-   .surreal-orb-navy {
-     background: radial-gradient(
-       circle,
-       hsl(222 60% 40% / 0.4) 0%,
-       hsl(222 47% 20% / 0.2) 40%,
-       transparent 70%
-     );
-   }
-   
-   /* 3D Floating Card with Intense Shadow */
-   .depth-card {
-     transform: perspective(1000px) translateZ(0);
-     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
-     box-shadow:
-       0 25px 50px -12px rgba(0, 0, 0, 0.3),
-       0 12px 24px -8px rgba(0, 0, 0, 0.2);
-   }
-   
-   .depth-card:hover {
-     transform: perspective(1000px) translateZ(20px) translateY(-8px);
-     box-shadow:
-       0 35px 60px -15px rgba(0, 0, 0, 0.4),
-       0 20px 40px -10px rgba(0, 0, 0, 0.3);
-   }
-   
-   /* Intense Shadow Utility */
-   .intense-shadow {
-     box-shadow:
-       0 20px 40px -15px rgba(0, 0, 0, 0.5),
-       0 10px 20px -10px rgba(0, 0, 0, 0.4);
-   }
-   
-   /* Enhanced Float Animation for 3D */
-   .float-3d {
-     animation: float3d 8s ease-in-out infinite;
-   }
-   
-   @keyframes float3d {
-     0%, 100% { 
-       transform: translateY(0px) rotateX(0deg) rotateY(0deg); 
-     }
-     25% { 
-       transform: translateY(-15px) rotateX(2deg) rotateY(-2deg); 
-     }
-     50% { 
-       transform: translateY(-25px) rotateX(0deg) rotateY(0deg); 
-     }
-     75% { 
-       transform: translateY(-10px) rotateX(-2deg) rotateY(2deg); 
-     }
-   }
-   
-   /* Cinematic Vignette Effect */
-   .cinematic-vignette {
-     position: relative;
-   }
-   
-   .cinematic-vignette::after {
-     content: '';
-     position: absolute;
-     inset: 0;
-     background: radial-gradient(
-       ellipse at center,
-       transparent 40%,
-       hsl(222 47% 8% / 0.3) 100%
-     );
-     pointer-events: none;
-   }
-   
-   /* Hyper-Saturated Text Glow */
-   .text-glow {
-     text-shadow: 
-       0 0 20px hsl(100 70% 45% / 0.5),
-       0 0 40px hsl(100 70% 45% / 0.3),
-       0 0 60px hsl(100 70% 45% / 0.1);
-   }
-   
-   .text-glow-coral {
-     text-shadow: 
-       0 0 20px hsl(16 100% 55% / 0.5),
-       0 0 40px hsl(16 100% 55% / 0.3),
-       0 0 60px hsl(16 100% 55% / 0.1);
-   }
-   
-   /* Surreal Card with Glow Border */
-   .surreal-card {
-     background: linear-gradient(135deg, 
-       rgba(255, 255, 255, 0.1) 0%, 
-       rgba(255, 255, 255, 0.05) 100%
-     );
-     backdrop-filter: blur(20px);
-     -webkit-backdrop-filter: blur(20px);
-     border: 1px solid rgba(255, 255, 255, 0.1);
-     box-shadow:
-       0 8px 32px rgba(0, 0, 0, 0.2),
-       inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-   }
-   
-   .surreal-card:hover {
-     border-color: hsl(100 70% 45% / 0.3);
-     box-shadow:
-       0 8px 32px rgba(0, 0, 0, 0.3),
-       0 0 30px hsl(100 70% 45% / 0.15),
-       inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-     transform: translateY(-4px);
-   }
-   
-    .dark .surreal-card {
-      background: linear-gradient(135deg, 
-        rgba(30, 35, 50, 0.8) 0%, 
-        rgba(20, 25, 40, 0.6) 100%
-      );
+    /* ===== CINEMATIC TEAL DESIGN ELEMENTS - NO GLOW ===== */
+    
+    /* Solid Bold Highlight - NO GLOW */
+    .surreal-glow {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      border: 2px solid hsl(82 85% 45%);
     }
-
-    /* ===== EVENT FUNNEL STYLES ===== */
-
-    /* Event Hero Background */
-    .event-hero-bg {
-      background: linear-gradient(180deg, 
-        hsl(222 47% 8%) 0%, 
-        hsl(222 47% 12%) 50%, 
-        hsl(222 47% 8%) 100%
-      );
+    
+    .surreal-glow-coral {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      border: 2px solid hsl(12 100% 55%);
     }
-
-    /* Event Card - Glass with strong border */
-    .event-card {
-      background: linear-gradient(135deg, 
-        rgba(255, 255, 255, 0.05) 0%, 
-        rgba(255, 255, 255, 0.02) 100%
-      );
+    
+    /* Gradient Mesh Background - Teal Cinematic */
+    .gradient-mesh {
+      background: 
+        radial-gradient(ellipse at 20% 30%, hsl(82 70% 50% / 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, hsl(12 100% 55% / 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, hsl(200 50% 20% / 0.05) 0%, transparent 70%);
+    }
+    
+    .dark .gradient-mesh {
+      background: 
+        radial-gradient(ellipse at 20% 30%, hsl(82 80% 50% / 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, hsl(12 100% 55% / 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, hsl(200 60% 25% / 0.1) 0%, transparent 70%);
+    }
+    
+    /* Intense Glass Morphism */
+    .glass-intense {
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 2px solid hsl(82 85% 45%);
+    }
+    
+    .dark .glass-intense {
+      background: rgba(0, 20, 30, 0.8);
+      border: 2px solid hsl(82 85% 45% / 0.6);
+    }
+    
+    /* Solid Highlight Border - NO GLOW */
+    .neon-highlight {
+      border: 2px solid hsl(82 85% 45%);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .neon-highlight-coral {
+      border: 2px solid hsl(12 100% 55%);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Atmospheric Background Orbs - Subtle Teal */
+    .surreal-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    
+    .surreal-orb-lime {
+      background: radial-gradient(
+        circle,
+        hsl(82 70% 55% / 0.6) 0%,
+        hsl(82 60% 45% / 0.3) 40%,
+        transparent 70%
+      );
+    }
+    
+    .surreal-orb-coral {
+      background: radial-gradient(
+        circle,
+        hsl(12 90% 60% / 0.5) 0%,
+        hsl(12 80% 50% / 0.25) 40%,
+        transparent 70%
+      );
+    }
+    
+    .surreal-orb-navy {
+      background: radial-gradient(
+        circle,
+        hsl(200 60% 35% / 0.5) 0%,
+        hsl(200 50% 25% / 0.25) 40%,
+        transparent 70%
+      );
+    }
+    
+    /* Teal orb for cinematic atmosphere */
+    .surreal-orb-teal {
+      background: radial-gradient(
+        circle,
+        hsl(200 60% 40% / 0.5) 0%,
+        hsl(200 50% 30% / 0.25) 40%,
+        transparent 70%
+      );
+    }
+    
+    /* 3D Floating Card with Bold Shadow */
+    .depth-card {
+      transform: perspective(1000px) translateZ(0);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
       box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.3),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        0 20px 40px -10px rgba(0, 30, 40, 0.25),
+        0 10px 20px -5px rgba(0, 30, 40, 0.15);
+    }
+    
+    .depth-card:hover {
+      transform: perspective(1000px) translateZ(20px) translateY(-8px);
+      box-shadow:
+        0 30px 50px -12px rgba(0, 30, 40, 0.35),
+        0 15px 30px -8px rgba(0, 30, 40, 0.2);
+    }
+    
+    /* Bold Shadow Utility */
+    .intense-shadow {
+      box-shadow:
+        0 20px 40px -10px rgba(0, 30, 40, 0.4),
+        0 10px 20px -8px rgba(0, 30, 40, 0.25);
+    }
+    
+    /* Enhanced Float Animation for 3D */
+    .float-3d {
+      animation: float3d 8s ease-in-out infinite;
+    }
+    
+    @keyframes float3d {
+      0%, 100% { 
+        transform: translateY(0px) rotateX(0deg) rotateY(0deg); 
+      }
+      25% { 
+        transform: translateY(-15px) rotateX(2deg) rotateY(-2deg); 
+      }
+      50% { 
+        transform: translateY(-25px) rotateX(0deg) rotateY(0deg); 
+      }
+      75% { 
+        transform: translateY(-10px) rotateX(-2deg) rotateY(2deg); 
+      }
+    }
+    
+    /* Cinematic Vignette Effect - Teal Tint */
+    .cinematic-vignette {
+      position: relative;
+    }
+    
+    .cinematic-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse at center,
+        transparent 50%,
+        hsl(200 50% 10% / 0.2) 100%
+      );
+      pointer-events: none;
+    }
+    
+    /* NO TEXT GLOW - Solid Text Only */
+    .text-glow {
+      /* Removed all text-shadow glow effects */
+    }
+    
+    .text-glow-coral {
+      /* Removed all text-shadow glow effects */
+    }
+    
+    /* Clean Card - No Glow Border */
+    .surreal-card {
+      background: linear-gradient(135deg, 
+        hsl(82 50% 95%) 0%, 
+        hsl(82 40% 92%) 100%
+      );
+      border: 2px solid hsl(82 85% 45% / 0.3);
+      box-shadow:
+        0 8px 32px rgba(0, 30, 40, 0.12);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .surreal-card:hover {
+      border-color: hsl(82 85% 45%);
+      box-shadow:
+        0 12px 40px rgba(0, 30, 40, 0.2);
+      transform: translateY(-4px);
+    }
+    
+    .dark .surreal-card {
+      background: linear-gradient(135deg, 
+        hsl(200 50% 15%) 0%, 
+        hsl(200 45% 12%) 100%
+      );
+      border-color: hsl(82 85% 45% / 0.2);
+    }
+    
+    .dark .surreal-card:hover {
+      border-color: hsl(82 85% 50%);
+    }
+
+    /* ===== EVENT FUNNEL STYLES - INVERTED ===== */
+
+    /* Event Hero Background - Cinematic Teal */
+    .event-hero-bg {
+      background: linear-gradient(180deg, 
+        hsl(200 50% 10%) 0%, 
+        hsl(200 55% 15%) 50%, 
+        hsl(200 50% 10%) 100%
+      );
+    }
+
+    /* Event Card - Solid, Bold, No Glow */
+    .event-card {
+      background: linear-gradient(135deg, 
+        hsl(200 45% 18%) 0%, 
+        hsl(200 50% 14%) 100%
+      );
+      border: 2px solid hsl(82 85% 45% / 0.25);
+      box-shadow:
+        0 8px 32px rgba(0, 20, 30, 0.4);
       transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .event-card:hover {
-      border-color: hsl(100 70% 45% / 0.4);
+      border-color: hsl(82 85% 50%);
       box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.4),
-        0 0 40px hsl(100 70% 45% / 0.15),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        0 16px 48px rgba(0, 20, 30, 0.5);
       transform: translateY(-4px);
     }
 
-    /* Countdown Timer Styles */
+    /* Countdown Timer Styles - Clean, No Glow */
     .countdown-container {
       display: flex;
       flex-direction: column;
@@ -653,12 +647,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: linear-gradient(135deg, 
-        rgba(255, 255, 255, 0.08) 0%, 
-        rgba(255, 255, 255, 0.03) 100%
-      );
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: hsl(200 50% 15%);
+      border: 2px solid hsl(82 85% 45%);
       border-radius: 0.75rem;
       padding: 1rem 1.25rem;
       min-width: 70px;
@@ -674,18 +664,16 @@
     .countdown-number {
       font-family: 'Anton', sans-serif;
       font-size: clamp(2rem, 6vw, 3.5rem);
-      color: hsl(100 70% 45%);
+      color: hsl(82 85% 50%);
       line-height: 1;
-      text-shadow: 
-        0 0 20px hsl(100 70% 45% / 0.5),
-        0 0 40px hsl(100 70% 45% / 0.3);
+      /* NO text-shadow glow */
     }
 
     .countdown-label {
       font-size: 0.65rem;
       font-weight: 600;
       letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.7);
       margin-top: 0.5rem;
     }
 
@@ -698,27 +686,26 @@
     .countdown-separator {
       font-family: 'Anton', sans-serif;
       font-size: clamp(1.5rem, 4vw, 2.5rem);
-      color: hsl(100 70% 45% / 0.5);
+      color: hsl(82 85% 50%);
       margin-bottom: 1.5rem;
     }
 
     /* Countdown Dark Variant (for lime background) */
     .countdown-dark .countdown-number {
-      color: hsl(222 47% 18%);
-      text-shadow: none;
+      color: hsl(200 60% 15%);
     }
 
     .countdown-dark .countdown-unit {
-      background: rgba(0, 0, 0, 0.1);
-      border-color: rgba(0, 0, 0, 0.2);
+      background: hsl(82 60% 85%);
+      border-color: hsl(200 60% 20%);
     }
 
     .countdown-dark .countdown-label {
-      color: rgba(0, 0, 0, 0.6);
+      color: hsl(200 50% 30%);
     }
 
     .countdown-dark .countdown-separator {
-      color: hsl(222 47% 18% / 0.5);
+      color: hsl(200 60% 20%);
     }
 
     /* Stat Counter Styles */
@@ -730,30 +717,38 @@
       font-family: 'Anton', sans-serif;
     }
 
-    /* Urgency Pulse Animation */
+    /* Urgency Pulse Animation - Subtle, No Glow */
     .urgency-pulse {
       animation: urgencyPulse 2s ease-in-out infinite;
     }
 
     @keyframes urgencyPulse {
       0%, 100% {
-        box-shadow: 
-          0 0 0 0 hsl(100 70% 45% / 0.4),
-          0 4px 20px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 4px 20px rgba(0, 30, 40, 0.3);
+        transform: scale(1);
       }
       50% {
-        box-shadow: 
-          0 0 0 15px hsl(100 70% 45% / 0),
-          0 4px 30px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 6px 30px rgba(0, 30, 40, 0.4);
+        transform: scale(1.02);
       }
     }
 
     /* Accent Energy Color Utility */
     .text-accent-energy {
-      color: hsl(16 100% 55%);
+      color: hsl(12 100% 55%);
     }
 
     .bg-accent-energy {
-      background-color: hsl(16 100% 55%);
+      background-color: hsl(12 100% 55%);
+    }
+
+    /* Lime Primary Section */
+    .bg-lime-primary {
+      background-color: hsl(82 85% 45%);
+    }
+
+    /* Teal Dark Section */
+    .bg-teal-dark {
+      background-color: hsl(200 55% 12%);
     }
   }

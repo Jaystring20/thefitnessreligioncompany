@@ -28,28 +28,27 @@ const EventSection = () => {
   ];
 
   return (
-    <section id="event" className="relative overflow-hidden bg-background cinematic-vignette">
-      {/* Background */}
-      <div className="absolute inset-0 gradient-mesh opacity-50"></div>
-      <div className="surreal-orb surreal-orb-lime w-[600px] h-[600px] -top-64 -left-64 opacity-40"></div>
-      <div className="surreal-orb surreal-orb-coral w-[500px] h-[500px] bottom-0 -right-48 opacity-35"></div>
+    <section id="event" className="relative overflow-hidden bg-secondary cinematic-vignette">
+      {/* Teal Background */}
+      <div className="surreal-orb surreal-orb-lime w-[500px] h-[500px] -top-48 -left-48 opacity-20"></div>
+      <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] bottom-0 -right-48 opacity-15"></div>
       
       <div className="section-container relative z-10">
         {/* Event Header */}
         <div className="section-header max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-3 glass-intense rounded-full px-5 py-3 mb-8 animate-fade-in neon-highlight">
-            <HugeiconsIcon icon={Calendar01Icon} size={20} className="text-secondary" />
-            <span className="text-lg font-bold text-foreground">APRIL 4TH, 2026</span>
-            <span className="text-muted-foreground">•</span>
-            <HugeiconsIcon icon={Location01Icon} size={20} className="text-secondary" />
-            <span className="text-lg font-bold text-foreground">LAGOS, NIGERIA</span>
+          <div className="inline-flex items-center gap-3 bg-primary rounded-full px-5 py-3 mb-8 animate-fade-in">
+            <HugeiconsIcon icon={Calendar01Icon} size={20} className="text-primary-foreground" />
+            <span className="text-lg font-bold text-primary-foreground">APRIL 4TH, 2026</span>
+            <span className="text-primary-foreground/60">•</span>
+            <HugeiconsIcon icon={Location01Icon} size={20} className="text-primary-foreground" />
+            <span className="text-lg font-bold text-primary-foreground">LAGOS, NIGERIA</span>
           </div>
           
-          <h2 className="mb-4 animate-slide-up">
-            The <span className="text-secondary text-glow">2004 M00VE</span> Experience
+          <h2 className="mb-4 animate-slide-up text-white">
+            The <span className="text-primary">2004 M00VE</span> Experience
           </h2>
-          <p className="text-lg text-muted-foreground animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            After 30 days of discipline, we celebrate like only Nigerians can. <span className="font-bold text-foreground">10,000+ strong.</span>
+          <p className="text-lg text-white/70 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+            After 30 days of discipline, we celebrate like only Nigerians can. <span className="font-bold text-white">10,000+ strong.</span>
           </p>
         </div>
 
@@ -58,14 +57,14 @@ const EventSection = () => {
           {features.map((feature, index) => (
             <div 
               key={index}
-              className="surreal-card rounded-xl p-6 text-center animate-slide-up depth-card"
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center animate-slide-up border-2 border-primary/20 hover:border-primary transition-all duration-300"
               style={{ animationDelay: `${0.1 * (index + 1)}s`, animationFillMode: 'forwards' }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center mx-auto mb-4 surreal-glow">
-                <HugeiconsIcon icon={feature.icon as IconSvgElement} size={28} className="text-secondary" />
+              <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4">
+                <HugeiconsIcon icon={feature.icon as IconSvgElement} size={28} className="text-primary-foreground" />
               </div>
-              <h4 className="font-display text-lg mb-2 text-foreground">{feature.title}</h4>
-              <p className="text-muted-foreground text-sm">{feature.description}</p>
+              <h4 className="font-display text-lg mb-2 text-white">{feature.title}</h4>
+              <p className="text-white/60 text-sm">{feature.description}</p>
             </div>
           ))}
         </div>
@@ -73,19 +72,19 @@ const EventSection = () => {
         {/* Event CTA */}
         <div className="text-center space-y-6 animate-fade-in" style={{ animationDelay: '0.6s' }}>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
-            <div className="glass-intense rounded-full px-4 py-2 flex items-center gap-2">
-              <span className="text-secondary">🎟️</span>
-              <span className="text-foreground font-semibold">FREE for 2004 Ambassadors</span>
+            <div className="bg-primary rounded-full px-4 py-2 flex items-center gap-2">
+              <span>🎟️</span>
+              <span className="text-primary-foreground font-semibold">FREE for 2004 Ambassadors</span>
             </div>
-            <div className="glass-intense rounded-full px-4 py-2 flex items-center gap-2">
+            <div className="bg-white/10 rounded-full px-4 py-2 flex items-center gap-2 border border-white/20">
               <span>💰</span>
-              <span className="text-foreground font-semibold">₦2,000 general admission</span>
+              <span className="text-white font-semibold">₦2,000 general admission</span>
             </div>
           </div>
           
           <Button 
             size="lg" 
-            className="urgency-pulse bg-secondary hover:bg-secondary-dark text-primary font-black group text-lg px-10 py-7 rounded-xl"
+            className="bg-primary hover:bg-primary-dark text-primary-foreground font-black group text-lg px-10 py-7 rounded-xl border-2 border-primary"
           >
             <span className="flex items-center gap-2">
               🎟️ REGISTER FOR APRIL 4TH

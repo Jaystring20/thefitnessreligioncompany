@@ -22,40 +22,37 @@ const SolutionSection = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-background cinematic-vignette">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-lime w-[600px] h-[600px] top-0 -left-64 opacity-50" />
-      <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] bottom-20 -right-48 opacity-40" />
-      <div className="absolute inset-0 gradient-mesh opacity-50"></div>
+    <section className="relative overflow-hidden bg-secondary cinematic-vignette">
+      {/* Teal Background with subtle orbs */}
+      <div className="surreal-orb surreal-orb-lime w-[500px] h-[500px] top-0 -left-48 opacity-20" />
+      <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] bottom-20 -right-48 opacity-15" />
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary font-semibold text-sm mb-6 neon-highlight">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm mb-6">
             <HugeiconsIcon icon={FlashIcon} size={16} />
             <span>CHOOSE YOUR PATH</span>
           </div>
-          <h2 className="mb-4">
-            2004 Wasn't Invented. <span className="text-secondary">It Was Discovered Through Struggle.</span>
+          <h2 className="mb-4 text-white">
+            2004 Wasn't Invented. <span className="text-primary">It Was Discovered.</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-white/70">
             Our founder was stuck in the same cycle. Then one day, he stopped asking "How do I get motivated?" and started asking: 
-            <span className="font-semibold text-foreground"> "What's the absolute minimum I can do today that would still count as progress?"</span>
+            <span className="font-semibold text-white"> "What's the absolute minimum I can do today that would still count as progress?"</span>
           </p>
         </div>
 
-        {/* The Answer: 2004 - MASSIVE */}
+        {/* The Answer: 2004 - MASSIVE, NO GLOW */}
         <div className="max-w-5xl mx-auto mb-16">
           <div className="relative text-center py-16 animate-slide-up">
-            {/* Giant 2004 Number */}
+            {/* Giant 2004 Number - Solid Color */}
             <div className="relative inline-block">
-              <p className="hero-number text-secondary">2004</p>
-              {/* Glow layers */}
-              <div className="absolute inset-0 blur-3xl opacity-30 bg-secondary rounded-full"></div>
+              <p className="hero-number text-primary">2004</p>
             </div>
             <div className="mt-8 space-y-2">
-              <p className="text-xl md:text-2xl text-foreground font-bold">The answer wasn't zero.</p>
-              <p className="text-lg text-muted-foreground">But it also wasn't the punishing two-hour gym session.</p>
-              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              <p className="text-xl md:text-2xl text-white font-bold">The answer wasn't zero.</p>
+              <p className="text-lg text-white/70">But it also wasn't the punishing two-hour gym session.</p>
+              <p className="text-white/60 mt-4 max-w-2xl mx-auto">
                 A number small enough that excuses couldn't touch it, but significant enough to create real momentum.
               </p>
             </div>
@@ -67,22 +64,22 @@ const SolutionSection = () => {
           {benefits.map((benefit, index) => (
             <div 
               key={index}
-              className="surreal-card rounded-xl p-8 transition-all duration-300 animate-slide-up depth-card text-center"
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-8 transition-all duration-300 animate-slide-up border-2 border-primary/20 hover:border-primary text-center"
               style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
             >
-              <div className="w-16 h-16 rounded-2xl bg-secondary/20 flex items-center justify-center mb-6 mx-auto surreal-glow">
-                <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={32} className="text-secondary" />
+              <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mb-6 mx-auto">
+                <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={32} className="text-primary-foreground" />
               </div>
-              <h4 className="font-display text-xl text-foreground mb-3">{benefit.title}</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
+              <h4 className="font-display text-xl text-white mb-3">{benefit.title}</h4>
+              <p className="text-white/70 text-sm leading-relaxed">{benefit.description}</p>
             </div>
           ))}
         </div>
 
         {/* Proverb */}
         <div className="text-center mt-16 animate-fade-in">
-          <p className="text-sm italic text-muted-foreground">"Sannu sannu, da gudu, rago ya kama kura"</p>
-          <p className="text-xs text-muted-foreground/70 mt-1">Slowly with speed, the tortoise caught the rat — Hausa</p>
+          <p className="text-sm italic text-white/50">"Sannu sannu, da gudu, rago ya kama kura"</p>
+          <p className="text-xs text-white/40 mt-1">Slowly with speed, the tortoise caught the rat — Hausa</p>
         </div>
       </div>
     </section>
