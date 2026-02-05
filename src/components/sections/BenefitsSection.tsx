@@ -21,23 +21,19 @@ const BenefitsSection = () => {
   ];
 
   return (
-    <section id="rewards" className="relative bg-primary overflow-hidden cinematic-vignette">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-lime w-96 h-96 -top-48 -left-48 opacity-50" />
-      <div className="surreal-orb surreal-orb-coral w-[500px] h-[500px] top-1/2 -right-64 opacity-40" />
-      <div className="surreal-orb surreal-orb-navy w-72 h-72 bottom-10 left-1/3 opacity-30" />
-      <div className="absolute inset-0 gradient-mesh opacity-50"></div>
-
+    <section id="rewards" className="relative bg-primary overflow-hidden">
+      {/* Solid Lime Background */}
+      
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/20 text-secondary font-semibold text-sm mb-6 neon-highlight">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground text-secondary font-semibold text-sm mb-6">
             <HugeiconsIcon icon={GiftIcon} size={16} />
             <span>BECOME A 2004 AMBASSADOR</span>
           </div>
           <h2 className="mb-4 text-primary-foreground">
             Complete 20 of 30 Days. <span className="text-secondary">Become An Ambassador.</span>
           </h2>
-          <p className="text-lg text-primary-foreground/70">
+          <p className="text-lg text-primary-foreground/80">
             Your consistency doesn't just pay off. It transforms who you are.
           </p>
         </div>
@@ -45,40 +41,40 @@ const BenefitsSection = () => {
         {/* Two Column Layout - Perks vs Requirements */}
         <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {/* What You Get */}
-          <div className="event-card rounded-2xl p-8 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+          <div className="bg-primary-foreground rounded-2xl p-8 animate-slide-up shadow-xl" style={{ animationDelay: '0.1s' }}>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center surreal-glow">
-                <HugeiconsIcon icon={GiftIcon} size={24} className="text-secondary" />
+              <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center">
+                <HugeiconsIcon icon={GiftIcon} size={24} className="text-primary-foreground" />
               </div>
-              <h3 className="font-display text-2xl text-primary-foreground">WHAT YOU GET</h3>
+              <h3 className="font-display text-2xl text-secondary">WHAT YOU GET</h3>
             </div>
             <ul className="space-y-4">
               {perks.map((perk, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    <HugeiconsIcon icon={Tick02Icon} size={14} className="text-primary" />
+                  <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <HugeiconsIcon icon={Tick02Icon} size={14} className="text-primary-foreground" />
                   </div>
-                  <span className="text-primary-foreground/90">{perk}</span>
+                  <span className="text-secondary/90">{perk}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* What It Takes */}
-          <div className="event-card rounded-2xl p-8 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <div className="bg-primary-foreground rounded-2xl p-8 animate-slide-up shadow-xl" style={{ animationDelay: '0.2s' }}>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-accent-energy/20 flex items-center justify-center surreal-glow-coral">
-                <HugeiconsIcon icon={Target01Icon} size={24} className="text-accent-energy" />
+              <div className="w-12 h-12 rounded-xl bg-accent-energy flex items-center justify-center">
+                <HugeiconsIcon icon={Target01Icon} size={24} className="text-white" />
               </div>
-              <h3 className="font-display text-2xl text-primary-foreground">WHAT IT TAKES</h3>
+              <h3 className="font-display text-2xl text-secondary">WHAT IT TAKES</h3>
             </div>
             <ul className="space-y-4">
               {requirements.map((req, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full border-2 border-accent-energy/50 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full border-2 border-accent-energy flex items-center justify-center shrink-0 mt-0.5">
                     <div className="w-2 h-2 rounded-full bg-accent-energy"></div>
                   </div>
-                  <span className="text-primary-foreground/90">{req}</span>
+                  <span className="text-secondary/90">{req}</span>
                 </li>
               ))}
             </ul>
@@ -87,10 +83,10 @@ const BenefitsSection = () => {
 
         {/* Cultural Anchor */}
         <div className="text-center mt-12 animate-fade-in">
-          <p className="text-sm italic text-primary-foreground/50">
+          <p className="text-sm italic text-primary-foreground/70">
             "Ọmọ tí a kò bá kọ́, ilẹ̀ á kọ́ ọ́" — The child not corrected by people will be corrected by the earth
           </p>
-          <p className="text-xs text-primary-foreground/40 mt-1">Yoruba Proverb</p>
+          <p className="text-xs text-primary-foreground/50 mt-1">Yoruba Proverb</p>
         </div>
       </div>
     </section>
