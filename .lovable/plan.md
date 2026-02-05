@@ -1,208 +1,248 @@
 
-# Design Transformation: Nostalgic to Hyper-Realistic & Surreal
+# Event Landing Page Funnel Transformation
 
 ## Overview
-This plan removes the "Tripod That Powers The Movement" (Ecosystem) section entirely and transforms the landing page visual language from nostalgic/blueprint architectural aesthetics to a **hyper-realistic, surreal, and intense** visual direction that creates an immersive, almost cinematic experience.
+Transform the current informational landing page into a **high-energy event funnel** that captures the dramatic, intense visual style of the Fitness Religion brand. The page should feel like a premium fitness event invitation - bold, urgent, and impossible to ignore.
 
 ---
 
-## Changes Summary
+## Key Design Elements from Reference Images
 
-### 1. Remove Ecosystem Section
-- Delete `src/components/sections/EcosystemSection.tsx`
-- Remove import and usage from `src/pages/Index.tsx`
-
-### 2. Replace Design System
-| Current (Nostalgic) | New (Hyper-Realistic/Surreal) |
-|---------------------|------------------------------|
-| Blueprint grid patterns | Gradient mesh backgrounds |
-| Orange corner brackets | Glowing edge highlights |
-| B&W athlete photos with motion blur | Full-color vivid imagery |
-| Wireframe overlays | Glass morphism with depth |
-| Technical drawing lines | Smooth radial gradients |
-| Flat geometric shapes | 3D-depth layered elements |
+| Element | Implementation |
+|---------|----------------|
+| **Dark dramatic backgrounds** | Near-black base with intense green/coral highlights |
+| **Full-bleed athlete imagery** | Motion blur, high contrast, dynamic poses |
+| **Oversized bold typography** | Anton font at 120px+, uppercase, tight tracking |
+| **Neon green accents** | Lime green (#7AC943) on dark navy backgrounds |
+| **Glass morphism overlays** | Text boxes with blur + transparency on images |
+| **Event urgency** | Countdown timer, "JOIN NOW" prominent CTAs |
+| **Social proof** | "10,000+ Joining", community stats |
 
 ---
 
-## Visual Direction: Hyper-Realistic & Surreal
+## Implementation Plan
 
-### New Design Language
-- **Deep gradients** with smooth color transitions
-- **Neon glow effects** on key elements (lime green, coral highlights)
-- **Glass morphism** cards with blur and translucency
-- **Surreal lighting** - dramatic shadows and highlights
-- **Layered depth** - elements floating with shadows
-- **Intense color saturation** for high energy feel
-- **Cinematic atmosphere** - dark bases with bright accent pops
+### Step 1: Hero Section - Full Event Impact
 
----
+**Transform the hero to event-style funnel header:**
+- Full-viewport height (100vh)
+- Dark navy/black gradient background with dramatic gradient mesh
+- Massive "THE 2004 M00VE" headline with neon glow
+- Subhead: "A Strong Body Is The Foundation Of Every Legacy"
+- Large countdown timer to April 4th, 2026
+- Single dominant CTA: "JOIN THE MOVEMENT NOW"
+- Add placeholder for athlete silhouette imagery (motion blur effect via CSS)
+- Stats bar: "10,000+ Ambassadors | 30-Day Challenge | FREE Entry"
 
-## Implementation Steps
+### Step 2: Create Countdown Timer Component
 
-### Step 1: Remove Ecosystem Section
-**Files to modify:**
-- `src/pages/Index.tsx` - Remove EcosystemSection import and usage
-- Delete `src/components/sections/EcosystemSection.tsx`
+**New component: `CountdownTimer.tsx`**
+- Days, Hours, Minutes, Seconds display
+- Neon glow styling on numbers
+- "CHALLENGE STARTS IN:" label
+- Glass morphism background
 
-### Step 2: Replace CSS Utilities
-**File: `src/index.css`**
+### Step 3: Problem Section - Dramatic Intensity
 
-Remove nostalgic classes:
-- `.blueprint-frame` and all `.blueprint-corner-*` classes
-- `.athlete-photo` and `.athlete-photo-container`
-- `.section-divider-blueprint`
-- `.wireframe-overlay` and `.wireframe-line`
-- `.blueprint-grid-dense`
-- `.geometric-accent-lime` and `.geometric-accent-coral`
-- `.motion-blur-edge`
-- `.architectural-cross`
+**Transform with event funnel urgency:**
+- Add "WHY THIS MATTERS" bold section header
+- Keep pain points but style as urgent callouts
+- Dark background with coral/red accent overlays
+- Glass card styling with neon borders
 
-Add hyper-realistic/surreal classes:
-- `.surreal-glow` - Neon border glow effect
-- `.depth-card` - 3D floating card with intense shadow
-- `.gradient-mesh` - Complex gradient background
-- `.glass-intense` - Strong glass morphism
-- `.neon-highlight` - Glowing accent borders
-- `.surreal-orb` - Vivid, saturated background orbs
-- `.intense-shadow` - Deep dramatic shadows
-- `.float-3d` - Enhanced floating animation
+### Step 4: Solution Section - The 2004 Principle
 
-### Step 3: Update Hero Section
-**File: `src/components/sections/HeroSection.tsx`**
-- Replace `blueprint-grid` with `gradient-mesh`
-- Update orb classes to use `surreal-orb` variants
-- Add neon glow effects to cards
-- Intensify color saturation
+**Make the "2004" number a hero moment:**
+- Massive "2004" number (200px+) with intense glow
+- Three pathway cards (Steps/Seconds/Reps) with 3D depth
+- Strong visual hierarchy
+- Add "CHOOSE YOUR PATH" header
 
-### Step 4: Update Section Backgrounds
-**Files to update:**
-- `src/components/sections/ProblemSection.tsx`
-- `src/components/sections/SolutionSection.tsx`
-- `src/components/sections/HowItWorksSection.tsx`
-- `src/components/sections/BenefitsSection.tsx`
-- `src/components/sections/PortfolioSection.tsx`
-- `src/components/sections/TestimonialsSection.tsx`
-- `src/components/sections/FinalCTASection.tsx`
+### Step 5: Benefits/Rewards Section - Ambassador Perks Style
 
-Changes per section:
-- Replace orb classes with surreal variants
-- Add glass-intense styling to cards
-- Apply neon-highlight to accent elements
-- Remove any blueprint references
+**Match the "REQUIREMENTS" and "PERKS" layout from reference:**
+- Two-column layout on desktop
+- "WHAT YOU GET" section (perks)
+- "WHAT IT TAKES" section (commitment)
+- Bullet list with lime green checkmarks
+- Glass morphism cards
 
-### Step 5: Update Footer
-**File: `src/components/Footer.tsx`**
-- Remove `blueprint-grid opacity-30` class
-- Replace with `gradient-mesh` background
+### Step 6: Event Section Enhancement
 
-### Step 6: Prepare for Image Integration
-Create placeholder structure for uploaded imagery:
-- Add image containers in Hero section
-- Prepare backdrop slots for immersive imagery
-- Set up overlay effects for photo integration
+**The April 4th Event - Full Immersion:**
+- Full-width dark section with intense gradient
+- Event logo/branding prominent
+- Feature cards for activities (Marathon, Bootcamp, Vibe Village)
+- Location + pricing prominent
+- Large "REGISTER NOW" CTA
 
----
+### Step 7: Social Proof/Testimonials
 
-## New CSS Classes (Technical Details)
+**Event funnel style:**
+- Large quote typography
+- Avatar strips showing "Ambassadors joining"
+- Stats counters with animation
+- "Built by Discipline. Backed by Community." tagline
+
+### Step 8: Final CTA - Urgency Close
+
+**The conversion section:**
+- Repeat countdown timer
+- "Don't miss out" urgency copy
+- Final large CTA button
+- Scarcity messaging
+
+### Step 9: CSS Enhancements
+
+**Add new utilities for event funnel styling:**
 
 ```text
-/* Surreal Glow Effect */
-.surreal-glow {
-  box-shadow: 
-    0 0 20px hsl(100 70% 45% / 0.3),
-    0 0 60px hsl(100 70% 45% / 0.1);
-}
-
-/* Gradient Mesh Background */
-.gradient-mesh {
-  background: 
-    radial-gradient(at 20% 30%, hsl(100 70% 45% / 0.15) 0, transparent 50%),
-    radial-gradient(at 80% 70%, hsl(16 100% 55% / 0.1) 0, transparent 50%),
-    radial-gradient(at 50% 50%, hsl(222 47% 20% / 0.05) 0, transparent 70%);
-}
-
-/* Intense Glass Morphism */
-.glass-intense {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-/* Neon Highlight Border */
-.neon-highlight {
-  border: 1px solid hsl(100 70% 45% / 0.5);
-  box-shadow: 
-    inset 0 0 20px hsl(100 70% 45% / 0.1),
-    0 0 30px hsl(100 70% 45% / 0.15);
-}
-
-/* Surreal Background Orbs */
-.surreal-orb {
-  background: radial-gradient(
-    circle,
-    hsl(100 80% 50% / 0.4) 0%,
-    hsl(100 70% 45% / 0.2) 40%,
-    transparent 70%
-  );
-  filter: blur(40px);
-  mix-blend-mode: screen;
-}
-
-/* 3D Floating Card */
-.depth-card {
-  transform: perspective(1000px) translateZ(0);
-  transition: transform 0.5s ease;
-  box-shadow:
-    0 25px 50px -12px rgba(0, 0, 0, 0.4),
-    0 12px 24px -8px rgba(0, 0, 0, 0.3);
-}
-
-.depth-card:hover {
-  transform: perspective(1000px) translateZ(20px) translateY(-8px);
-}
-
-/* Intense Shadow */
-.intense-shadow {
-  box-shadow:
-    0 20px 40px -15px rgba(0, 0, 0, 0.5),
-    0 10px 20px -10px rgba(0, 0, 0, 0.4);
-}
+.event-hero-bg - Ultra-dark gradient with mesh overlay
+.headline-massive - 120px+ responsive font sizing
+.countdown-glow - Neon number styling
+.event-card - Glass morphism with stronger borders
+.athlete-overlay - CSS patterns for athlete silhouette effect
+.urgency-pulse - Animated pulsing for CTAs
+.stat-counter - Large animated numbers
 ```
 
 ---
 
-## Files Modified Summary
+## Technical Changes
 
-| File | Action |
-|------|--------|
-| `src/pages/Index.tsx` | Remove EcosystemSection |
-| `src/components/sections/EcosystemSection.tsx` | DELETE |
-| `src/index.css` | Replace nostalgic with surreal classes |
-| `src/components/sections/HeroSection.tsx` | Update to surreal styling |
-| `src/components/sections/ProblemSection.tsx` | Update backgrounds |
-| `src/components/sections/SolutionSection.tsx` | Update backgrounds |
-| `src/components/sections/HowItWorksSection.tsx` | Update backgrounds |
-| `src/components/sections/BenefitsSection.tsx` | Update backgrounds |
-| `src/components/sections/PortfolioSection.tsx` | Update backgrounds |
-| `src/components/sections/TestimonialsSection.tsx` | Update backgrounds |
-| `src/components/sections/FinalCTASection.tsx` | Update backgrounds |
-| `src/components/Footer.tsx` | Remove blueprint styling |
+### New Components to Create
 
----
+1. **`src/components/CountdownTimer.tsx`**
+   - Countdown to April 4th, 2026
+   - Days/Hours/Minutes/Seconds display
+   - Neon glow styling
 
-## Image Integration (Next Step)
-The uploaded images could not be extracted from the zip file. Once you re-upload the individual images, I will:
-1. Copy them to `src/assets/` directory
-2. Integrate them as hero backgrounds with overlay effects
-3. Add them to relevant sections with surreal styling treatments
-4. Apply cinematic color grading and depth effects
+2. **`src/components/StatCounter.tsx`**
+   - Animated number display
+   - For "10,000+ Ambassadors" etc.
+
+### Files to Modify
+
+1. **`src/components/sections/HeroSection.tsx`**
+   - Full event funnel redesign
+   - Add countdown timer
+   - Massive headline treatment
+   - Stats bar
+
+2. **`src/components/sections/ProblemSection.tsx`**
+   - Darker, more urgent styling
+   - Event-focused messaging
+
+3. **`src/components/sections/SolutionSection.tsx`**
+   - Giant "2004" hero moment
+   - Enhanced card styling
+
+4. **`src/components/sections/BenefitsSection.tsx`**
+   - Ambassador perks layout
+   - Requirements/Perks two-column
+
+5. **`src/components/sections/PortfolioSection.tsx`** (Event)
+   - Enhanced event details
+   - Activity cards
+
+6. **`src/components/sections/TestimonialsSection.tsx`**
+   - Community stats integration
+   - Larger quote styling
+
+7. **`src/components/sections/FinalCTASection.tsx`**
+   - Urgency close
+   - Repeat countdown
+
+8. **`src/index.css`**
+   - Event funnel utilities
+   - Enhanced animations
+   - Massive typography classes
+
+### Visual Structure
+
+```text
++==================================================+
+|                   HEADER                          |
+|  [2004 M00VE logo]              [Join Now] [☾]   |
++==================================================+
+|                                                  |
+|           ████████  THE 2004  ████████           |
+|                   M00VE                          |
+|                                                  |
+|  "A Strong Body Is The Foundation Of Every       |
+|            Legacy You'll Ever Build"             |
+|                                                  |
+|         ┌─────────────────────────────┐          |
+|         │  ⏱️ CHALLENGE STARTS IN:    │          |
+|         │  45 : 12 : 08 : 32          │          |
+|         │  DAYS  HRS  MIN  SEC        │          |
+|         └─────────────────────────────┘          |
+|                                                  |
+|         [ ⚡ JOIN THE MOVEMENT NOW ]             |
+|                                                  |
+|   10,000+ Joining  •  FREE Entry  •  30 Days    |
++==================================================+
+|                                                  |
+|              WHY THIS MATTERS                    |
+|                                                  |
+| [Problem cards with urgent styling]              |
+|                                                  |
++==================================================+
+|                                                  |
+|              CHOOSE YOUR PATH                    |
+|                                                  |
+|                    2004                          |
+|              (massive glowing)                   |
+|                                                  |
+|  ┌─────────┐  ┌─────────┐  ┌─────────┐          |
+|  │  STEPS  │  │ SECONDS │  │  REPS   │          |
+|  └─────────┘  └─────────┘  └─────────┘          |
+|                                                  |
++==================================================+
+|                                                  |
+|      WHAT YOU GET          WHAT IT TAKES        |
+|                                                  |
+|  ✓ Ambassador badge      • 30 days commitment   |
+|  ✓ Free event access     • Daily 2004 routine   |
+|  ✓ Community access      • Share your journey   |
+|  ✓ Exclusive merch       • Stay consistent      |
+|                                                  |
++==================================================+
+|                                                  |
+|           APRIL 4TH, 2026 • LAGOS               |
+|           THE 2004 M00VE EXPERIENCE              |
+|                                                  |
+| [Marathon] [Bootcamp] [Vibe Village] [Pavilion] |
+|                                                  |
+|         [ 🎟️ REGISTER FOR THE EVENT ]           |
+|                                                  |
++==================================================+
+|                                                  |
+|          "Built by Discipline.                   |
+|           Backed by Community."                  |
+|                                                  |
+|    [Testimonial quotes + avatars]               |
+|                                                  |
++==================================================+
+|                                                  |
+|              YOUR LEGACY STARTS NOW              |
+|                                                  |
+|         ⏱️ [Countdown Timer]                     |
+|                                                  |
+|        [ ⚡ JOIN THE #2004M00VE NOW ]            |
+|                                                  |
++==================================================+
+```
 
 ---
 
 ## Expected Visual Outcome
-- **Intense atmosphere** - Dark, cinematic base with bright accents
-- **Depth and dimension** - Cards that feel 3D and layered
-- **Glowing energy** - Neon lime and coral highlights
-- **Immersive feel** - Like stepping into a fitness experience
-- **Premium quality** - High-end, modern web aesthetics
-- **Surreal beauty** - Almost dreamlike intensity
+
+- **High-impact event funnel** feel from the first scroll
+- **Urgency and excitement** through countdown and bold CTAs
+- **Premium athletic energy** matching Fitness Religion brand
+- **Dark, intense atmosphere** with neon lime accents
+- **Clear conversion path** - single-minded "JOIN" focus
+- **Mobile-optimized** for social media traffic
+- **Hyper-realistic, surreal intensity** throughout
+
