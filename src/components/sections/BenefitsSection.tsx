@@ -1,80 +1,96 @@
- import { HugeiconsIcon } from '@hugeicons/react';
- import { Award01Icon, GiftIcon, StarIcon, AwardIcon, FireIcon, UserGroupIcon } from '@hugeicons/core-free-icons';
- import type { IconSvgElement } from '@hugeicons/react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Tick02Icon, Target01Icon, GiftIcon } from '@hugeicons/core-free-icons';
 
 const BenefitsSection = () => {
-  const benefits = [
-    {
-       icon: Award01Icon,
-       title: "Become A 2004 Ambassador",
-       description: "Official digital certificate, physical event lanyard, and public recognition as someone who doesn't quit."
-    },
-    {
-       icon: GiftIcon,
-       title: "Exclusive Prizes",
-       description: "Gym memberships, smoothie vouchers, wearable tech, and cash prizes for top performers."
-    },
-    {
-       icon: StarIcon,
-       title: "VIP Event Access",
-       description: "Priority entry, front-row positioning, and recognition on stage at the April 4th Experience."
-    },
-    {
-       icon: AwardIcon,
-       title: "Leaderboard Recognition",
-       description: "Top performers get featured across all social media channels. You become living proof."
-    },
-    {
-       icon: FireIcon,
-       title: "Streak Insurance",
-       description: "Missed a day? Invite two people, and your streak gets saved. Discipline isn't perfection—it's persistence."
-    },
-    {
-       icon: UserGroupIcon,
-       title: "Tribe Connection",
-       description: "People who check on you when you don't post. People who celebrate your streaks. A real community."
-    }
+  const perks = [
+    "Official 2004 Ambassador digital certificate",
+    "Physical event lanyard at April 4th Experience",
+    "FREE VIP access to the grand finale event",
+    "Exclusive prizes: gym memberships, wearable tech, cash",
+    "Leaderboard recognition across all channels",
+    "Lifetime access to the 2004 Ambassador community"
+  ];
+
+  const requirements = [
+    "Commit to 30 days of the 2004 challenge",
+    "Complete your daily 2004 (steps, seconds, or reps)",
+    "Post your proof with #2004M00VE",
+    "Tag @fitnessreligion on Instagram/TikTok",
+    "Nominate two friends to join the movement",
+    "Stay consistent—Streak Insurance available"
   ];
 
   return (
-     <section id="rewards" className="relative bg-gradient-to-b from-background to-muted/30 overflow-hidden cinematic-vignette">
+    <section id="rewards" className="relative bg-primary overflow-hidden cinematic-vignette">
       {/* Background orbs */}
-       <div className="surreal-orb surreal-orb-lime w-72 h-72 -top-36 -left-36 opacity-40" />
-       <div className="surreal-orb surreal-orb-coral w-96 h-96 top-1/2 -right-48 opacity-30" />
-       <div className="surreal-orb surreal-orb-navy w-56 h-56 bottom-10 left-1/3 opacity-30" />
-       <div className="absolute inset-0 gradient-mesh opacity-40"></div>
+      <div className="surreal-orb surreal-orb-lime w-96 h-96 -top-48 -left-48 opacity-50" />
+      <div className="surreal-orb surreal-orb-coral w-[500px] h-[500px] top-1/2 -right-64 opacity-40" />
+      <div className="surreal-orb surreal-orb-navy w-72 h-72 bottom-10 left-1/3 opacity-30" />
+      <div className="absolute inset-0 gradient-mesh opacity-50"></div>
 
       <div className="section-container relative z-10">
         <div className="section-header max-w-3xl mx-auto animate-fade-in">
-           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary-dark dark:text-secondary font-semibold text-sm mb-6">
-              <HugeiconsIcon icon={GiftIcon} size={16} />
-             <span>Complete 20 of 30 Days</span>
-           </div>
-           <h2 className="mb-4">Your Consistency Doesn't Just Pay Off. It Transforms Who You Are.</h2>
-          <p className="text-lg text-muted-foreground">
-             "Ọmọ tí a kò bá kọ́, ilẹ̀ á kọ́ ọ́" — The child not corrected by people will be corrected by the earth (Yoruba)
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/20 text-secondary font-semibold text-sm mb-6 neon-highlight">
+            <HugeiconsIcon icon={GiftIcon} size={16} />
+            <span>BECOME A 2004 AMBASSADOR</span>
+          </div>
+          <h2 className="mb-4 text-primary-foreground">
+            Complete 20 of 30 Days. <span className="text-secondary">Become An Ambassador.</span>
+          </h2>
+          <p className="text-lg text-primary-foreground/70">
+            Your consistency doesn't just pay off. It transforms who you are.
           </p>
         </div>
 
-        {/* Benefits Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {benefits.map((benefit, index) => (
-            <div 
-              key={index}
-               className="group surreal-card rounded-2xl p-6 transition-all duration-300 animate-slide-up depth-card"
-               style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'forwards' }}
-            >
-               <div className="w-14 h-14 rounded-xl bg-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-all duration-300 surreal-glow">
-                  <HugeiconsIcon icon={benefit.icon as IconSvgElement} size={28} className="text-secondary group-hover:scale-110 transition-transform duration-300" />
+        {/* Two Column Layout - Perks vs Requirements */}
+        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {/* What You Get */}
+          <div className="event-card rounded-2xl p-8 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center surreal-glow">
+                <HugeiconsIcon icon={GiftIcon} size={24} className="text-secondary" />
               </div>
-               <h4 className="text-lg font-display text-card-foreground mb-2 group-hover:text-secondary transition-colors duration-300 normal-case">
-                {benefit.title}
-              </h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {benefit.description}
-              </p>
+              <h3 className="font-display text-2xl text-primary-foreground">WHAT YOU GET</h3>
             </div>
-          ))}
+            <ul className="space-y-4">
+              {perks.map((perk, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-0.5">
+                    <HugeiconsIcon icon={Tick02Icon} size={14} className="text-primary" />
+                  </div>
+                  <span className="text-primary-foreground/90">{perk}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* What It Takes */}
+          <div className="event-card rounded-2xl p-8 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-accent-energy/20 flex items-center justify-center surreal-glow-coral">
+                <HugeiconsIcon icon={Target01Icon} size={24} className="text-accent-energy" />
+              </div>
+              <h3 className="font-display text-2xl text-primary-foreground">WHAT IT TAKES</h3>
+            </div>
+            <ul className="space-y-4">
+              {requirements.map((req, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full border-2 border-accent-energy/50 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-2 h-2 rounded-full bg-accent-energy"></div>
+                  </div>
+                  <span className="text-primary-foreground/90">{req}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Cultural Anchor */}
+        <div className="text-center mt-12 animate-fade-in">
+          <p className="text-sm italic text-primary-foreground/50">
+            "Ọmọ tí a kò bá kọ́, ilẹ̀ á kọ́ ọ́" — The child not corrected by people will be corrected by the earth
+          </p>
+          <p className="text-xs text-primary-foreground/40 mt-1">Yoruba Proverb</p>
         </div>
       </div>
     </section>
