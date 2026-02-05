@@ -1,0 +1,24 @@
+{
+  "name": "Innerspace Integrations and Innovation",
+  "short_name": "Innerspace",
+  "description": "Nigerian interior decorating studio offering guided design journeys for homes, offices, and businesses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F2ED",
+  "theme_color": "#0D9488",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
