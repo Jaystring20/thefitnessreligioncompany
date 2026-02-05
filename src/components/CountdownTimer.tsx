@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface TimeLeft {
   days: number;
@@ -9,6 +9,7 @@ interface TimeLeft {
 
 const CountdownTimer = () => {
   const targetDate = new Date('2026-04-04T00:00:00').getTime();
+  const prevTimeRef = useRef<TimeLeft | null>(null);
 
   const calculateTimeLeft = (): TimeLeft => {
     const now = new Date().getTime();
@@ -27,31 +28,47 @@ const CountdownTimer = () => {
   };
 
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
+  const [flipping, setFlipping] = useState<{ [key: string]: boolean }>({});
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      const newTime = calculateTimeLeft();
+      
+      // Detect which units changed for flip animation
+      if (prevTimeRef.current) {
+        const changes: { [key: string]: boolean } = {};
+        if (newTime.seconds !== prevTimeRef.current.seconds) changes.seconds = true;
+        if (newTime.minutes !== prevTimeRef.current.minutes) changes.minutes = true;
+        if (newTime.hours !== prevTimeRef.current.hours) changes.hours = true;
+        if (newTime.days !== prevTimeRef.current.days) changes.days = true;
+        
+        setFlipping(changes);
+        setTimeout(() => setFlipping({}), 300);
+      }
+      
+      prevTimeRef.current = newTime;
+      setTimeLeft(newTime);
     }, 1000);
 
     return () => clearInterval(timer);
   }, []);
 
   const timeUnits = [
-    { value: timeLeft.days, label: 'DAYS' },
-    { value: timeLeft.hours, label: 'HRS' },
-    { value: timeLeft.minutes, label: 'MIN' },
-    { value: timeLeft.seconds, label: 'SEC' },
+    { value: timeLeft.days, label: 'DAYS', key: 'days' },
+    { value: timeLeft.hours, label: 'HRS', key: 'hours' },
+    { value: timeLeft.minutes, label: 'MIN', key: 'minutes' },
+    { value: timeLeft.seconds, label: 'SEC', key: 'seconds' },
   ];
 
   return (
     <div className="countdown-container">
-      <p className="text-sm font-semibold text-secondary mb-4 tracking-widest animate-pulse">
+      <p className="text-sm font-semibold text-secondary mb-4 tracking-widest animate-pulse-soft">
         ⏱️ CHALLENGE STARTS IN
       </p>
       <div className="flex items-center justify-center gap-3 md:gap-6">
         {timeUnits.map((unit, index) => (
-          <div key={unit.label} className="flex items-center gap-3 md:gap-6">
-            <div className="countdown-unit">
+          <div key={unit.key} className="flex items-center gap-3 md:gap-6">
+            <div className={`countdown-unit ${flipping[unit.key] ? 'animate-flip-in' : ''}`}>
               <div className="countdown-number">
                 {String(unit.value).padStart(2, '0')}
               </div>
