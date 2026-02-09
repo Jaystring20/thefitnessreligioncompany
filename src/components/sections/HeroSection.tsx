@@ -48,38 +48,6 @@ const HeroSection = () => {
               <CountdownTimer />
             </div>
 
-            {/* Dual CTAs */}
-            <div className="flex flex-wrap gap-4 opacity-0 animate-slide-up" style={{ animationDelay: '1.2s', animationFillMode: 'forwards' }}>
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
-                <span className="relative z-10 flex items-center gap-2">
-                  <HugeiconsIcon icon={FlashIcon} size={20} />
-                  JOIN THE MOVEMENT
-                  <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
-                </span>
-              </Button>
-              <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-base md:text-lg px-8 py-6 rounded-full">
-                EXPLORE THE CHALLENGE
-              </Button>
-            </div>
-
-            {/* Stats Bar */}
-            <div className="flex flex-wrap gap-6 pt-2 opacity-0 animate-fade-in" style={{ animationDelay: '1.4s', animationFillMode: 'forwards' }}>
-              <div className="flex items-center gap-2 text-primary-foreground/90">
-                <HugeiconsIcon icon={UserGroupIcon} size={18} className="text-secondary" />
-                <span className="font-bold">10,000+</span>
-                <span className="text-primary-foreground/60 text-sm">Joining</span>
-              </div>
-              <div className="flex items-center gap-2 text-primary-foreground/90">
-                <HugeiconsIcon icon={Calendar01Icon} size={18} className="text-secondary" />
-                <span className="font-bold">30</span>
-                <span className="text-primary-foreground/60 text-sm">Day Challenge</span>
-              </div>
-              <div className="flex items-center gap-2 text-primary-foreground/90">
-                <HugeiconsIcon icon={Tick02Icon} size={18} className="text-accent" />
-                <span className="font-bold text-accent">FREE</span>
-                <span className="text-primary-foreground/60 text-sm">Entry</span>
-              </div>
-            </div>
           </div>
 
           {/* RIGHT COLUMN - Athlete Image */}
@@ -87,6 +55,39 @@ const HeroSection = () => {
             <div className="relative hero-energy-trail">
               <img alt="Athlete in motion" className="relative z-10 w-full max-w-lg lg:max-w-xl h-auto object-cover rounded-2xl" src="/lovable-uploads/258a8174-25d3-4db3-bcd6-318b4c9a54bb.jpg" />
             </div>
+          </div>
+        </div>
+
+        {/* CTAs - Centered, full width */}
+        <div className="flex flex-wrap gap-4 justify-center mt-12 opacity-0 animate-slide-up" style={{ animationDelay: '1.2s', animationFillMode: 'forwards' }}>
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
+            <span className="relative z-10 flex items-center gap-2">
+              <HugeiconsIcon icon={FlashIcon} size={20} />
+              JOIN THE MOVEMENT
+              <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
+            </span>
+          </Button>
+          <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-base md:text-lg px-8 py-6 rounded-full">
+            EXPLORE THE CHALLENGE
+          </Button>
+        </div>
+
+        {/* Stats Bar - Centered, full width */}
+        <div className="flex flex-wrap gap-6 justify-center mt-8 opacity-0 animate-fade-in" style={{ animationDelay: '1.4s', animationFillMode: 'forwards' }}>
+          <div className="flex items-center gap-2 text-primary-foreground/90">
+            <HugeiconsIcon icon={UserGroupIcon} size={18} className="text-secondary" />
+            <span className="font-bold">10,000+</span>
+            <span className="text-primary-foreground/60 text-sm">Joining</span>
+          </div>
+          <div className="flex items-center gap-2 text-primary-foreground/90">
+            <HugeiconsIcon icon={Calendar01Icon} size={18} className="text-secondary" />
+            <span className="font-bold">30</span>
+            <span className="text-primary-foreground/60 text-sm">Day Challenge</span>
+          </div>
+          <div className="flex items-center gap-2 text-primary-foreground/90">
+            <HugeiconsIcon icon={Tick02Icon} size={18} className="text-accent" />
+            <span className="font-bold text-accent">FREE</span>
+            <span className="text-primary-foreground/60 text-sm">Entry</span>
           </div>
         </div>
       </div>
