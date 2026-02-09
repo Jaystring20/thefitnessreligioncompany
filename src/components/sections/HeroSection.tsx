@@ -12,7 +12,6 @@ const HeroSection = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const heroOpacity = Math.max(0, 1 - scrollY / 800);
   const textParallax = scrollY * 0.25;
   const imageParallax = scrollY * 0.12;
   const bgParallax = scrollY * 0.04;
@@ -59,7 +58,6 @@ const HeroSection = () => {
       {/* Main Content */}
       <div 
         className="section-container relative z-10 py-8"
-        style={{ opacity: heroOpacity }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[80vh]">
           
@@ -98,6 +96,7 @@ const HeroSection = () => {
                     WebkitTextFillColor: 'transparent',
                   }}
                 >
+                  2004
                 </span>
                 <span 
                   className="block animate-mask-reveal" 
@@ -186,7 +185,6 @@ const HeroSection = () => {
       {/* Scroll Indicator */}
       <div 
         className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-10"
-        style={{ opacity: heroOpacity }}
       >
         <div className="w-6 h-10 rounded-full border-2 border-secondary flex items-start justify-center p-2">
           <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
