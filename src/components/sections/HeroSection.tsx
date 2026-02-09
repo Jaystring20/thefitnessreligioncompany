@@ -132,6 +132,28 @@ const HeroSection = () => {
             style={{ transform: `translateY(${-imageParallax}px)` }}
           >
             <div className="relative hero-energy-trail">
+              {/* Energy orbs */}
+              <div className="absolute -top-8 -left-8 w-32 h-32 md:w-48 md:h-48 rounded-full bg-accent/15 blur-3xl animate-energy-orb-1 pointer-events-none" />
+              <div className="absolute -bottom-6 -right-6 w-28 h-28 md:w-40 md:h-40 rounded-full bg-secondary/20 blur-2xl animate-energy-orb-2 pointer-events-none" />
+              <div className="absolute top-1/3 -right-10 w-20 h-20 md:w-32 md:h-32 rounded-full bg-accent/10 blur-2xl animate-energy-orb-3 pointer-events-none" />
+              
+              {/* Particle dots */}
+              {[...Array(12)].map((_, i) => (
+                <div 
+                  key={i}
+                  className="absolute rounded-full pointer-events-none animate-particle"
+                  style={{
+                    width: `${3 + (i % 4) * 2}px`,
+                    height: `${3 + (i % 4) * 2}px`,
+                    background: i % 3 === 0 ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)',
+                    top: `${15 + (i * 7) % 75}%`,
+                    left: `${5 + (i * 11) % 90}%`,
+                    animationDelay: `${i * 0.6}s`,
+                    animationDuration: `${3 + (i % 3) * 2}s`,
+                  }}
+                />
+              ))}
+
               <img 
                 alt="Athlete in motion" 
                 className="relative z-10 w-full max-w-lg lg:max-w-xl h-auto object-cover rounded-2xl animate-cinematic-reveal" 
