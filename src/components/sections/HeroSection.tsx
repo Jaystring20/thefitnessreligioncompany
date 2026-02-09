@@ -12,15 +12,15 @@ const HeroSection = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const heroOpacity = Math.max(0, 1 - scrollY / 700);
-  const textParallax = scrollY * 0.3;
-  const imageParallax = scrollY * 0.15;
-  const bgParallax = scrollY * 0.05;
+  const heroOpacity = Math.max(0, 1 - scrollY / 800);
+  const textParallax = scrollY * 0.25;
+  const imageParallax = scrollY * 0.12;
+  const bgParallax = scrollY * 0.04;
 
   return (
     <section className="relative overflow-hidden min-h-screen flex items-center pt-24 md:pt-28">
       
-      {/* Ambient Gradient Background Layer */}
+      {/* Ambient Gradient Background — slow breathing */}
       <div 
         className="absolute inset-0 animate-ambient-gradient"
         style={{
@@ -30,30 +30,29 @@ const HeroSection = () => {
         }}
       />
 
-      {/* Geometric Accent 1 - Top right, gold outline rectangle */}
+      {/* Geometric Accent 1 — Architectural rectangle, top-right */}
       <div 
-        className="absolute top-[15%] right-[10%] w-48 h-48 md:w-72 md:h-72 border border-secondary/20 rounded-sm animate-geometric-float pointer-events-none"
+        className="absolute top-[12%] right-[8%] w-48 h-48 md:w-80 md:h-80 border border-secondary/12 rounded-sm animate-architectural-drift pointer-events-none"
         style={{ 
-          animationDelay: '0.1s',
-          transform: `rotate(12deg) translateY(${-scrollY * 0.08}px)`,
+          transform: `rotate(15deg) translateY(${-scrollY * 0.06}px)`,
         }}
       />
 
-      {/* Geometric Accent 2 - Bottom left, gold outline line */}
+      {/* Geometric Accent 2 — Circle, bottom-left */}
       <div 
-        className="absolute bottom-[20%] left-[5%] w-32 h-32 md:w-56 md:h-56 border border-secondary/15 rounded-full animate-geometric-float pointer-events-none"
-        style={{ 
-          animationDelay: '2s',
-          transform: `rotate(-8deg) translateY(${-scrollY * 0.12}px)`,
-        }}
-      />
-
-      {/* Geometric Accent 3 - Thin diagonal line */}
-      <div 
-        className="absolute top-[40%] left-[15%] w-px h-40 md:h-64 bg-gradient-to-b from-transparent via-secondary/20 to-transparent animate-geometric-float pointer-events-none"
+        className="absolute bottom-[18%] left-[4%] w-36 h-36 md:w-60 md:h-60 border border-secondary/10 rounded-full animate-architectural-drift pointer-events-none"
         style={{ 
           animationDelay: '4s',
-          transform: `rotate(25deg) translateY(${-scrollY * 0.06}px)`,
+          transform: `rotate(-5deg) translateY(${-scrollY * 0.09}px)`,
+        }}
+      />
+
+      {/* Geometric Accent 3 — Vertical gold thread */}
+      <div 
+        className="absolute top-[35%] left-[12%] w-px h-48 md:h-72 bg-gradient-to-b from-transparent via-secondary/15 to-transparent animate-architectural-drift pointer-events-none"
+        style={{ 
+          animationDelay: '6s',
+          transform: `rotate(20deg) translateY(${-scrollY * 0.05}px)`,
         }}
       />
 
@@ -64,38 +63,38 @@ const HeroSection = () => {
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[80vh]">
           
-          {/* LEFT COLUMN - Text Content with Parallax */}
+          {/* LEFT COLUMN — Text with parallax */}
           <div 
             className="space-y-6 lg:space-y-8 text-left order-1"
             style={{ transform: `translateY(${-textParallax}px)` }}
           >
-            {/* Badge - Clip reveal */}
+            {/* Badge — Grows from center */}
             <div 
-              className="inline-flex items-center gap-2 bg-accent rounded-full px-5 py-2.5 animate-clip-reveal"
-              style={{ animationDelay: '0.3s' }}
+              className="inline-flex items-center gap-2 bg-accent rounded-full px-5 py-2.5 animate-badge-reveal"
+              style={{ animationDelay: '0.2s' }}
             >
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
               <span className="text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
             </div>
 
-            {/* Headline - Staggered clip reveals */}
+            {/* Headline — Staggered mask reveals with dramatic timing */}
             <div className="space-y-1">
               <h1 className="headline-massive">
                 <span 
-                  className="block text-primary-foreground animate-clip-reveal" 
+                  className="block text-primary-foreground animate-mask-reveal" 
                   style={{ animationDelay: '0.5s' }}
                 >
                   THE
                 </span>
                 <span 
-                  className="block text-secondary animate-focus-pull" 
-                  style={{ animationDelay: '0.7s' }}
+                  className="block text-secondary animate-number-drop" 
+                  style={{ animationDelay: '0.9s' }}
                 >
                   2004
                 </span>
                 <span 
-                  className="block animate-clip-reveal" 
-                  style={{ animationDelay: '0.9s' }}
+                  className="block animate-mask-reveal" 
+                  style={{ animationDelay: '1.3s' }}
                 >
                   <span className="text-primary-foreground">M</span>
                   <span className="text-accent">00</span>
@@ -104,24 +103,24 @@ const HeroSection = () => {
               </h1>
             </div>
 
-            {/* Subtitle - Subtle fade up */}
+            {/* Subtitle — Gentle rise */}
             <p 
-              className="text-lg md:text-xl text-primary-foreground/80 max-w-md leading-relaxed italic font-light animate-subtle-fade-up" 
-              style={{ animationDelay: '1.1s' }}
+              className="text-lg md:text-xl text-primary-foreground/80 max-w-md leading-relaxed italic font-light animate-hero-rise" 
+              style={{ animationDelay: '1.7s' }}
             >
               From Healthy Bodies to Resilient Legacies
             </p>
 
-            {/* Countdown */}
+            {/* Countdown — Rises into view */}
             <div 
-              className="animate-subtle-fade-up" 
-              style={{ animationDelay: '1.3s' }}
+              className="animate-hero-rise" 
+              style={{ animationDelay: '2.0s' }}
             >
               <CountdownTimer />
             </div>
           </div>
 
-          {/* RIGHT COLUMN - Athlete Image with Focus Pull */}
+          {/* RIGHT COLUMN — Athlete with cinematic scale + focus pull */}
           <div 
             className="relative order-2 flex justify-center lg:justify-end"
             style={{ transform: `translateY(${-imageParallax}px)` }}
@@ -129,18 +128,18 @@ const HeroSection = () => {
             <div className="relative hero-energy-trail">
               <img 
                 alt="Athlete in motion" 
-                className="relative z-10 w-full max-w-lg lg:max-w-xl h-auto object-cover rounded-2xl animate-focus-pull" 
-                style={{ animationDelay: '0.4s' }}
+                className="relative z-10 w-full max-w-lg lg:max-w-xl h-auto object-cover rounded-2xl animate-cinematic-reveal" 
+                style={{ animationDelay: '0.6s' }}
                 src="/lovable-uploads/258a8174-25d3-4db3-bcd6-318b4c9a54bb.jpg" 
               />
             </div>
           </div>
         </div>
 
-        {/* CTAs - Centered */}
+        {/* CTAs — Gentle emergence, no blur */}
         <div 
-          className="flex flex-wrap gap-4 justify-center mt-12 animate-subtle-fade-up" 
-          style={{ animationDelay: '1.5s' }}
+          className="flex flex-wrap gap-4 justify-center mt-12 animate-gentle-emerge" 
+          style={{ animationDelay: '2.3s' }}
         >
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
             <span className="relative z-10 flex items-center gap-2">
@@ -154,10 +153,10 @@ const HeroSection = () => {
           </Button>
         </div>
 
-        {/* Stats Bar */}
+        {/* Stats Bar — Gentle emergence */}
         <div 
-          className="flex flex-wrap gap-6 justify-center mt-8 animate-subtle-fade-up" 
-          style={{ animationDelay: '1.7s' }}
+          className="flex flex-wrap gap-6 justify-center mt-8 animate-gentle-emerge" 
+          style={{ animationDelay: '2.6s' }}
         >
           <div className="flex items-center gap-2 text-primary-foreground/90">
             <HugeiconsIcon icon={UserGroupIcon} size={18} className="text-secondary" />
