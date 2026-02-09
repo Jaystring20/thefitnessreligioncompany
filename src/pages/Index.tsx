@@ -1,6 +1,7 @@
 import HeroSection from '@/components/sections/HeroSection';
 import ProblemSection from '@/components/sections/ProblemSection';
 import SolutionSection from '@/components/sections/SolutionSection';
+import ActivitiesSection from '@/components/sections/ActivitiesSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import EventSection from '@/components/sections/PortfolioSection';
 import BenefitsSection from '@/components/sections/BenefitsSection';
@@ -19,6 +20,7 @@ const Index = () => {
       <PartnersBar />
       <ProblemSection />
       <SolutionSection />
+      <ActivitiesSection />
       <section id="how-it-works">
         <HowItWorksSection />
       </section>
