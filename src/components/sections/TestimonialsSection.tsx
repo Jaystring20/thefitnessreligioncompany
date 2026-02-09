@@ -37,32 +37,28 @@ const TestimonialsSection = () => {
 
   return (
     <section className="relative overflow-hidden bg-background">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-teal w-[400px] h-[400px] -top-32 -left-32 opacity-15 animate-float-slow" />
-      <div className="surreal-orb surreal-orb-coral w-[350px] h-[350px] bottom-0 -right-32 opacity-20 animate-parallax" />
-      
       <div className="section-container relative z-10">
         {/* Stats Bar */}
         <div 
           ref={statsRef}
-          className={`flex flex-wrap justify-center gap-8 md:gap-16 mb-16 transition-all duration-700 ${
+          className={`flex flex-wrap justify-center gap-8 md:gap-16 mb-16 transition-all duration-500 ${
             statsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
           <div className="text-center hover-scale">
-            <div className="font-display text-5xl md:text-6xl text-secondary">
+            <div className="font-display text-5xl md:text-6xl text-secondary italic">
               <StatCounter end={10000} suffix="+" />
             </div>
             <p className="text-muted-foreground mt-2">Ambassadors Joining</p>
           </div>
           <div className="text-center hover-scale">
-            <div className="font-display text-5xl md:text-6xl text-secondary">
+            <div className="font-display text-5xl md:text-6xl text-secondary italic">
               <StatCounter end={30} />
             </div>
             <p className="text-muted-foreground mt-2">Day Challenge</p>
           </div>
           <div className="text-center hover-scale">
-            <div className="font-display text-5xl md:text-6xl text-secondary">
+            <div className="font-display text-5xl md:text-6xl text-secondary italic">
               <StatCounter end={47} />
             </div>
             <p className="text-muted-foreground mt-2">Longest Streak</p>
@@ -72,7 +68,7 @@ const TestimonialsSection = () => {
         {/* Section Header */}
         <div 
           ref={headerRef}
-          className={`section-header max-w-3xl mx-auto transition-all duration-700 ${
+          className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -90,14 +86,14 @@ const TestimonialsSection = () => {
           {testimonials.map((testimonial, index) => (
             <div 
               key={index}
-              className={`bg-card rounded-2xl p-8 relative group shadow-lg hover-lift transition-all duration-700 ${
+              className={`bg-card rounded-2xl p-8 relative group shadow-lg hover-lift transition-all duration-500 ${
                 testimonialsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={getDelay(index)}
             >
               {/* Quote Icon */}
-              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-secondary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <HugeiconsIcon icon={QuoteDownIcon} size={20} className="text-secondary-foreground" />
+              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-accent flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                <HugeiconsIcon icon={QuoteDownIcon} size={20} className="text-accent-foreground" />
               </div>
 
               {/* Quote */}
@@ -107,7 +103,7 @@ const TestimonialsSection = () => {
 
               {/* Author */}
               <div className="flex items-center gap-4 pt-4 border-t border-border">
-                <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground font-display text-xl group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground font-display text-xl group-hover:scale-110 transition-transform duration-200">
                   {testimonial.author.charAt(0)}
                 </div>
                 <div>

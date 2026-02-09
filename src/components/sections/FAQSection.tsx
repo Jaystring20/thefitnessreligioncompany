@@ -4,8 +4,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 
 const FAQSection = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: accordionRef, isVisible: accordionVisible } = useScrollAnimation();
+
   const faqs = [
     {
        question: "Do I need a gym membership?",
@@ -31,27 +35,34 @@ const FAQSection = () => {
 
   return (
     <section className="relative bg-muted/30 overflow-hidden">
-      {/* Background orbs */}
-      <div className="hero-orb hero-orb-teal w-56 h-56 -top-28 right-1/4 opacity-20" />
-      <div className="hero-orb hero-orb-mustard w-40 h-40 bottom-20 -left-20 opacity-25" />
-
       <div className="section-container relative z-10">
-        <div className="section-header max-w-3xl mx-auto animate-fade-in">
-           <h2 className="mb-4 normal-case">Frequently Asked Questions</h2>
+        <div 
+          ref={headerRef}
+          className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <h2 className="mb-4 normal-case text-primary">Frequently Asked Questions</h2>
           <p className="text-lg text-muted-foreground">
              Everything you need to know about the #2004M00VE challenge.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
+        <div 
+          ref={accordionRef}
+          className="max-w-3xl mx-auto"
+        >
           <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem 
                 key={index} 
                 value={`item-${index}`}
-                className={`glass-light-card dark:glass-dark-card rounded-xl px-6 border border-border/50 shadow-soft hover:shadow-medium hover:border-primary/30 transition-all duration-300 animate-slide-up animate-stagger-${(index % 3) + 1}`}
+                className={`bg-card rounded-xl px-6 border border-border/50 shadow-sm hover:shadow-md hover:border-secondary/30 transition-all duration-200 ${
+                  accordionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                }`}
+                style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <AccordionTrigger className="text-left font-semibold hover:text-primary transition-colors duration-300">
+                <AccordionTrigger className="text-left font-semibold hover:text-secondary transition-colors duration-200">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed">

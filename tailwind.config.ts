@@ -36,11 +36,6 @@ export default {
           light: "hsl(var(--secondary-light))",
           dark: "hsl(var(--secondary-dark))",
         },
-         energy: {
-           DEFAULT: "hsl(var(--accent-energy))",
-           light: "hsl(var(--accent-energy-light))",
-           dark: "hsl(var(--accent-energy-dark))",
-         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",

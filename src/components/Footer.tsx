@@ -8,13 +8,12 @@ const Footer = () => {
       
       {/* Main Footer */}
       <div className="bg-primary relative overflow-hidden">
-        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Logo */}
             <div className="flex items-center gap-2">
-              <span className="font-display text-2xl">
-                <span className="text-primary-foreground">20</span>
+              <span className="font-display text-2xl italic">
+                <span className="text-secondary">20</span>
                 <span className="text-secondary">0</span>
                 <span className="text-secondary">4</span>
                 <span className="text-primary-foreground ml-1">M</span>

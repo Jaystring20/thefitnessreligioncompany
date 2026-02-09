@@ -27,15 +27,11 @@ const SolutionSection = () => {
   ];
 
   return (
-    <section id="solution" className="relative overflow-hidden bg-primary cinematic-vignette">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-lime w-[500px] h-[500px] top-0 -left-48 opacity-20 animate-float-slow" />
-      <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] bottom-20 -right-48 opacity-15 animate-parallax" />
-
+    <section id="solution" className="relative overflow-hidden bg-primary">
       <div className="section-container relative z-10">
         <div 
           ref={headerRef}
-          className={`section-header max-w-3xl mx-auto transition-all duration-700 ${
+          className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -52,18 +48,18 @@ const SolutionSection = () => {
           </p>
         </div>
 
-        {/* The Answer: 2004 - MASSIVE, CORAL COLOR */}
+        {/* The Answer: 2004 - MASSIVE, GOLD COLOR */}
         <div className="max-w-5xl mx-auto mb-16">
           <div 
             ref={numberRef}
-            className={`relative text-center py-16 transition-all duration-1000 ${
+            className={`relative text-center py-16 transition-all duration-700 ${
               numberVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
             }`}
           >
             <div className="relative inline-block">
               <p className="hero-number text-secondary">2004</p>
             </div>
-            <div className={`mt-8 space-y-2 transition-all duration-700 delay-300 ${
+            <div className={`mt-8 space-y-2 transition-all duration-500 delay-300 ${
               numberVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}>
               <p className="text-xl md:text-2xl text-primary-foreground font-bold">The answer wasn't zero.</p>
@@ -80,7 +76,7 @@ const SolutionSection = () => {
           {benefits.map((benefit, index) => (
             <div 
               key={index}
-              className={`bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-8 text-center border-2 border-accent/30 hover:border-secondary transition-all duration-500 hover-lift ${
+              className={`bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-8 text-center border-2 border-accent/20 hover:border-secondary transition-all duration-300 hover-lift ${
                 cardsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={getDelay(index)}
@@ -95,7 +91,7 @@ const SolutionSection = () => {
         </div>
 
         {/* Proverb */}
-        <div className={`text-center mt-16 transition-all duration-700 delay-500 ${
+        <div className={`text-center mt-16 transition-all duration-500 delay-500 ${
           cardsVisible ? 'opacity-100' : 'opacity-0'
         }`}>
           <p className="text-sm italic text-primary-foreground/50">"Sannu sannu, da gudu, rago ya kama kura"</p>

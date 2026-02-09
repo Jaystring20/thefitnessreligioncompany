@@ -27,14 +27,10 @@ const BenefitsSection = () => {
 
   return (
     <section id="rewards" className="relative bg-background overflow-hidden">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-teal w-[400px] h-[400px] -top-32 -left-32 opacity-15 animate-float" />
-      <div className="surreal-orb surreal-orb-coral w-[350px] h-[350px] bottom-0 -right-32 opacity-20 animate-parallax" />
-      
       <div className="section-container relative z-10">
         <div 
           ref={headerRef}
-          className={`section-header max-w-3xl mx-auto transition-all duration-700 ${
+          className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -55,13 +51,13 @@ const BenefitsSection = () => {
           {/* What You Get */}
           <div 
             ref={perksRef}
-            className={`bg-card rounded-2xl p-8 shadow-lg hover-lift transition-all duration-700 ${
+            className={`bg-card rounded-2xl p-8 shadow-lg hover-lift transition-all duration-500 ${
               perksVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
             }`}
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center">
-                <HugeiconsIcon icon={GiftIcon} size={24} className="text-accent-foreground" />
+              <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
+                <HugeiconsIcon icon={GiftIcon} size={24} className="text-secondary-foreground" />
               </div>
               <h3 className="font-display text-2xl text-primary">WHAT YOU GET</h3>
             </div>
@@ -86,7 +82,7 @@ const BenefitsSection = () => {
           {/* What It Takes */}
           <div 
             ref={reqRef}
-            className={`bg-card rounded-2xl p-8 shadow-lg hover-lift transition-all duration-700 ${
+            className={`bg-card rounded-2xl p-8 shadow-lg hover-lift transition-all duration-500 ${
               reqVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
             }`}
           >
@@ -116,7 +112,7 @@ const BenefitsSection = () => {
         </div>
 
         {/* Cultural Anchor */}
-        <div className={`text-center mt-12 transition-all duration-700 delay-700 ${
+        <div className={`text-center mt-12 transition-all duration-500 delay-700 ${
           reqVisible ? 'opacity-100' : 'opacity-0'
         }`}>
           <p className="text-sm italic text-muted-foreground">
