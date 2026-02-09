@@ -1,251 +1,104 @@
 
 
-# Visual Style Framework Overhaul: High-Octane Urban Performance
+# Hero Section: Apple-Inspired Animated Experience
 
-## Overview
-A complete visual foundation overhaul based on the two uploaded design guidelines: the **TFRC Website Style Guide** ("High-Octane Urban Performance") and the **2004 M00VE Design Guidelines v2**. The funnel arrangement and content structure stay intact -- only the visual "skin" changes.
-
----
-
-## New Color System (from Design Guidelines v2)
-
-The documents specify a 4-color palette replacing the current Teal/Coral/Lime system:
-
-| Role | Current | New | Usage |
-|------|---------|-----|-------|
-| **Base / Night** | Deep Teal (hsl 200 55% 18%) | **Deep Charcoal** (~hsl 220 15% 8%) | All dark backgrounds, hero, nav, footer |
-| **Primary Accent / Voltage** | Lime Green (accent) | **Neon Green** (~hsl 120 100% 50%) | CTAs, highlights, progress, key numbers, action words |
-| **Secondary Accent / Heat** | Coral/Orange (secondary) | **Muted Gold / Sand Yellow** (~hsl 42 70% 55%) | Primary headlines, premium elements, badges, urgency |
-| **Clarity** | White | **Off-White** (~hsl 40 20% 92%) | Secondary text, architectural lines, body copy |
+## Philosophy
+Applying Dieter Rams' principles -- **less but better**. Strip away visual noise, let whitespace and motion tell the story. Apple's approach: large typography that animates with purpose, smooth parallax depth, and reveal-on-scroll choreography that makes the user feel like they're "discovering" the content.
 
 ---
 
-## Typography Updates
+## Core Animations & Effects
 
-From the guidelines: "Headlines: Ultra-Bold Sans-Serif (Italicized). All Caps. Use Muted Gold for primary emphasis and Neon Green for action words."
+### 1. Parallax Depth Layers
+The hero will have 3 depth layers that move at different scroll speeds, creating a cinematic parallax:
+- **Background layer** (slowest): Subtle gradient shift + geometric grid lines
+- **Middle layer**: The athlete image, moving slightly slower than scroll
+- **Foreground layer** (fastest): Text content, moving at normal scroll speed
 
-- **Display font**: Keep Anton but add italic styling to headlines
-- **Body font**: Keep Inter (clean sans-serif, matches guidelines)
-- **Numeric**: Tabular/mono-like for countdown timers and stats
-- Headlines use **Muted Gold** as default color with **Neon Green** for action/energy words
-- The "00" in M00VE stays highlighted but in **Neon Green** (matches "Action" color)
+This uses the existing `scrollY` state with `transform: translateY(scrollY * multiplier)`.
 
----
+### 2. Text Reveal Animation (Apple-style)
+Instead of simple fade-ins, each headline word will use a **clip-path reveal** -- text slides up from behind a mask, like it's being "uncovered." This is the signature Apple keynote animation.
 
-## Photography & Texture Direction
+- "THE" clips in from below
+- "2004" scales from 0.8 to 1.0 while fading in
+- "M00VE" clips in from below with a slight delay
+- Subtitle text fades in word-by-word (or line-by-line)
 
-From guidelines: "Chiaroscuro lighting -- strong shadows and bright highlights. Urban textures like concrete grit and blueprint grids as overlays."
+### 3. Smooth Gradient Background Shift
+The hero background will have a subtle animated gradient that slowly shifts position over time (8-10s loop), giving the dark charcoal a living, breathing quality -- like ambient light moving across a dark room.
 
-- Hero images: Keep high visibility (75-80% opacity) as already implemented
-- Add subtle concrete/grit texture overlay CSS patterns on dark sections
-- Remove the soft coral/teal orbs -- replace with sharper, more geometric accent elements
-- Remove `.cinematic-vignette` soft vignette -- replace with harder edge gradients
+### 4. Floating Geometric Accents
+Instead of blurred orbs, add 2-3 thin geometric lines/shapes (gold outlines) that float subtly with parallax. These are minimal, architectural -- Rams-inspired "honest" decoration.
 
----
+### 5. Image Reveal with Soft Scale
+The athlete image enters with a combined animation:
+- Starts slightly scaled up (1.05) and blurred (2px)
+- Transitions to scale(1) and blur(0) over 800ms
+- Creates a "focus pull" cinema effect
 
-## Motion Guidelines Update
-
-From TFRC guide: "Motion should feel like tempo, not decoration. Keep animations short: 150-300ms for UI; 400-700ms for section reveals."
-
-- Shorten all scroll animation durations from 700ms to 500ms
-- Button hover transitions: 200ms (currently 300ms)
-- Keep scroll-triggered reveals but make them snappier
-- Keep the countdown flip animation
-- Remove slow floating orb animations -- replace with subtle geometric pulse
-
----
-
-## Implementation Steps
-
-### Step 1: CSS Foundation Overhaul (`src/index.css`)
-
-Complete replacement of all CSS custom properties:
-
-```text
-:root {
-  --background: 220 15% 95%;           (Light mode: off-white)
-  --foreground: 220 15% 10%;
-
-  /* Base / Night: DEEP CHARCOAL */
-  --primary: 220 15% 8%;
-  --primary-foreground: 40 20% 92%;
-  --primary-light: 220 12% 15%;
-  --primary-dark: 220 18% 5%;
-
-  /* Heat: MUTED GOLD / SAND YELLOW */
-  --secondary: 42 70% 55%;
-  --secondary-foreground: 220 15% 8%;
-  --secondary-light: 42 75% 65%;
-  --secondary-dark: 42 65% 45%;
-
-  /* Voltage: NEON GREEN */
-  --accent: 120 100% 50%;
-  --accent-foreground: 220 15% 8%;
-
-  --muted: 220 10% 90%;
-  --muted-foreground: 220 10% 45%;
-  --card: 40 15% 98%;
-  --card-foreground: 220 15% 10%;
-  --border: 220 10% 85%;
-}
-```
-
-Update all gradient definitions, shadow colors, orb colors, and utility classes to use the new charcoal/gold/neon-green palette.
-
-Replace `.surreal-orb` soft blurred orbs with sharper geometric accents. Update `.event-hero-bg` to use charcoal gradient. Update countdown timer colors (numbers in neon green, borders in gold). Update `.hero-energy-trail` to use neon green/gold instead of coral.
-
-### Step 2: Tailwind Config Update (`tailwind.config.ts`)
-
-- Remove the `energy` color that references undefined `--accent-energy` variables
-- Ensure all color mappings align with new CSS variables
-
-### Step 3: Hero Section (`HeroSection.tsx`)
-
-Color changes only (layout stays as split-grid):
-- Badge pill: Neon Green background with charcoal text
-- "THE": Off-white
-- "2004": **Muted Gold** (was coral)
-- "M00VE" with "00" in **Neon Green** (stays green but brighter neon)
-- Subtitle: Off-white/80
-- CTA primary: **Neon Green** background (Voltage -- the "Go" signal)
-- CTA secondary: Gold outline
-- Stats: Gold icons, neon green for "FREE"
-- Background: Deep charcoal gradient
-
-### Step 4: Header (`Header.tsx`)
-
-- Logo: "2004" in Gold, "00" in Neon Green
-- Scrolled state: Charcoal background
-- Nav links: Off-white, hover to Neon Green
-- CTA button: Neon Green
-
-### Step 5: CountdownTimer (`CountdownTimer.tsx`)
-
-- Numbers: **Neon Green** (action color)
-- Unit borders: Gold
-- Label text: Off-white/70
-- Separator: Gold with pulse
-
-### Step 6: Problem Section (`ProblemSection.tsx`)
-
-- Background: Light (off-white)
-- Badge: Gold background with charcoal text
-- Cards: White with **Gold** left border (was coral)
-- Icons: Neon Green
-- "Pattern" block: Deep charcoal background, gold accent text
-
-### Step 7: Solution Section (`SolutionSection.tsx`)
-
-- Background: Deep charcoal
-- Badge: Neon Green pill
-- Giant "2004": **Muted Gold** (premium feel)
-- Cards: Charcoal glass with neon green icon backgrounds, gold border on hover
-- Heading accents: Neon Green for action words
-
-### Step 8: Benefits Section (`BenefitsSection.tsx`)
-
-- Background: Off-white
-- Perks checkmarks: Neon Green
-- Requirements bullets: Gold
-- Card headers: Charcoal with gold icon squares
-
-### Step 9: HowItWorks Section (`HowItWorksSection.tsx`)
-
-- Background: Deep charcoal
-- Step number badges: Gold background
-- Icons: Neon Green, hover to Gold
-- Cards: Charcoal glass, neon green borders on hover
-
-### Step 10: Event/Portfolio Section (`PortfolioSection.tsx`)
-
-- Background: Deep charcoal
-- Date badge: Gold
-- Feature icons: Neon Green backgrounds
-- CTA: Neon Green
-
-### Step 11: Testimonials Section (`TestimonialsSection.tsx`)
-
-- Background: Off-white
-- Stats numbers: **Muted Gold**
-- Quote icons: Neon Green
-- Author avatars: Gold background
-
-### Step 12: FAQ Section (`FAQSection.tsx`)
-
-- Background: Light muted
-- Remove references to undefined `hero-orb` classes
-- Accordion items: Clean borders, gold hover accent
-- Add scroll animations (currently missing)
-
-### Step 13: Final CTA Section (`FinalCTASection.tsx`)
-
-- Background: Deep charcoal
-- "2004": Muted Gold
-- CTA: Neon Green (the "Go" signal)
-- Badge: Gold
-
-### Step 14: Footer (`Footer.tsx`)
-
-- Background: Deep charcoal
-- Logo: Gold + Neon Green treatment
-- Text: Off-white
-
-### Step 15: Partners Bar (`PartnersBar.tsx`)
-
-- Background: Deep charcoal
-- "Powered By" text: Off-white/60
-- Partner roles on hover: Neon Green (was secondary)
+### 6. Scroll-Triggered Progression
+As the user scrolls past the hero:
+- Text elements fade out upward (parallax exit)
+- Image subtly scales down and fades
+- A soft gradient wipe transitions into the next section
 
 ---
 
-## Section Background Alternation Pattern
+## Technical Implementation
 
-```text
-HEADER     -> Transparent -> Deep Charcoal on scroll
-HERO       -> Deep Charcoal (with visible athlete imagery)
-PARTNERS   -> Deep Charcoal
-PROBLEM    -> Off-White (light break)
-SOLUTION   -> Deep Charcoal (dark)
-HOW IT WORKS -> Deep Charcoal (dark)
-BENEFITS   -> Off-White (light break)
-EVENT      -> Deep Charcoal (dark)
-TESTIMONIALS -> Off-White (light break)
-FAQ        -> Light Muted
-FINAL CTA  -> Deep Charcoal (dark)
-FOOTER     -> Deep Charcoal
-```
+### New CSS Keyframes (`src/index.css`)
+- `clipRevealUp`: Uses `clip-path: inset(100% 0 0 0)` to `inset(0)` for the text mask reveal
+- `focusPull`: Scale 1.05 + blur 2px to scale 1 + blur 0 for the image
+- `ambientGradient`: Slow background-position shift for living gradient
+- `geometricFloat`: Subtle translate + rotate for accent shapes
+
+### Hero Section Changes (`HeroSection.tsx`)
+- Add parallax transforms using the existing `scrollY` state on background, image, and text layers
+- Replace `animate-slide-left` / `animate-scale-in` with new `animate-clip-reveal` class
+- Add 2 thin geometric accent `<div>` elements (gold borders, rotated, absolute positioned) with float animation
+- Add `animate-focus-pull` to the athlete image
+- Add scroll-based opacity fadeout: `style={{ opacity: Math.max(0, 1 - scrollY / 600) }}`
+- Add the animated gradient background as a pseudo-element or dedicated div
+
+### Animation Sequence (Refined)
+
+| Delay | Element | Effect |
+|-------|---------|--------|
+| 0.0s | Background gradient | Ambient shift begins |
+| 0.1s | Geometric accent 1 | Fades in, begins floating |
+| 0.3s | Badge pill | Clips in from below |
+| 0.5s | "THE" | Clip-reveal upward |
+| 0.7s | "2004" | Scale-in with slight blur clear |
+| 0.9s | "M00VE" | Clip-reveal upward |
+| 1.1s | Subtitle | Fade in, translate up 10px |
+| 1.3s | Countdown | Fade up |
+| 0.4s | Athlete image | Focus-pull (scale + blur clear) |
+| 1.5s | CTAs | Fade up |
+| 1.7s | Stats bar | Fade in |
+| 0.2s | Geometric accent 2 | Fades in, begins floating |
 
 ---
 
 ## Files Modified
 
 | File | Changes |
-|------|---------|
-| `src/index.css` | Complete color system + gradient + utility overhaul |
-| `tailwind.config.ts` | Remove undefined energy color |
-| `src/components/sections/HeroSection.tsx` | Color classes update |
-| `src/components/sections/ProblemSection.tsx` | Color classes update |
-| `src/components/sections/SolutionSection.tsx` | Color classes update |
-| `src/components/sections/BenefitsSection.tsx` | Color classes update |
-| `src/components/sections/HowItWorksSection.tsx` | Color classes update |
-| `src/components/sections/PortfolioSection.tsx` | Color classes update |
-| `src/components/sections/TestimonialsSection.tsx` | Color classes update |
-| `src/components/sections/FAQSection.tsx` | Fix broken classes + color update |
-| `src/components/sections/FinalCTASection.tsx` | Color classes update |
-| `src/components/Header.tsx` | Color classes update |
-| `src/components/Footer.tsx` | Color classes update |
-| `src/components/PartnersBar.tsx` | Color classes update |
-| `src/components/CountdownTimer.tsx` | Color classes update |
+|------|--------|
+| `src/index.css` | Add `clipRevealUp`, `focusPull`, `ambientGradient`, `geometricFloat` keyframes + utility classes |
+| `src/components/sections/HeroSection.tsx` | Add parallax scroll transforms, clip-reveal animations, geometric accents, focus-pull image, scroll-based fade-out |
 
 ---
 
-## Expected Visual Outcome
+## Design Principles Applied (Dieter Rams)
 
-- **Deep Charcoal dominance** -- Dark, gritty, urban nighttime feel
-- **Muted Gold headlines** -- Premium, legacy, aspirational (bridging fitness + 2004 Estate)
-- **Neon Green action elements** -- Electric CTAs, the "Go" signal, high energy
-- **Off-White clarity** -- Clean readable body text on dark backgrounds
-- **Snappier animations** -- Tempo-driven, 200-500ms, not decorative
-- **Visible imagery** -- Athletes clearly seen, chiaroscuro lighting feel
-- **High-Octane Urban Performance** -- Matching the brand essence from both documents
+1. **Innovative** -- Clip-path reveals and focus-pull are uncommon, modern techniques
+2. **Useful** -- Animations guide eye flow (badge to headline to CTA)
+3. **Aesthetic** -- Minimal, purposeful motion
+4. **Understandable** -- Clear hierarchy through staggered reveals
+5. **Unobtrusive** -- No flashy particle effects; subtle geometric accents
+6. **Honest** -- Motion serves the content, doesn't distract from it
+7. **Long-lasting** -- Timeless Apple-like approach, not trendy
+8. **Thorough** -- Every detail (parallax speed, blur amount) is considered
+9. **Environmentally friendly** -- Lightweight CSS animations, no heavy JS libraries
+10. **As little design as possible** -- Remove noise, let typography and image breathe
 
