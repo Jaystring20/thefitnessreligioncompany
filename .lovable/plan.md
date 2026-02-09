@@ -1,104 +1,67 @@
 
 
-# Hero Section: Apple-Inspired Animated Experience
+# "THE 2004 M00VE" -- Energy Trail Text Animation
 
-## Philosophy
-Applying Dieter Rams' principles -- **less but better**. Strip away visual noise, let whitespace and motion tell the story. Apple's approach: large typography that animates with purpose, smooth parallax depth, and reveal-on-scroll choreography that makes the user feel like they're "discovering" the content.
-
----
-
-## Core Animations & Effects
-
-### 1. Parallax Depth Layers
-The hero will have 3 depth layers that move at different scroll speeds, creating a cinematic parallax:
-- **Background layer** (slowest): Subtle gradient shift + geometric grid lines
-- **Middle layer**: The athlete image, moving slightly slower than scroll
-- **Foreground layer** (fastest): Text content, moving at normal scroll speed
-
-This uses the existing `scrollY` state with `transform: translateY(scrollY * multiplier)`.
-
-### 2. Text Reveal Animation (Apple-style)
-Instead of simple fade-ins, each headline word will use a **clip-path reveal** -- text slides up from behind a mask, like it's being "uncovered." This is the signature Apple keynote animation.
-
-- "THE" clips in from below
-- "2004" scales from 0.8 to 1.0 while fading in
-- "M00VE" clips in from below with a slight delay
-- Subtitle text fades in word-by-word (or line-by-line)
-
-### 3. Smooth Gradient Background Shift
-The hero background will have a subtle animated gradient that slowly shifts position over time (8-10s loop), giving the dark charcoal a living, breathing quality -- like ambient light moving across a dark room.
-
-### 4. Floating Geometric Accents
-Instead of blurred orbs, add 2-3 thin geometric lines/shapes (gold outlines) that float subtly with parallax. These are minimal, architectural -- Rams-inspired "honest" decoration.
-
-### 5. Image Reveal with Soft Scale
-The athlete image enters with a combined animation:
-- Starts slightly scaled up (1.05) and blurred (2px)
-- Transitions to scale(1) and blur(0) over 800ms
-- Creates a "focus pull" cinema effect
-
-### 6. Scroll-Triggered Progression
-As the user scrolls past the hero:
-- Text elements fade out upward (parallax exit)
-- Image subtly scales down and fades
-- A soft gradient wipe transitions into the next section
+## What You'll Get
+The headline text will have the same kind of glowing energy trail / motion streak effect you see on the runner in your reference image -- orange/gold light streaks radiating from the letters, giving a sense of explosive motion and power. This replaces the current underwhelming mask-reveal animations.
 
 ---
 
-## Technical Implementation
+## Animation Effects
 
-### New CSS Keyframes (`src/index.css`)
-- `clipRevealUp`: Uses `clip-path: inset(100% 0 0 0)` to `inset(0)` for the text mask reveal
-- `focusPull`: Scale 1.05 + blur 2px to scale 1 + blur 0 for the image
-- `ambientGradient`: Slow background-position shift for living gradient
-- `geometricFloat`: Subtle translate + rotate for accent shapes
+### 1. Energy Trail on "2004" (Primary Focus)
+- Multiple layered `text-shadow` values in gold/orange tones that pulse and shift, creating a living glow around the numbers
+- A repeating horizontal light streak that sweeps across every few seconds (enhanced version of existing sweep)
+- CSS `::before` and `::after` pseudo-elements with motion-blurred duplicates of "2004" offset horizontally, simulating the speed-trail effect from the runner image
 
-### Hero Section Changes (`HeroSection.tsx`)
-- Add parallax transforms using the existing `scrollY` state on background, image, and text layers
-- Replace `animate-slide-left` / `animate-scale-in` with new `animate-clip-reveal` class
-- Add 2 thin geometric accent `<div>` elements (gold borders, rotated, absolute positioned) with float animation
-- Add `animate-focus-pull` to the athlete image
-- Add scroll-based opacity fadeout: `style={{ opacity: Math.max(0, 1 - scrollY / 600) }}`
-- Add the animated gradient background as a pseudo-element or dedicated div
+### 2. Motion Blur Ghosts on "M00VE"
+- 2-3 semi-transparent copies of "M00VE" offset to the left with decreasing opacity (0.3, 0.15, 0.05), animated to shift slightly -- like the runner's afterimage trail
+- The "00" in neon green gets its own pulsing glow effect
 
-### Animation Sequence (Refined)
+### 3. "THE" -- Subtle Energy Pulse
+- Gentle pulsing `text-shadow` in white/silver tones to tie it into the energy theme without competing
 
-| Delay | Element | Effect |
-|-------|---------|--------|
-| 0.0s | Background gradient | Ambient shift begins |
-| 0.1s | Geometric accent 1 | Fades in, begins floating |
-| 0.3s | Badge pill | Clips in from below |
-| 0.5s | "THE" | Clip-reveal upward |
-| 0.7s | "2004" | Scale-in with slight blur clear |
-| 0.9s | "M00VE" | Clip-reveal upward |
-| 1.1s | Subtitle | Fade in, translate up 10px |
-| 1.3s | Countdown | Fade up |
-| 0.4s | Athlete image | Focus-pull (scale + blur clear) |
-| 1.5s | CTAs | Fade up |
-| 1.7s | Stats bar | Fade in |
-| 0.2s | Geometric accent 2 | Fades in, begins floating |
+### 4. Interactive Hover on Desktop
+- On hover over the headline block, the energy trail intensifies -- shadows grow larger, light sweep speeds up, ghost copies spread wider
+- Creates that "interactive" feeling you're after
+
+### 5. Continuous Ambient Animation (Post-Entrance)
+- After the initial entrance completes, a looping ambient animation keeps the text alive:
+  - Slow pulsing glow (3-4s cycle)
+  - Periodic light sweep (every 5s)
+  - Subtle ghost-copy oscillation
 
 ---
 
-## Files Modified
+## Animation Sequence
 
-| File | Changes |
-|------|--------|
-| `src/index.css` | Add `clipRevealUp`, `focusPull`, `ambientGradient`, `geometricFloat` keyframes + utility classes |
-| `src/components/sections/HeroSection.tsx` | Add parallax scroll transforms, clip-reveal animations, geometric accents, focus-pull image, scroll-based fade-out |
+| Time | Element | Effect |
+|------|---------|--------|
+| 0.5s | "THE" | Mask reveal + glow fade-in |
+| 0.9s | "2004" | Drop entrance, then energy trail ignites with expanding glow + streaks |
+| 1.3s | "M00VE" | Mask reveal + motion-blur ghosts slide in from left |
+| 2.0s+ | All text | Continuous ambient pulse, periodic sweeps |
 
 ---
 
-## Design Principles Applied (Dieter Rams)
+## Technical Approach
 
-1. **Innovative** -- Clip-path reveals and focus-pull are uncommon, modern techniques
-2. **Useful** -- Animations guide eye flow (badge to headline to CTA)
-3. **Aesthetic** -- Minimal, purposeful motion
-4. **Understandable** -- Clear hierarchy through staggered reveals
-5. **Unobtrusive** -- No flashy particle effects; subtle geometric accents
-6. **Honest** -- Motion serves the content, doesn't distract from it
-7. **Long-lasting** -- Timeless Apple-like approach, not trendy
-8. **Thorough** -- Every detail (parallax speed, blur amount) is considered
-9. **Environmentally friendly** -- Lightweight CSS animations, no heavy JS libraries
-10. **As little design as possible** -- Remove noise, let typography and image breathe
+### Files Modified
+
+**`src/index.css`**
+- New `@keyframes energyPulse` -- pulsing multi-layered `text-shadow` for the glow
+- New `@keyframes motionGhost` -- horizontal oscillation for afterimage copies
+- New `@keyframes glowIntensify` -- hover-triggered shadow expansion
+- Enhanced `lightSweep` with faster repeat cycle
+- New utility classes: `.text-energy-trail`, `.text-motion-ghost`, `.text-glow-pulse`
+
+**`src/components/sections/HeroSection.tsx`**
+- Wrap headline in a container with `group` class for hover interactions
+- Add `::before`/`::after` pseudo-element styling via CSS classes on "2004" for motion streak ghosts
+- Add 2 absolutely-positioned duplicate `<span>` elements behind "M00VE" with offset + blur for the afterimage trail
+- Add hover state classes that intensify effects on desktop
+- "THE" gets the subtle glow-pulse class
+
+### CSS-Only Implementation
+All effects are pure CSS (keyframes + text-shadow + pseudo-elements). No JavaScript animation libraries needed. This keeps performance smooth and avoids layout thrashing.
 
