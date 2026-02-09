@@ -11,13 +11,13 @@ const partners = [
   {
     name: 'Fitness Religion',
     role: 'The Engine — Event Host',
-    description: 'Fitness Religion is the driving force behind the 2004 M00VE campaign. As the event host, they bring the energy, the community, and the infrastructure to make this movement a reality.',
+    description: 'Fitness Religion is the driving force behind the 2004 M00VE Experience. As the event host, they bring the energy, the community, and the infrastructure to make this movement a reality.',
     logo: fitnessReligionLogo,
   },
   {
     name: 'QShelter',
     role: 'The Anchor — Headline Sponsor',
-    description: 'QShelter stands as the headline sponsor and anchor partner, providing the foundational support that makes this campaign possible. Their commitment to community upliftment aligns perfectly with the mission of the 2004 M00VE.',
+    description: 'QShelter stands as the headline sponsor and anchor partner, providing the foundational support that makes this campaign possible. Their commitment to community upliftment aligns perfectly with the mission of the 2004 M00VE Experience.',
     logo: qshelterLogo,
   },
   {
@@ -29,7 +29,7 @@ const partners = [
   {
     name: 'Digital Creatives Hub',
     role: 'The Strategy — Creative Partner',
-    description: 'Digital Creatives Hub is the strategic and creative mind behind the campaign identity, digital presence, and brand storytelling that brings the 2004 M00VE to life.',
+    description: 'Digital Creatives Hub is the strategic and creative mind behind the campaign identity, digital presence, and brand storytelling that brings the 2004 M00VE Experience to life.',
     logo: dchLogo,
   },
 ];
@@ -40,7 +40,7 @@ const About = () => {
   return (
     <>
       <InnerPageHero
-        title="ABOUT THE M00VE"
+        title="ABOUT THE M00VE EXPERIENCE"
         subtitle="The story behind the movement that's changing lives"
         accentWord="M00VE"
       />
@@ -53,10 +53,10 @@ const About = () => {
         >
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-secondary">
-              What is <span className="text-accent">THE 2004 M00VE</span>?
+              What is <span className="text-accent">THE 2004 M00VE EXPERIENCE</span>?
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              The 2004 M00VE is more than a fitness challenge — it's a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, this campaign brings together thousands of participants to push their limits, build healthy habits, and create lasting community impact.
+              The 2004 M00VE Experience is more than a fitness challenge — it's a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, this campaign brings together thousands of participants to push their limits, build healthy habits, and create lasting community impact.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed">
               Over 30 days, participants commit to daily movement — walking, running, cycling — while tracking their progress, competing on the leaderboard, and earning rewards. It's fitness meets community, powered by purpose.

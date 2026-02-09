@@ -69,7 +69,7 @@ const Sponsors = () => {
       <section className="bg-background py-16 md:py-24">
         <div className="section-container">
           <div className="text-center mb-12">
-            <h2 className="text-foreground">Why <span className="text-secondary">Sponsor</span> The 2004 M00VE?</h2>
+            <h2 className="text-foreground">Why <span className="text-secondary">Sponsor</span> The 2004 M00VE Experience?</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
