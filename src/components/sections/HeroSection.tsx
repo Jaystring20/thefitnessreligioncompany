@@ -26,7 +26,7 @@ const HeroSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[80vh]">
           
           {/* LEFT COLUMN - Text Content */}
-          <div className="space-y-6 lg:space-y-8 text-left order-2 lg:order-1">
+          <div className="space-y-6 lg:space-y-8 text-left order-1 lg:order-1">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-lime-accent rounded-full px-5 py-2.5 animate-bounce-in">
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-primary" />
@@ -109,7 +109,7 @@ const HeroSection = () => {
           </div>
 
           {/* RIGHT COLUMN - Athlete Image */}
-          <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end opacity-0 animate-slide-right" style={{
+          <div className="relative order-2 lg:order-2 flex justify-center lg:justify-end opacity-0 animate-slide-right" style={{
           animationDelay: '0.3s',
           animationFillMode: 'forwards'
         }}>
