@@ -553,15 +553,23 @@
     align-items: center;
     background: hsl(220 15% 10%);
     border: 2px solid hsl(42 70% 55%);
-    border-radius: 0.75rem;
-    padding: 1rem 1.25rem;
-    min-width: 70px;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    min-width: 56px;
     transition: all 0.2s ease;
   }
 
   .countdown-unit:hover {
     transform: scale(1.05);
     border-color: hsl(120 100% 50%);
+  }
+
+  @media (min-width: 640px) {
+    .countdown-unit {
+      padding: 0.85rem 1rem;
+      min-width: 70px;
+      border-radius: 0.75rem;
+    }
   }
 
   @media (min-width: 768px) {
@@ -573,7 +581,7 @@
 
   .countdown-number {
     font-family: 'Anton', sans-serif;
-    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-size: clamp(1.4rem, 5vw, 3.5rem);
     color: hsl(120 100% 50%);
     line-height: 1;
     font-style: italic;
@@ -595,7 +603,7 @@
 
   .countdown-separator {
     font-family: 'Anton', sans-serif;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(1rem, 3vw, 2.5rem);
     color: hsl(42 70% 55%);
     margin-bottom: 1.5rem;
     animation: pulseSoft 1.5s ease-in-out infinite;
