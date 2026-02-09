@@ -106,13 +106,19 @@ const HeroSection = () => {
                   <span className="text-accent">00</span>
                   <span className="text-primary-foreground">VE</span>
                 </span>
+                <span 
+                  className="block text-secondary animate-mask-reveal" 
+                  style={{ animationDelay: '1.6s' }}
+                >
+                  EXPERIENCE
+                </span>
               </h1>
             </div>
 
             {/* Subtitle — Gentle rise */}
             <p 
               className="text-lg md:text-xl text-primary-foreground/80 max-w-md leading-relaxed italic font-light animate-hero-rise" 
-              style={{ animationDelay: '1.7s' }}
+              style={{ animationDelay: '2.0s' }}
             >
               From Healthy Bodies to Resilient Legacies
             </p>
@@ -120,7 +126,7 @@ const HeroSection = () => {
             {/* Countdown — Rises into view */}
             <div 
               className="animate-hero-rise" 
-              style={{ animationDelay: '2.0s' }}
+              style={{ animationDelay: '2.3s' }}
             >
               <CountdownTimer />
             </div>
@@ -167,7 +173,7 @@ const HeroSection = () => {
         {/* CTAs — Gentle emergence, no blur */}
         <div 
           className="flex flex-wrap gap-4 justify-center mt-12 animate-gentle-emerge" 
-          style={{ animationDelay: '2.3s' }}
+          style={{ animationDelay: '2.6s' }}
         >
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
             <span className="relative z-10 flex items-center gap-2">
@@ -184,7 +190,7 @@ const HeroSection = () => {
         {/* Stats Bar — Gentle emergence */}
         <div 
           className="flex flex-wrap gap-6 justify-center mt-8 animate-gentle-emerge" 
-          style={{ animationDelay: '2.6s' }}
+          style={{ animationDelay: '2.9s' }}
         >
           <div className="flex items-center gap-2 text-primary-foreground/90">
             <HugeiconsIcon icon={UserGroupIcon} size={18} className="text-secondary" />

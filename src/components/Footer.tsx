@@ -45,7 +45,7 @@ const Footer = () => {
             {/* Copyright */}
             <div className="text-center md:text-right space-y-1">
               <p className="text-sm text-primary-foreground/70">
-                © {new Date().getFullYear()} 2004 M00VE by Fitness Religion.
+                © {new Date().getFullYear()} 2004 M00VE Experience by Fitness Religion.
               </p>
               <p className="text-xs text-primary-foreground/50">
                 Strategy & Creative by <span className="text-accent">Digital Creatives Hub</span>
