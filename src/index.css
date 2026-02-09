@@ -393,6 +393,99 @@
     100% { background-position: 200% center; }
   }
 
+  /* ===== APPLE-INSPIRED KEYFRAMES ===== */
+
+  @keyframes clipRevealUp {
+    0% {
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(20px);
+    }
+    100% {
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes focusPull {
+    0% {
+      opacity: 0;
+      transform: scale(1.08);
+      filter: blur(4px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes ambientGradient {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    25% {
+      background-position: 50% 0%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    75% {
+      background-position: 50% 100%;
+    }
+  }
+
+  @keyframes geometricFloat {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+      opacity: 0.12;
+    }
+    33% {
+      transform: translateY(-15px) rotate(1.5deg);
+      opacity: 0.18;
+    }
+    66% {
+      transform: translateY(-8px) rotate(-1deg);
+      opacity: 0.1;
+    }
+  }
+
+  @keyframes subtleFadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Apple-style animation utility classes */
+
+  .animate-clip-reveal {
+    animation: clipRevealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .animate-focus-pull {
+    animation: focusPull 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-ambient-gradient {
+    background-size: 200% 200%;
+    animation: ambientGradient 10s ease-in-out infinite;
+  }
+
+  .animate-geometric-float {
+    animation: geometricFloat 8s ease-in-out infinite;
+  }
+
+  .animate-subtle-fade-up {
+    animation: subtleFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
   /* ===== HOVER EFFECTS (200ms transitions) ===== */
 
   .hover-lift {
