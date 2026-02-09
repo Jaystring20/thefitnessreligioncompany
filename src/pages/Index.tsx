@@ -10,6 +10,7 @@ import BenefitsSection from '@/components/sections/BenefitsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FAQSection from '@/components/sections/FAQSection';
 import FinalCTASection from '@/components/sections/FinalCTASection';
+import PartnersBar from '@/components/PartnersBar';
 
 const Index = () => {
   return (
@@ -21,6 +22,7 @@ const Index = () => {
           <section id="home">
             <HeroSection />
           </section>
+          <PartnersBar />
           <ProblemSection />
           <SolutionSection />
           <section id="how-it-works">
