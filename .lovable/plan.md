@@ -1,125 +1,251 @@
 
 
-# Hero Section Overhaul: Split-Layout M00VE Concept
+# Visual Style Framework Overhaul: High-Octane Urban Performance
 
 ## Overview
-Completely restructure the hero section from a centered, full-background image layout to a **split-layout design** inspired by the Vital Fuel reference and the M00VE concept mockup. The left side features bold typography, countdown timer, and CTAs. The right side showcases a single prominent athlete image with motion/energy effects.
+A complete visual foundation overhaul based on the two uploaded design guidelines: the **TFRC Website Style Guide** ("High-Octane Urban Performance") and the **2004 M00VE Design Guidelines v2**. The funnel arrangement and content structure stay intact -- only the visual "skin" changes.
 
 ---
 
-## Design Direction
+## New Color System (from Design Guidelines v2)
 
-### From the References:
-- **Vital Fuel**: Dark background, text-left / image-right split, bold uppercase headline, orange CTA + outlined secondary CTA, trust badges at bottom
-- **M00VE Concept (Hero_1.png)**: Athletic motion-blur imagery on the left, "THE 2004 M00VE EXPERIENCE" branding with the "OO" highlighted in green, architectural/geometric overlays, tagline "From Healthy Bodies to Resilient Legacies"
+The documents specify a 4-color palette replacing the current Teal/Coral/Lime system:
 
-### New Hero Layout:
+| Role | Current | New | Usage |
+|------|---------|-----|-------|
+| **Base / Night** | Deep Teal (hsl 200 55% 18%) | **Deep Charcoal** (~hsl 220 15% 8%) | All dark backgrounds, hero, nav, footer |
+| **Primary Accent / Voltage** | Lime Green (accent) | **Neon Green** (~hsl 120 100% 50%) | CTAs, highlights, progress, key numbers, action words |
+| **Secondary Accent / Heat** | Coral/Orange (secondary) | **Muted Gold / Sand Yellow** (~hsl 42 70% 55%) | Primary headlines, premium elements, badges, urgency |
+| **Clarity** | White | **Off-White** (~hsl 40 20% 92%) | Secondary text, architectural lines, body copy |
+
+---
+
+## Typography Updates
+
+From the guidelines: "Headlines: Ultra-Bold Sans-Serif (Italicized). All Caps. Use Muted Gold for primary emphasis and Neon Green for action words."
+
+- **Display font**: Keep Anton but add italic styling to headlines
+- **Body font**: Keep Inter (clean sans-serif, matches guidelines)
+- **Numeric**: Tabular/mono-like for countdown timers and stats
+- Headlines use **Muted Gold** as default color with **Neon Green** for action/energy words
+- The "00" in M00VE stays highlighted but in **Neon Green** (matches "Action" color)
+
+---
+
+## Photography & Texture Direction
+
+From guidelines: "Chiaroscuro lighting -- strong shadows and bright highlights. Urban textures like concrete grit and blueprint grids as overlays."
+
+- Hero images: Keep high visibility (75-80% opacity) as already implemented
+- Add subtle concrete/grit texture overlay CSS patterns on dark sections
+- Remove the soft coral/teal orbs -- replace with sharper, more geometric accent elements
+- Remove `.cinematic-vignette` soft vignette -- replace with harder edge gradients
+
+---
+
+## Motion Guidelines Update
+
+From TFRC guide: "Motion should feel like tempo, not decoration. Keep animations short: 150-300ms for UI; 400-700ms for section reveals."
+
+- Shorten all scroll animation durations from 700ms to 500ms
+- Button hover transitions: 200ms (currently 300ms)
+- Keep scroll-triggered reveals but make them snappier
+- Keep the countdown flip animation
+- Remove slow floating orb animations -- replace with subtle geometric pulse
+
+---
+
+## Implementation Steps
+
+### Step 1: CSS Foundation Overhaul (`src/index.css`)
+
+Complete replacement of all CSS custom properties:
+
 ```text
-+----------------------------------------------------------+
-|  [Header stays as-is]                                    |
-+----------------------------------------------------------+
-|                         |                                |
-|  [Lime badge pill]      |                                |
-|                         |     [Athlete image - full      |
-|  THE                    |      height, visible,          |
-|  2004                   |      with subtle energy        |
-|  M00VE                  |      trail effects via CSS]    |
-|                         |                                |
-|  "From Healthy Bodies   |                                |
-|   to Resilient          |                                |
-|   Legacies"             |                                |
-|                         |                                |
-|  [Countdown Timer]      |                                |
-|                         |                                |
-|  [JOIN NOW] [LEARN MORE]|                                |
-|                         |                                |
-|  10K+ | 30 Days | FREE  |                                |
-|                         |                                |
-+----------------------------------------------------------+
-|  [Partners Bar logos]                                    |
-+----------------------------------------------------------+
+:root {
+  --background: 220 15% 95%;           (Light mode: off-white)
+  --foreground: 220 15% 10%;
+
+  /* Base / Night: DEEP CHARCOAL */
+  --primary: 220 15% 8%;
+  --primary-foreground: 40 20% 92%;
+  --primary-light: 220 12% 15%;
+  --primary-dark: 220 18% 5%;
+
+  /* Heat: MUTED GOLD / SAND YELLOW */
+  --secondary: 42 70% 55%;
+  --secondary-foreground: 220 15% 8%;
+  --secondary-light: 42 75% 65%;
+  --secondary-dark: 42 65% 45%;
+
+  /* Voltage: NEON GREEN */
+  --accent: 120 100% 50%;
+  --accent-foreground: 220 15% 8%;
+
+  --muted: 220 10% 90%;
+  --muted-foreground: 220 10% 45%;
+  --card: 40 15% 98%;
+  --card-foreground: 220 15% 10%;
+  --border: 220 10% 85%;
+}
 ```
 
+Update all gradient definitions, shadow colors, orb colors, and utility classes to use the new charcoal/gold/neon-green palette.
+
+Replace `.surreal-orb` soft blurred orbs with sharper geometric accents. Update `.event-hero-bg` to use charcoal gradient. Update countdown timer colors (numbers in neon green, borders in gold). Update `.hero-energy-trail` to use neon green/gold instead of coral.
+
+### Step 2: Tailwind Config Update (`tailwind.config.ts`)
+
+- Remove the `energy` color that references undefined `--accent-energy` variables
+- Ensure all color mappings align with new CSS variables
+
+### Step 3: Hero Section (`HeroSection.tsx`)
+
+Color changes only (layout stays as split-grid):
+- Badge pill: Neon Green background with charcoal text
+- "THE": Off-white
+- "2004": **Muted Gold** (was coral)
+- "M00VE" with "00" in **Neon Green** (stays green but brighter neon)
+- Subtitle: Off-white/80
+- CTA primary: **Neon Green** background (Voltage -- the "Go" signal)
+- CTA secondary: Gold outline
+- Stats: Gold icons, neon green for "FREE"
+- Background: Deep charcoal gradient
+
+### Step 4: Header (`Header.tsx`)
+
+- Logo: "2004" in Gold, "00" in Neon Green
+- Scrolled state: Charcoal background
+- Nav links: Off-white, hover to Neon Green
+- CTA button: Neon Green
+
+### Step 5: CountdownTimer (`CountdownTimer.tsx`)
+
+- Numbers: **Neon Green** (action color)
+- Unit borders: Gold
+- Label text: Off-white/70
+- Separator: Gold with pulse
+
+### Step 6: Problem Section (`ProblemSection.tsx`)
+
+- Background: Light (off-white)
+- Badge: Gold background with charcoal text
+- Cards: White with **Gold** left border (was coral)
+- Icons: Neon Green
+- "Pattern" block: Deep charcoal background, gold accent text
+
+### Step 7: Solution Section (`SolutionSection.tsx`)
+
+- Background: Deep charcoal
+- Badge: Neon Green pill
+- Giant "2004": **Muted Gold** (premium feel)
+- Cards: Charcoal glass with neon green icon backgrounds, gold border on hover
+- Heading accents: Neon Green for action words
+
+### Step 8: Benefits Section (`BenefitsSection.tsx`)
+
+- Background: Off-white
+- Perks checkmarks: Neon Green
+- Requirements bullets: Gold
+- Card headers: Charcoal with gold icon squares
+
+### Step 9: HowItWorks Section (`HowItWorksSection.tsx`)
+
+- Background: Deep charcoal
+- Step number badges: Gold background
+- Icons: Neon Green, hover to Gold
+- Cards: Charcoal glass, neon green borders on hover
+
+### Step 10: Event/Portfolio Section (`PortfolioSection.tsx`)
+
+- Background: Deep charcoal
+- Date badge: Gold
+- Feature icons: Neon Green backgrounds
+- CTA: Neon Green
+
+### Step 11: Testimonials Section (`TestimonialsSection.tsx`)
+
+- Background: Off-white
+- Stats numbers: **Muted Gold**
+- Quote icons: Neon Green
+- Author avatars: Gold background
+
+### Step 12: FAQ Section (`FAQSection.tsx`)
+
+- Background: Light muted
+- Remove references to undefined `hero-orb` classes
+- Accordion items: Clean borders, gold hover accent
+- Add scroll animations (currently missing)
+
+### Step 13: Final CTA Section (`FinalCTASection.tsx`)
+
+- Background: Deep charcoal
+- "2004": Muted Gold
+- CTA: Neon Green (the "Go" signal)
+- Badge: Gold
+
+### Step 14: Footer (`Footer.tsx`)
+
+- Background: Deep charcoal
+- Logo: Gold + Neon Green treatment
+- Text: Off-white
+
+### Step 15: Partners Bar (`PartnersBar.tsx`)
+
+- Background: Deep charcoal
+- "Powered By" text: Off-white/60
+- Partner roles on hover: Neon Green (was secondary)
+
 ---
 
-## Technical Changes
+## Section Background Alternation Pattern
 
-### File: `src/components/sections/HeroSection.tsx` -- Full Rewrite
-
-**Structure changes:**
-- Replace `text-center` full-width layout with a `grid grid-cols-1 lg:grid-cols-2` split
-- **Left column**: All text content, badge, headline, subtitle, countdown, dual CTAs, stats bar -- all left-aligned
-- **Right column**: Single athlete image (`marathonHero1`) displayed prominently at near-full opacity with CSS energy trail effect (using `::after` pseudo-element with a coral/orange gradient blur behind the athlete)
-- Remove the 3-image grid background approach
-- Keep the dark teal base background (`event-hero-bg`)
-- Remove or simplify the floating orbs (keep one subtle one)
-- Add staggered entrance animations on all left-column elements
-- Add a subtle slide-in-from-right animation on the athlete image
-
-**Headline treatment:**
-- "THE" in white, smaller weight
-- "2004" in coral/orange (`text-secondary`), massive size
-- "M00VE" in white with the "00" in lime green (`text-accent`)
-- Left-aligned, not centered
-- Subtitle: "From Healthy Bodies to Resilient Legacies" -- italic, lighter weight
-
-**Dual CTA buttons:**
-- Primary: "JOIN THE MOVEMENT" -- solid coral/orange, rounded-full pill shape
-- Secondary: "EXPLORE THE CHALLENGE" -- outlined white border, transparent bg
-
-**Stats bar:**
-- Horizontal row below CTAs with icon + stat pairs, left-aligned
-
-**2004 Principle Cards:**
-- Move BELOW the hero as a separate strip, or remove from hero entirely (they clutter the split layout)
-- Keep them as a horizontal bar just below the hero fold
-
-**Partners Bar:**
-- Already exists as `PartnersBar.tsx`, integrate it right after the hero section in `Index.tsx` if not already there
-
-### File: `src/index.css` -- Minor Additions
-
-- Add `.hero-energy-trail` class for the CSS energy/motion effect behind the athlete image (a blurred coral gradient pseudo-element)
-- Add `.hero-split` utility for the split-layout grid
-
-### File: `src/pages/Index.tsx` -- Add PartnersBar
-
-- Import and place `PartnersBar` directly after the hero section
-
----
-
-## Animation Sequence (Staggered Entry)
-
-| Delay | Element |
-|-------|---------|
-| 0.0s | Badge pill bounces in |
-| 0.2s | "THE" slides from left |
-| 0.4s | "2004" scales in |
-| 0.6s | "M00VE" slides from left |
-| 0.8s | Subtitle fades in |
-| 1.0s | Countdown timer fades up |
-| 1.2s | CTA buttons fade up |
-| 1.4s | Stats bar fades in |
-| 0.3s | Athlete image slides in from right |
+```text
+HEADER     -> Transparent -> Deep Charcoal on scroll
+HERO       -> Deep Charcoal (with visible athlete imagery)
+PARTNERS   -> Deep Charcoal
+PROBLEM    -> Off-White (light break)
+SOLUTION   -> Deep Charcoal (dark)
+HOW IT WORKS -> Deep Charcoal (dark)
+BENEFITS   -> Off-White (light break)
+EVENT      -> Deep Charcoal (dark)
+TESTIMONIALS -> Off-White (light break)
+FAQ        -> Light Muted
+FINAL CTA  -> Deep Charcoal (dark)
+FOOTER     -> Deep Charcoal
+```
 
 ---
 
 ## Files Modified
 
-| File | Action |
-|------|--------|
-| `src/components/sections/HeroSection.tsx` | Full rewrite to split layout |
-| `src/index.css` | Add hero-energy-trail + hero-split utilities |
-| `src/pages/Index.tsx` | Add PartnersBar after hero |
+| File | Changes |
+|------|---------|
+| `src/index.css` | Complete color system + gradient + utility overhaul |
+| `tailwind.config.ts` | Remove undefined energy color |
+| `src/components/sections/HeroSection.tsx` | Color classes update |
+| `src/components/sections/ProblemSection.tsx` | Color classes update |
+| `src/components/sections/SolutionSection.tsx` | Color classes update |
+| `src/components/sections/BenefitsSection.tsx` | Color classes update |
+| `src/components/sections/HowItWorksSection.tsx` | Color classes update |
+| `src/components/sections/PortfolioSection.tsx` | Color classes update |
+| `src/components/sections/TestimonialsSection.tsx` | Color classes update |
+| `src/components/sections/FAQSection.tsx` | Fix broken classes + color update |
+| `src/components/sections/FinalCTASection.tsx` | Color classes update |
+| `src/components/Header.tsx` | Color classes update |
+| `src/components/Footer.tsx` | Color classes update |
+| `src/components/PartnersBar.tsx` | Color classes update |
+| `src/components/CountdownTimer.tsx` | Color classes update |
 
 ---
 
-## Expected Outcome
-- Clean, professional split-layout hero matching premium fitness event standards
-- Athlete imagery fully visible without overlays
-- Bold left-aligned typography with the M00VE branding (OO in green)
-- Dual CTAs for conversion
-- Countdown timer creating urgency
-- Partner logos as trust signals below the fold
-- Heavy staggered animations on page load
+## Expected Visual Outcome
+
+- **Deep Charcoal dominance** -- Dark, gritty, urban nighttime feel
+- **Muted Gold headlines** -- Premium, legacy, aspirational (bridging fitness + 2004 Estate)
+- **Neon Green action elements** -- Electric CTAs, the "Go" signal, high energy
+- **Off-White clarity** -- Clean readable body text on dark backgrounds
+- **Snappier animations** -- Tempo-driven, 200-500ms, not decorative
+- **Visible imagery** -- Athletes clearly seen, chiaroscuro lighting feel
+- **High-Octane Urban Performance** -- Matching the brand essence from both documents
 
