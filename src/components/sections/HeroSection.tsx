@@ -13,7 +13,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative overflow-hidden min-h-screen flex items-center event-hero-bg">
+    <section className="relative overflow-hidden min-h-screen flex items-center event-hero-bg pt-24 md:pt-28">
       <div className="section-container relative z-10 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[80vh]">
           
