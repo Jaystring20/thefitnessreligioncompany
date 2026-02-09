@@ -33,16 +33,12 @@ const EventSection = () => {
   ];
 
   return (
-    <section id="event" className="relative overflow-hidden bg-primary cinematic-vignette">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-lime w-[500px] h-[500px] -top-48 -left-48 opacity-20 animate-parallax"></div>
-      <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] bottom-0 -right-48 opacity-15 animate-float-slow"></div>
-      
+    <section id="event" className="relative overflow-hidden bg-primary">
       <div className="section-container relative z-10">
         {/* Event Header */}
         <div 
           ref={headerRef}
-          className={`section-header max-w-4xl mx-auto text-center transition-all duration-700 ${
+          className={`section-header max-w-4xl mx-auto text-center transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -57,7 +53,7 @@ const EventSection = () => {
           <h2 className="mb-4 text-primary-foreground">
             The <span className="text-secondary">2004 M00VE</span> Experience
           </h2>
-          <p className={`text-lg text-primary-foreground/70 transition-all duration-700 delay-200 ${
+          <p className={`text-lg text-primary-foreground/70 transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100' : 'opacity-0'
           }`}>
             After 30 days of discipline, we celebrate like only Nigerians can. <span className="font-bold text-primary-foreground">10,000+ strong.</span>
@@ -69,13 +65,13 @@ const EventSection = () => {
           {features.map((feature, index) => (
             <div 
               key={index}
-              className={`bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-6 text-center border-2 border-accent/20 hover:border-secondary transition-all duration-500 hover-lift ${
+              className={`bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-6 text-center border-2 border-accent/20 hover:border-accent transition-all duration-300 hover-lift ${
                 featuresVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={getDelay(index)}
             >
-              <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center mx-auto mb-4">
-                <HugeiconsIcon icon={feature.icon as IconSvgElement} size={28} className="text-secondary-foreground" />
+              <div className="w-14 h-14 rounded-2xl bg-accent flex items-center justify-center mx-auto mb-4">
+                <HugeiconsIcon icon={feature.icon as IconSvgElement} size={28} className="text-accent-foreground" />
               </div>
               <h4 className="font-display text-lg mb-2 text-primary-foreground">{feature.title}</h4>
               <p className="text-primary-foreground/60 text-sm">{feature.description}</p>
@@ -86,7 +82,7 @@ const EventSection = () => {
         {/* Event CTA */}
         <div 
           ref={ctaRef}
-          className={`text-center space-y-6 transition-all duration-700 ${
+          className={`text-center space-y-6 transition-all duration-500 ${
             ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -103,7 +99,7 @@ const EventSection = () => {
           
           <Button 
             size="lg" 
-            className="bg-secondary hover:bg-secondary-dark text-secondary-foreground font-black group text-lg px-10 py-7 rounded-xl border-2 border-secondary hover-lift"
+            className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group text-lg px-10 py-7 rounded-xl border-2 border-accent hover-lift"
           >
             <span className="flex items-center gap-2">
               🎟️ REGISTER FOR APRIL 4TH

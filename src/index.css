@@ -4,104 +4,106 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 2004 M00VE Design System - INVERTED: Teal Primary, Coral Secondary, Lime Accent */
+/* 2004 M00VE Design System - HIGH-OCTANE URBAN PERFORMANCE */
+/* Charcoal / Muted Gold / Neon Green / Off-White */
 
 @layer base {
   :root {
-    /* COLOR HIERARCHY (The Discovery Lagos Inspired):
-       Primary: Deep Teal/Navy (Hero color, dominant backgrounds)
-       Secondary: Coral/Orange (Energy, CTAs, action elements)
-       Accent: Lime Green (Strategic highlights only)
+    /* COLOR HIERARCHY:
+       Primary: Deep Charcoal (Base/Night - dominant backgrounds)
+       Secondary: Muted Gold (Heat - headlines, premium elements, urgency)
+       Accent: Neon Green (Voltage - CTAs, action, energy highlights)
+       Clarity: Off-White (body copy, architectural lines)
     */
     
-    --background: 200 30% 96%;
-    --foreground: 200 55% 12%;
+    --background: 220 15% 95%;
+    --foreground: 220 15% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 200 55% 12%;
+    --card: 40 15% 98%;
+    --card-foreground: 220 15% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 200 55% 12%;
+    --popover: 40 15% 98%;
+    --popover-foreground: 220 15% 10%;
 
-    /* Primary: DEEP TEAL/NAVY (The Hero Color) */
-    --primary: 200 55% 18%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 200 50% 25%;
-    --primary-dark: 200 60% 12%;
+    /* Primary: DEEP CHARCOAL (Base/Night) */
+    --primary: 220 15% 8%;
+    --primary-foreground: 40 20% 92%;
+    --primary-light: 220 12% 15%;
+    --primary-dark: 220 18% 5%;
 
-    /* Secondary: CORAL/ORANGE (Energy CTAs) */
-    --secondary: 12 100% 55%;
-    --secondary-foreground: 0 0% 100%;
-    --secondary-light: 12 100% 65%;
-    --secondary-dark: 12 100% 45%;
+    /* Secondary: MUTED GOLD (Heat) */
+    --secondary: 42 70% 55%;
+    --secondary-foreground: 220 15% 8%;
+    --secondary-light: 42 75% 65%;
+    --secondary-dark: 42 65% 45%;
 
-    /* Accent: LIME GREEN (Highlights Only) */
-    --accent: 82 85% 50%;
-    --accent-foreground: 200 55% 12%;
+    /* Accent: NEON GREEN (Voltage) */
+    --accent: 120 100% 50%;
+    --accent-foreground: 220 15% 8%;
 
     /* Neutrals */
-    --muted: 200 20% 92%;
-    --muted-foreground: 200 20% 40%;
+    --muted: 220 10% 90%;
+    --muted-foreground: 220 10% 45%;
 
     --destructive: 0 84.2% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 200 20% 88%;
-    --input: 200 20% 88%;
-    --ring: 200 55% 18%;
+    --border: 220 10% 85%;
+    --input: 220 10% 85%;
+    --ring: 120 100% 50%;
 
     --radius: 0.75rem;
 
-    /* Gradients - Teal Dominant */
-    --gradient-primary: linear-gradient(135deg, hsl(200 55% 18%) 0%, hsl(200 60% 12%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(12 100% 55%) 0%, hsl(12 100% 45%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(200 60% 10%) 0%, hsl(200 55% 15%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(82 85% 50%) 0%, hsl(82 85% 40%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(200 30% 96%) 0%, hsl(200 25% 94%) 100%);
+    /* Gradients - Charcoal Dominant */
+    --gradient-primary: linear-gradient(135deg, hsl(220 15% 8%) 0%, hsl(220 18% 5%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(42 70% 55%) 0%, hsl(42 65% 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(220 18% 5%) 0%, hsl(220 15% 10%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(120 100% 50%) 0%, hsl(120 90% 40%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(220 15% 95%) 0%, hsl(220 12% 93%) 100%);
 
     /* Shadows */
-    --shadow-soft: 0 2px 8px -2px hsl(200 55% 18% / 0.08);
-    --shadow-medium: 0 8px 24px -4px hsl(200 55% 18% / 0.12);
-    --shadow-strong: 0 16px 48px -8px hsl(200 55% 18% / 0.2);
+    --shadow-soft: 0 2px 8px -2px hsl(220 15% 8% / 0.08);
+    --shadow-medium: 0 8px 24px -4px hsl(220 15% 8% / 0.12);
+    --shadow-strong: 0 16px 48px -8px hsl(220 15% 8% / 0.2);
 
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Transitions - Tempo-driven */
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
  
   .dark {
-    --background: 200 50% 6%;
-    --foreground: 0 0% 95%;
+    --background: 220 15% 5%;
+    --foreground: 40 20% 92%;
 
-    --card: 200 45% 10%;
-    --card-foreground: 0 0% 95%;
+    --card: 220 12% 10%;
+    --card-foreground: 40 20% 92%;
 
-    --popover: 200 45% 10%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 220 12% 10%;
+    --popover-foreground: 40 20% 92%;
 
-    /* Primary stays Teal */
-    --primary: 200 55% 22%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 200 50% 30%;
-    --primary-dark: 200 60% 15%;
+    /* Primary stays Charcoal */
+    --primary: 220 15% 10%;
+    --primary-foreground: 40 20% 92%;
+    --primary-light: 220 12% 18%;
+    --primary-dark: 220 18% 5%;
 
-    /* Secondary stays Coral */
-    --secondary: 12 100% 55%;
-    --secondary-foreground: 0 0% 100%;
+    /* Secondary stays Gold */
+    --secondary: 42 70% 55%;
+    --secondary-foreground: 220 15% 8%;
 
-    /* Accent stays Lime */
-    --accent: 82 85% 50%;
-    --accent-foreground: 200 55% 12%;
+    /* Accent stays Neon Green */
+    --accent: 120 100% 50%;
+    --accent-foreground: 220 15% 8%;
 
-    --muted: 200 40% 15%;
-    --muted-foreground: 200 20% 65%;
+    --muted: 220 12% 15%;
+    --muted-foreground: 220 10% 60%;
 
     --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 0 0% 95%;
+    --destructive-foreground: 40 20% 92%;
 
-    --border: 200 40% 18%;
-    --input: 200 40% 18%;
-    --ring: 82 85% 50%;
+    --border: 220 12% 18%;
+    --input: 220 12% 18%;
+    --ring: 120 100% 50%;
   }
 }
  
@@ -115,7 +117,7 @@
   }
  
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-normal uppercase tracking-tight;
+    @apply font-display font-normal uppercase tracking-tight italic;
   }
 
   h1 {
@@ -136,14 +138,14 @@
 
   /* Massive Event Headlines */
   .headline-massive {
-    @apply font-display font-normal uppercase tracking-tighter;
+    @apply font-display font-normal uppercase tracking-tighter italic;
     font-size: clamp(4rem, 15vw, 10rem);
     line-height: 0.9;
   }
 
   /* Hero Number - Giant 2004 */
   .hero-number {
-    @apply font-display;
+    @apply font-display italic;
     font-size: clamp(8rem, 25vw, 16rem);
     line-height: 1;
   }
@@ -175,8 +177,8 @@
   /* Button Variants */
   .btn-hero {
     @apply px-8 py-4 rounded-xl font-semibold text-lg;
-    background: hsl(var(--secondary));
-    color: hsl(var(--secondary-foreground));
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
     box-shadow: var(--shadow-medium);
     transition: var(--transition-smooth);
   }
@@ -191,17 +193,17 @@
   .section-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
   }
- 
+
   .section-header {
     @apply text-center mb-12 md:mb-16;
   }
 }
  
 @layer utilities {
-  /* ===== SCROLL-TRIGGERED ANIMATIONS ===== */
+  /* ===== SCROLL-TRIGGERED ANIMATIONS (Snappier - 500ms) ===== */
   
   .animate-on-scroll {
-    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+    @apply opacity-0 translate-y-8 transition-all duration-500 ease-out;
   }
   
   .animate-on-scroll.visible {
@@ -209,7 +211,7 @@
   }
 
   .animate-fade-left {
-    @apply opacity-0 -translate-x-12 transition-all duration-700 ease-out;
+    @apply opacity-0 -translate-x-12 transition-all duration-500 ease-out;
   }
   
   .animate-fade-left.visible {
@@ -217,7 +219,7 @@
   }
 
   .animate-fade-right {
-    @apply opacity-0 translate-x-12 transition-all duration-700 ease-out;
+    @apply opacity-0 translate-x-12 transition-all duration-500 ease-out;
   }
   
   .animate-fade-right.visible {
@@ -225,7 +227,7 @@
   }
 
   .animate-scale-reveal {
-    @apply opacity-0 scale-90 transition-all duration-700 ease-out;
+    @apply opacity-0 scale-90 transition-all duration-500 ease-out;
   }
   
   .animate-scale-reveal.visible {
@@ -235,15 +237,15 @@
   /* ===== KEYFRAME ANIMATIONS ===== */
 
   .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+    animation: fadeIn 0.4s ease-out forwards;
   }
  
   .animate-slide-up {
-    animation: slideUp 0.8s ease-out forwards;
+    animation: slideUp 0.5s ease-out forwards;
   }
  
   .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
+    animation: scaleIn 0.4s ease-out forwards;
   }
  
   .animate-float {
@@ -271,19 +273,19 @@
   }
 
   .animate-bounce-in {
-    animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
   .animate-flip-in {
-    animation: flipIn 0.6s ease-out forwards;
+    animation: flipIn 0.4s ease-out forwards;
   }
 
   .animate-slide-left {
-    animation: slideFromLeft 0.8s ease-out forwards;
+    animation: slideFromLeft 0.5s ease-out forwards;
   }
 
   .animate-slide-right {
-    animation: slideFromRight 0.8s ease-out forwards;
+    animation: slideFromRight 0.5s ease-out forwards;
   }
 
   .animate-gradient-shift {
@@ -391,19 +393,19 @@
     100% { background-position: 200% center; }
   }
 
-  /* ===== HOVER EFFECTS ===== */
+  /* ===== HOVER EFFECTS (200ms transitions) ===== */
 
   .hover-lift {
-    @apply transition-all duration-300;
+    @apply transition-all duration-200;
   }
 
   .hover-lift:hover {
     @apply -translate-y-2;
-    box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.2);
+    box-shadow: 0 20px 40px -10px hsl(220 15% 8% / 0.3);
   }
 
   .hover-scale {
-    @apply transition-transform duration-300;
+    @apply transition-transform duration-200;
   }
 
   .hover-scale:hover {
@@ -411,93 +413,37 @@
   }
 
   .hover-glow {
-    @apply transition-all duration-300;
+    @apply transition-all duration-200;
   }
 
   .hover-glow:hover {
-    box-shadow: 0 0 30px hsl(12 100% 55% / 0.3);
+    box-shadow: 0 0 30px hsl(120 100% 50% / 0.3);
   }
 
-  /* ===== BACKGROUND ORBS ===== */
+  /* ===== GEOMETRIC ACCENT ELEMENTS ===== */
   
-  .surreal-orb {
+  .geo-accent {
     position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
     pointer-events: none;
-  }
-  
-  .surreal-orb-teal {
-    background: radial-gradient(
-      circle,
-      hsl(200 60% 35% / 0.4) 0%,
-      hsl(200 50% 25% / 0.2) 40%,
-      transparent 70%
-    );
-  }
-  
-  .surreal-orb-coral {
-    background: radial-gradient(
-      circle,
-      hsl(12 90% 55% / 0.35) 0%,
-      hsl(12 80% 45% / 0.15) 40%,
-      transparent 70%
-    );
-  }
-  
-  .surreal-orb-lime {
-    background: radial-gradient(
-      circle,
-      hsl(82 70% 50% / 0.3) 0%,
-      hsl(82 60% 40% / 0.15) 40%,
-      transparent 70%
-    );
+    opacity: 0.08;
   }
 
-  /* ===== CINEMATIC EFFECTS ===== */
-  
-  .cinematic-vignette {
-    position: relative;
-  }
-  
-  .cinematic-vignette::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse at center,
-      transparent 40%,
-      hsl(200 55% 8% / 0.4) 100%
-    );
-    pointer-events: none;
+  .geo-accent-gold {
+    border: 2px solid hsl(42 70% 55%);
   }
 
-  /* ===== EVENT FUNNEL STYLES ===== */
+  .geo-accent-green {
+    border: 2px solid hsl(120 100% 50%);
+  }
 
-  /* Event Hero Background */
+  /* ===== EVENT HERO BACKGROUND ===== */
+
   .event-hero-bg {
     background: linear-gradient(180deg, 
-      hsl(200 55% 8%) 0%, 
-      hsl(200 50% 12%) 50%, 
-      hsl(200 55% 8%) 100%
+      hsl(220 18% 5%) 0%, 
+      hsl(220 15% 10%) 50%, 
+      hsl(220 18% 5%) 100%
     );
-  }
-
-  /* Event Card - Teal glass with coral hover */
-  .event-card {
-    background: linear-gradient(135deg, 
-      hsl(200 45% 15% / 0.9) 0%, 
-      hsl(200 50% 12% / 0.95) 100%
-    );
-    border: 2px solid hsl(82 85% 50% / 0.2);
-    box-shadow: 0 8px 32px rgba(0, 20, 30, 0.3);
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .event-card:hover {
-    border-color: hsl(12 100% 55%);
-    box-shadow: 0 16px 48px rgba(0, 20, 30, 0.4);
-    transform: translateY(-6px);
   }
 
   /* ===== COUNTDOWN TIMER ===== */
@@ -512,17 +458,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: hsl(200 50% 12%);
-    border: 2px solid hsl(12 100% 55%);
+    background: hsl(220 15% 10%);
+    border: 2px solid hsl(42 70% 55%);
     border-radius: 0.75rem;
     padding: 1rem 1.25rem;
     min-width: 70px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
   }
 
   .countdown-unit:hover {
     transform: scale(1.05);
-    border-color: hsl(82 85% 50%);
+    border-color: hsl(120 100% 50%);
   }
 
   @media (min-width: 768px) {
@@ -535,15 +481,16 @@
   .countdown-number {
     font-family: 'Anton', sans-serif;
     font-size: clamp(2rem, 6vw, 3.5rem);
-    color: hsl(12 100% 55%);
+    color: hsl(120 100% 50%);
     line-height: 1;
+    font-style: italic;
   }
 
   .countdown-label {
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.7);
+    color: hsl(40 20% 92% / 0.7);
     margin-top: 0.5rem;
   }
 
@@ -556,7 +503,7 @@
   .countdown-separator {
     font-family: 'Anton', sans-serif;
     font-size: clamp(1.5rem, 4vw, 2.5rem);
-    color: hsl(12 100% 55%);
+    color: hsl(42 70% 55%);
     margin-bottom: 1.5rem;
     animation: pulseSoft 1.5s ease-in-out infinite;
   }
@@ -565,7 +512,7 @@
 
   .partner-logo {
     filter: grayscale(100%) opacity(0.7);
-    transition: all 0.4s ease;
+    transition: all 0.3s ease;
   }
   
   .partner-logo:hover {
@@ -577,79 +524,79 @@
 
   .depth-card {
     transform: perspective(1000px) translateZ(0);
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
     box-shadow:
-      0 20px 40px -10px rgba(0, 30, 50, 0.2),
-      0 10px 20px -5px rgba(0, 30, 50, 0.1);
+      0 20px 40px -10px hsl(220 15% 8% / 0.25),
+      0 10px 20px -5px hsl(220 15% 8% / 0.15);
   }
   
   .depth-card:hover {
     transform: perspective(1000px) translateZ(20px) translateY(-8px);
     box-shadow:
-      0 30px 50px -12px rgba(0, 30, 50, 0.3),
-      0 15px 30px -8px rgba(0, 30, 50, 0.15);
+      0 30px 50px -12px hsl(220 15% 8% / 0.35),
+      0 15px 30px -8px hsl(220 15% 8% / 0.2);
   }
 
   /* ===== COLOR UTILITIES ===== */
 
-  .text-accent-energy {
-    color: hsl(12 100% 55%);
+  .text-gold {
+    color: hsl(42 70% 55%);
   }
 
-  .bg-accent-energy {
-    background-color: hsl(12 100% 55%);
+  .bg-gold {
+    background-color: hsl(42 70% 55%);
   }
 
-  .text-lime-accent {
-    color: hsl(82 85% 50%);
+  .text-neon {
+    color: hsl(120 100% 50%);
   }
 
-  .bg-lime-accent {
-    background-color: hsl(82 85% 50%);
+  .bg-neon {
+    background-color: hsl(120 100% 50%);
   }
 
-  .bg-teal-primary {
-    background-color: hsl(200 55% 18%);
+  .bg-charcoal {
+    background-color: hsl(220 15% 8%);
   }
 
-  .bg-teal-dark {
-    background-color: hsl(200 55% 10%);
+  .bg-charcoal-light {
+    background-color: hsl(220 12% 12%);
   }
 
   /* ===== GRADIENT UTILITIES ===== */
 
-  .gradient-teal {
+  .gradient-charcoal {
     background: linear-gradient(180deg, 
-      hsl(200 50% 10%) 0%, 
-      hsl(200 55% 15%) 50%, 
-      hsl(200 50% 10%) 100%
+      hsl(220 15% 6%) 0%, 
+      hsl(220 15% 10%) 50%, 
+      hsl(220 15% 6%) 100%
     );
   }
 
-  .gradient-coral-cta {
+  .gradient-neon-cta {
     background: linear-gradient(135deg, 
-      hsl(12 100% 55%) 0%, 
-      hsl(12 100% 48%) 100%
+      hsl(120 100% 50%) 0%, 
+      hsl(120 90% 42%) 100%
     );
   }
 
   /* ===== GLASS MORPHISM ===== */
 
-  .glass-teal {
-    background: hsl(200 50% 15% / 0.8);
+  .glass-charcoal {
+    background: hsl(220 15% 10% / 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(82 85% 50% / 0.2);
+    border: 1px solid hsl(42 70% 55% / 0.2);
   }
 
   .glass-light {
-    background: rgba(255, 255, 255, 0.95);
+    background: hsl(40 15% 98% / 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(200 20% 88%);
+    border: 1px solid hsl(220 10% 85%);
   }
 
-  /* ===== HERO SPLIT LAYOUT ===== */
+  /* ===== HERO ENERGY TRAIL ===== */
 
   .hero-energy-trail {
     position: relative;
@@ -661,8 +608,8 @@
     inset: -20px;
     background: radial-gradient(
       ellipse at center,
-      hsl(12 100% 55% / 0.25) 0%,
-      hsl(12 100% 50% / 0.1) 40%,
+      hsl(120 100% 50% / 0.2) 0%,
+      hsl(42 70% 55% / 0.1) 40%,
       transparent 70%
     );
     filter: blur(40px);
@@ -679,7 +626,7 @@
     height: 60%;
     background: linear-gradient(
       to top,
-      hsl(12 100% 55% / 0.15) 0%,
+      hsl(120 100% 50% / 0.12) 0%,
       transparent 100%
     );
     filter: blur(30px);

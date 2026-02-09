@@ -24,15 +24,11 @@ const ProblemSection = () => {
 
   return (
     <section className="relative bg-background overflow-hidden">
-      {/* Subtle background orbs */}
-      <div className="surreal-orb surreal-orb-coral w-[400px] h-[400px] -top-32 -right-32 opacity-20 animate-float-slow" />
-      <div className="surreal-orb surreal-orb-teal w-[300px] h-[300px] bottom-0 -left-32 opacity-15 animate-parallax" />
-      
       <div className="section-container relative z-10">
         {/* Section Header */}
         <div 
           ref={headerRef}
-          className={`section-header max-w-3xl mx-auto transition-all duration-700 ${
+          className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -51,7 +47,7 @@ const ProblemSection = () => {
 
         {/* Pain Points Grid */}
         <div className="max-w-5xl mx-auto">
-          <h3 className={`text-center text-xl font-display font-semibold mb-8 text-primary transition-all duration-700 delay-200 ${
+          <h3 className={`text-center text-xl font-display font-semibold mb-8 text-primary transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}>
             THE 3 THINGS NIGERIANS NEED MOST
@@ -67,8 +63,8 @@ const ProblemSection = () => {
                 style={getDelay(index)}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                    <HugeiconsIcon icon={CancelCircleIcon} size={24} className="text-secondary" />
+                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+                    <HugeiconsIcon icon={CancelCircleIcon} size={24} className="text-accent" />
                   </div>
                   <h4 className="font-display text-xl text-primary">{point.title}</h4>
                 </div>
@@ -80,7 +76,7 @@ const ProblemSection = () => {
           {/* The Pattern */}
           <div 
             ref={patternRef}
-            className={`mt-12 bg-primary rounded-xl p-8 border-l-4 border-l-secondary shadow-lg transition-all duration-700 ${
+            className={`mt-12 bg-primary rounded-xl p-8 border-l-4 border-l-secondary shadow-lg transition-all duration-500 ${
               patternVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
             }`}
           >
@@ -98,7 +94,7 @@ const ProblemSection = () => {
           </div>
 
           {/* Proverb */}
-          <div className={`text-center mt-10 transition-all duration-700 delay-500 ${
+          <div className={`text-center mt-10 transition-all duration-500 delay-500 ${
             patternVisible ? 'opacity-100' : 'opacity-0'
           }`}>
             <p className="text-sm italic text-muted-foreground">"Oke pupa kì í ṣubú, kò sì ní wo"</p>

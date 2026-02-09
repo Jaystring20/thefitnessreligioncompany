@@ -34,7 +34,6 @@ const CountdownTimer = () => {
     const timer = setInterval(() => {
       const newTime = calculateTimeLeft();
       
-      // Detect which units changed for flip animation
       if (prevTimeRef.current) {
         const changes: { [key: string]: boolean } = {};
         if (newTime.seconds !== prevTimeRef.current.seconds) changes.seconds = true;

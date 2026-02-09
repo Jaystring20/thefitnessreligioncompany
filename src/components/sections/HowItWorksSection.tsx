@@ -36,15 +36,11 @@ const HowItWorksSection = () => {
   ];
 
   return (
-    <section id="how-it-works" className="relative bg-primary overflow-hidden cinematic-vignette">
-      {/* Background orbs */}
-      <div className="surreal-orb surreal-orb-lime w-[400px] h-[400px] -top-32 left-1/4 opacity-20 animate-float" />
-      <div className="surreal-orb surreal-orb-coral w-[300px] h-[300px] bottom-20 -right-32 opacity-15 animate-float-slow" />
-
+    <section id="how-it-works" className="relative bg-primary overflow-hidden">
       <div className="section-container relative z-10">
         <div 
           ref={headerRef}
-          className={`section-header max-w-3xl mx-auto transition-all duration-700 ${
+          className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
@@ -64,20 +60,20 @@ const HowItWorksSection = () => {
           {steps.map((step, index) => (
             <div 
               key={index}
-              className={`relative transition-all duration-700 ${
+              className={`relative transition-all duration-500 ${
                 stepsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={getDelay(index)}
             >
-              <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-6 h-full group border-2 border-accent/20 hover:border-secondary transition-all duration-300 hover-lift">
+              <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-6 h-full group border-2 border-accent/20 hover:border-accent transition-all duration-200 hover-lift">
                 {/* Number Badge */}
                 <div className="w-12 h-12 rounded-full bg-secondary text-secondary-foreground font-display text-lg flex items-center justify-center mb-4">
                   {step.number}
                 </div>
                 
                 {/* Icon */}
-                <div className="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center mb-4 group-hover:bg-secondary transition-colors duration-300">
-                  <HugeiconsIcon icon={step.icon as IconSvgElement} size={28} className="text-accent group-hover:text-secondary-foreground transition-colors duration-300" />
+                <div className="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center mb-4 group-hover:bg-secondary transition-colors duration-200">
+                  <HugeiconsIcon icon={step.icon as IconSvgElement} size={28} className="text-accent group-hover:text-secondary-foreground transition-colors duration-200" />
                 </div>
                 
                 {/* Content */}
@@ -89,10 +85,10 @@ const HowItWorksSection = () => {
         </div>
 
         {/* CTA */}
-        <div className={`text-center mt-12 transition-all duration-700 delay-700 ${
+        <div className={`text-center mt-12 transition-all duration-500 delay-700 ${
           stepsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <Button size="lg" className="bg-secondary hover:bg-secondary-dark text-secondary-foreground font-bold group text-lg px-8 py-6 rounded-xl border-2 border-secondary hover-lift">
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold group text-lg px-8 py-6 rounded-xl border-2 border-accent hover-lift">
             JOIN THE WHATSAPP CHANNEL
             <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-2" />
           </Button>
