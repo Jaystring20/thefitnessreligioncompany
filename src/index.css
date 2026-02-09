@@ -545,7 +545,8 @@
 
   .hero-light-sweep {
     animation: numberDrop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-               lightSweep 1.8s ease-in-out 1.9s 1 forwards;
+               lightSweep 1.8s ease-in-out 1.9s 1 forwards,
+               energyPulse2004 3.5s ease-in-out 2.5s infinite;
     opacity: 0;
   }
 
@@ -822,7 +823,7 @@
     border: 1px solid hsl(220 10% 85%);
   }
 
-  /* ===== HERO ENERGY TRAIL ===== */
+  /* ===== HERO ENERGY TRAIL (IMAGE) ===== */
 
   .hero-energy-trail {
     position: relative;
@@ -857,5 +858,171 @@
     );
     filter: blur(30px);
     z-index: 0;
+  }
+
+  /* ===== TEXT ENERGY TRAIL EFFECTS ===== */
+
+  /* "2004" energy pulse — multi-layered gold/orange text-shadow */
+  @keyframes energyPulse2004 {
+    0%, 100% {
+      text-shadow:
+        0 0 20px hsl(42 70% 55% / 0.4),
+        0 0 40px hsl(42 70% 55% / 0.2),
+        0 0 80px hsl(42 65% 45% / 0.1),
+        4px 0 15px hsl(42 70% 55% / 0.15),
+        -4px 0 15px hsl(42 70% 55% / 0.15);
+    }
+    50% {
+      text-shadow:
+        0 0 30px hsl(42 70% 55% / 0.6),
+        0 0 60px hsl(42 70% 55% / 0.35),
+        0 0 100px hsl(42 65% 45% / 0.2),
+        8px 0 25px hsl(42 70% 55% / 0.25),
+        -8px 0 25px hsl(42 70% 55% / 0.25),
+        0 0 120px hsl(30 80% 50% / 0.1);
+    }
+  }
+
+  /* "2004" motion streak pseudo-elements */
+  .text-energy-2004 {
+    position: relative;
+    display: inline-block;
+  }
+
+  .text-energy-2004::before,
+  .text-energy-2004::after {
+    content: '2004';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    pointer-events: none;
+    -webkit-text-fill-color: hsl(42 70% 55% / 0.12);
+    color: hsl(42 70% 55% / 0.12);
+    background: none !important;
+  }
+
+  .text-energy-2004::before {
+    animation: motionStreak2004Left 4s ease-in-out 2s infinite;
+    filter: blur(3px);
+  }
+
+  .text-energy-2004::after {
+    animation: motionStreak2004Right 4s ease-in-out 2s infinite;
+    filter: blur(4px);
+  }
+
+  @keyframes motionStreak2004Left {
+    0%, 100% { transform: translateX(-6px); opacity: 0.12; }
+    50% { transform: translateX(-14px); opacity: 0.2; }
+  }
+
+  @keyframes motionStreak2004Right {
+    0%, 100% { transform: translateX(6px); opacity: 0.08; }
+    50% { transform: translateX(14px); opacity: 0.15; }
+  }
+
+  /* "THE" — subtle silver glow pulse */
+  @keyframes glowPulseThe {
+    0%, 100% {
+      text-shadow: 0 0 8px hsl(0 0% 100% / 0.1), 0 0 20px hsl(0 0% 100% / 0.05);
+    }
+    50% {
+      text-shadow: 0 0 15px hsl(0 0% 100% / 0.2), 0 0 35px hsl(0 0% 100% / 0.1);
+    }
+  }
+
+  .text-glow-the {
+    animation: glowPulseThe 3s ease-in-out 2s infinite;
+  }
+
+  /* "M00VE" motion ghost copies */
+  @keyframes motionGhostDrift {
+    0%, 100% { transform: translateX(-4px); opacity: 0.2; }
+    50% { transform: translateX(-10px); opacity: 0.08; }
+  }
+
+  @keyframes motionGhostDrift2 {
+    0%, 100% { transform: translateX(-8px); opacity: 0.1; }
+    50% { transform: translateX(-18px); opacity: 0.04; }
+  }
+
+  .text-ghost-move {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    filter: blur(2px);
+    animation: motionGhostDrift 3.5s ease-in-out 2s infinite;
+  }
+
+  .text-ghost-move-2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    filter: blur(4px);
+    animation: motionGhostDrift2 4s ease-in-out 2s infinite;
+  }
+
+  /* Neon green "00" pulsing glow */
+  @keyframes neonPulse00 {
+    0%, 100% {
+      text-shadow: 0 0 10px hsl(120 100% 50% / 0.4), 0 0 30px hsl(120 100% 50% / 0.15);
+    }
+    50% {
+      text-shadow: 0 0 20px hsl(120 100% 50% / 0.6), 0 0 50px hsl(120 100% 50% / 0.3), 0 0 80px hsl(120 100% 50% / 0.1);
+    }
+  }
+
+  .text-neon-pulse-00 {
+    animation: neonPulse00 2.5s ease-in-out 2s infinite;
+  }
+
+  /* Hover intensify — applied via group hover */
+  .group:hover .text-energy-2004 {
+    text-shadow:
+      0 0 40px hsl(42 70% 55% / 0.7),
+      0 0 80px hsl(42 70% 55% / 0.4),
+      0 0 120px hsl(42 65% 45% / 0.25),
+      12px 0 30px hsl(42 70% 55% / 0.3),
+      -12px 0 30px hsl(42 70% 55% / 0.3);
+    transition: text-shadow 0.3s ease;
+  }
+
+  .group:hover .text-energy-2004::before {
+    animation-duration: 2s;
+  }
+
+  .group:hover .text-energy-2004::after {
+    animation-duration: 2s;
+  }
+
+  .group:hover .text-glow-the {
+    text-shadow: 0 0 20px hsl(0 0% 100% / 0.3), 0 0 40px hsl(0 0% 100% / 0.15);
+    transition: text-shadow 0.3s ease;
+  }
+
+  .group:hover .text-ghost-move {
+    animation-duration: 2s;
+  }
+
+  .group:hover .text-ghost-move-2 {
+    animation-duration: 2.5s;
+  }
+
+  .group:hover .text-neon-pulse-00 {
+    text-shadow: 0 0 30px hsl(120 100% 50% / 0.8), 0 0 60px hsl(120 100% 50% / 0.4), 0 0 100px hsl(120 100% 50% / 0.15);
+    transition: text-shadow 0.3s ease;
+  }
+
+  /* Enhanced light sweep — faster repeat for ambient */
+  @keyframes lightSweepRepeat {
+    0%, 80% { background-position: -200% center; }
+    100% { background-position: 200% center; }
   }
 }
