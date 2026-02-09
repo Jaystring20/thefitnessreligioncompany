@@ -75,17 +75,17 @@ const HeroSection = () => {
               <span className="text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
             </div>
 
-            {/* Headline — Energy trail animations with hover interaction */}
-            <div className="space-y-1 group cursor-default">
+            {/* Headline — Staggered mask reveals with dramatic timing */}
+            <div className="space-y-1">
               <h1 className="headline-massive">
                 <span 
-                  className="block text-primary-foreground animate-mask-reveal text-glow-the" 
+                  className="block text-primary-foreground animate-mask-reveal" 
                   style={{ animationDelay: '0.5s' }}
                 >
                   THE
                 </span>
                 <span 
-                  className="block animate-number-drop hero-light-sweep text-energy-2004" 
+                  className="block animate-number-drop hero-light-sweep" 
                   style={{ 
                     animationDelay: '0.9s',
                     color: 'hsl(42 70% 55%)',
@@ -99,24 +99,12 @@ const HeroSection = () => {
                   2004
                 </span>
                 <span 
-                  className="block animate-mask-reveal relative" 
+                  className="block animate-mask-reveal" 
                   style={{ animationDelay: '1.3s' }}
                 >
-                  {/* Motion ghost copies */}
-                  <span className="text-ghost-move" aria-hidden="true">
-                    <span className="text-primary-foreground/30">M</span>
-                    <span className="text-accent/30">00</span>
-                    <span className="text-primary-foreground/30">VE</span>
-                  </span>
-                  <span className="text-ghost-move-2" aria-hidden="true">
-                    <span className="text-primary-foreground/15">M</span>
-                    <span className="text-accent/15">00</span>
-                    <span className="text-primary-foreground/15">VE</span>
-                  </span>
-                  {/* Main text */}
-                  <span className="relative z-10 text-primary-foreground">M</span>
-                  <span className="relative z-10 text-accent text-neon-pulse-00">00</span>
-                  <span className="relative z-10 text-primary-foreground">VE</span>
+                  <span className="text-primary-foreground">M</span>
+                  <span className="text-accent">00</span>
+                  <span className="text-primary-foreground">VE</span>
                 </span>
               </h1>
             </div>
