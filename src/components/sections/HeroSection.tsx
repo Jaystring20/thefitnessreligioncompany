@@ -87,10 +87,17 @@ const HeroSection = () => {
                   THE
                 </span>
                 <span 
-                  className="block text-secondary animate-number-drop" 
-                  style={{ animationDelay: '0.9s' }}
+                  className="block animate-number-drop hero-light-sweep" 
+                  style={{ 
+                    animationDelay: '0.9s',
+                    color: 'hsl(42 70% 55%)',
+                    backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%) 0%, hsl(42 70% 55%) 35%, hsl(50 100% 85%) 50%, hsl(42 70% 55%) 65%, hsl(42 70% 55%) 100%)',
+                    backgroundSize: '200% 100%',
+                    backgroundClip: 'text',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
                 >
-                  2004
                 </span>
                 <span 
                   className="block animate-mask-reveal" 
