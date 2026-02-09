@@ -1,0 +1,161 @@
+import { useState } from 'react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Mail01Icon, SmartPhone01Icon, Location01Icon } from '@hugeicons/core-free-icons';
+import InnerPageHero from '@/components/sections/InnerPageHero';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    interest: '',
+    message: '',
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Message Sent!",
+      description: "Thank you for your interest. We'll get back to you shortly.",
+    });
+    setFormData({ name: '', email: '', phone: '', interest: '', message: '' });
+  };
+
+  return (
+    <>
+      <InnerPageHero
+        title="GET IN TOUCH"
+        subtitle="Whether you want to participate, sponsor, or collaborate — we're here"
+        accentWord="TOUCH"
+      />
+
+      <section className="bg-background py-16 md:py-24">
+        <div className="section-container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            {/* Form */}
+            <div>
+              <h2 className="text-foreground mb-6 text-2xl">Send Us A <span className="text-secondary">Message</span></h2>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <Label htmlFor="name" className="text-foreground">Full Name</Label>
+                  <Input
+                    id="name"
+                    value={formData.name}
+                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                    placeholder="Your full name"
+                    required
+                    maxLength={100}
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="email" className="text-foreground">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    placeholder="you@example.com"
+                    required
+                    maxLength={255}
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="phone" className="text-foreground">Phone (optional)</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                    placeholder="+27 xxx xxx xxxx"
+                    maxLength={20}
+                    className="mt-1"
+                  />
+                </div>
+                <div>
+                  <Label className="text-foreground">I'm Interested In</Label>
+                  <Select value={formData.interest} onValueChange={(val) => setFormData(prev => ({ ...prev, interest: val }))}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select your interest" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="participant">Joining as a Participant</SelectItem>
+                      <SelectItem value="sponsor">Sponsorship Opportunities</SelectItem>
+                      <SelectItem value="media">Media / Press</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="message" className="text-foreground">Message</Label>
+                  <Textarea
+                    id="message"
+                    value={formData.message}
+                    onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                    placeholder="Tell us more..."
+                    required
+                    maxLength={1000}
+                    rows={5}
+                    className="mt-1"
+                  />
+                </div>
+                <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-full">
+                  Send Message
+                </Button>
+              </form>
+            </div>
+
+            {/* Contact Info */}
+            <div className="space-y-8 lg:pt-12">
+              <h2 className="text-foreground mb-6 text-2xl">Contact <span className="text-secondary">Details</span></h2>
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                    <HugeiconsIcon icon={Mail01Icon} size={20} className="text-secondary" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground">Email</p>
+                    <p className="text-muted-foreground">info@2004moove.co.za</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                    <HugeiconsIcon icon={SmartPhone01Icon} size={20} className="text-secondary" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground">Phone</p>
+                    <p className="text-muted-foreground">+27 (0) 12 345 6789</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                    <HugeiconsIcon icon={Location01Icon} size={20} className="text-secondary" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground">Location</p>
+                    <p className="text-muted-foreground">Johannesburg, South Africa</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-primary border border-secondary/10">
+                <p className="text-secondary font-display italic text-lg mb-2">WANT TO SPONSOR?</p>
+                <p className="text-primary-foreground/70 text-sm">Download our sponsorship brochure or reach out directly to discuss partnership opportunities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Contact;

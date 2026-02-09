@@ -2,11 +2,13 @@ import { Moon, Sun, List, X } from '@phosphor-icons/react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,19 +19,12 @@ const Header = () => {
   }, []);
 
   const navItems = [
-    { label: 'The Movement', href: '#solution' },
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Rewards', href: '#rewards' },
-    { label: 'April 4th', href: '#event' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Sponsors', href: '/sponsors' },
+    { label: 'Leaderboard', href: '/leaderboard', live: true },
+    { label: 'Contact', href: '/contact' },
   ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setMobileMenuOpen(false);
-    }
-  };
 
   return (
     <header 
@@ -42,7 +37,7 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 md:h-20 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <span className="font-display text-xl md:text-2xl tracking-tight italic">
               <span className="text-secondary">20</span>
               <span className="text-secondary">0</span>
@@ -51,18 +46,28 @@ const Header = () => {
               <span className="text-accent">00</span>
               <span className="text-primary-foreground">VE</span>
             </span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map(item => (
-              <button 
-                key={item.href} 
-                onClick={() => scrollToSection(item.href)} 
-                className="text-sm font-medium text-primary-foreground/80 hover:text-accent transition-colors duration-200"
+              <Link
+                key={item.href}
+                to={item.href}
+                className={`text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 ${
+                  location.pathname === item.href
+                    ? 'text-accent'
+                    : 'text-primary-foreground/80 hover:text-accent'
+                }`}
               >
                 {item.label}
-              </button>
+                {item.live && (
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                  </span>
+                )}
+              </Link>
             ))}
           </nav>
 
@@ -71,8 +76,9 @@ const Header = () => {
             <Button 
               size="sm" 
               className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
+              asChild
             >
-              Join Now
+              <Link to="/contact">Join Now</Link>
             </Button>
             
             <Button 
@@ -102,16 +108,27 @@ const Header = () => {
           <nav className="md:hidden py-4 border-t border-secondary/20 animate-fade-in bg-primary">
             <div className="flex flex-col gap-2">
               {navItems.map(item => (
-                <button 
-                  key={item.href} 
-                  onClick={() => scrollToSection(item.href)} 
-                  className="text-left px-4 py-3 text-base font-medium text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5 rounded-lg transition-colors duration-200"
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-left px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 ${
+                    location.pathname === item.href
+                      ? 'text-accent bg-primary-foreground/5'
+                      : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
+                  }`}
                 >
                   {item.label}
-                </button>
+                  {item.live && (
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                    </span>
+                  )}
+                </Link>
               ))}
-              <Button className="mx-4 mt-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent">
-                Join Now
+              <Button className="mx-4 mt-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent" asChild>
+                <Link to="/contact">Join Now</Link>
               </Button>
             </div>
           </nav>
