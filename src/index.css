@@ -666,7 +666,7 @@
   }
 
   .hero-animate .bouncing-ball {
-    animation: bouncingBall 4.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+    animation: bouncingBall 3.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
   }
 
   /* ===== HERO SCROLL-REPLAY SYSTEM ===== */
@@ -687,70 +687,64 @@
   }
 
   /* Cascade bounce headline words — synced to ball landing times
-     Ball duration: 4.5s, starts at 0.3s delay
-     THE lands at 8% = 0.3 + 0.36 = 0.66s → use 0.65s
-     2004 lands at 25% = 0.3 + 1.125 = 1.425s → use 1.4s
-     M00VE lands at 42% = 0.3 + 1.89 = 2.19s → use 2.2s
-     EXPERIENCE lands at 58% = 0.3 + 2.61 = 2.91s → use 2.9s
+     Ball duration: 3.5s, starts at 0.3s delay
+     THE lands at 8% = 0.3 + 0.28 = 0.58s → use 0.55s
+     2004 lands at 25% = 0.3 + 0.875 = 1.175s → use 1.1s
+     M00VE lands at 42% = 0.3 + 1.47 = 1.77s → use 1.65s
+     EXPERIENCE lands at 58% = 0.3 + 2.03 = 2.33s → use 2.15s
   */
   .hero-animate .hero-el-the {
-    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s forwards;
+    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s forwards;
     opacity: 0;
   }
 
   .hero-animate .hero-el-2004 {
-    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s forwards,
-               lightSweep 1.8s ease-in-out 3.8s 1 forwards;
+    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s forwards,
+               lightSweep 1.8s ease-in-out 3.0s 1 forwards;
     opacity: 0;
   }
 
   .hero-animate .hero-el-moove {
-    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2.2s forwards;
+    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.65s forwards;
     opacity: 0;
   }
 
   .hero-animate .hero-el-experience {
-    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2.9s forwards;
+    animation: cascadeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2.15s forwards;
     opacity: 0;
   }
 
   /* Subtitle */
   .hero-animate .hero-el-subtitle {
-    animation: heroRise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 3.6s forwards;
+    animation: heroRise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards;
     opacity: 0;
   }
 
-  /* Countdown splash — ball impacts at ~80% = 0.3 + 3.6 = 3.9s */
+  /* Countdown splash — ball impacts at ~80% = 0.3 + 2.8 = 3.1s → use 2.8s */
   .hero-animate .hero-el-countdown {
-    animation: splashRipple 0.8s cubic-bezier(0.22, 1, 0.36, 1) 3.9s forwards;
+    animation: splashRipple 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
     opacity: 0;
     position: relative;
   }
 
   /* Ripple rings */
   .hero-animate .hero-el-ripple-1 {
-    animation: rippleRing 1.2s ease-out 3.9s forwards;
+    animation: rippleRing 1.2s ease-out 2.8s forwards;
   }
 
   .hero-animate .hero-el-ripple-2 {
-    animation: rippleRing 1.2s ease-out 4.1s forwards;
-  }
-
-  /* Athlete image */
-  .hero-animate .hero-el-image {
-    animation: cinematicReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
-    opacity: 0;
+    animation: rippleRing 1.2s ease-out 3.0s forwards;
   }
 
   /* CTAs */
   .hero-animate .hero-el-cta {
-    animation: gentleEmerge 1s cubic-bezier(0.22, 1, 0.36, 1) 4.3s forwards;
+    animation: gentleEmerge 1s cubic-bezier(0.22, 1, 0.36, 1) 3.2s forwards;
     opacity: 0;
   }
 
   /* Stats */
   .hero-animate .hero-el-stats {
-    animation: gentleEmerge 1s cubic-bezier(0.22, 1, 0.36, 1) 4.6s forwards;
+    animation: gentleEmerge 1s cubic-bezier(0.22, 1, 0.36, 1) 3.5s forwards;
     opacity: 0;
   }
 
