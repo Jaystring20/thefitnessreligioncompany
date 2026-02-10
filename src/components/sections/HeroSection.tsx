@@ -79,15 +79,21 @@ const HeroSection = () => {
             <div className="space-y-1">
               <h1 className="headline-massive">
                 <span 
-                  className="block text-primary-foreground animate-mask-reveal" 
+                  className="block text-primary-foreground animate-cascade-bounce" 
                   style={{ animationDelay: '0.5s' }}
                 >
                   THE
                 </span>
                 <span 
-                  className="block animate-number-drop hero-light-sweep" 
+                  className="block" 
                   style={{ 
-                    animationDelay: '0.9s',
+                    opacity: 0,
+                    animationName: 'cascadeBounce, lightSweep',
+                    animationDuration: '0.7s, 1.8s',
+                    animationTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1), ease-in-out',
+                    animationDelay: '0.8s, 2.2s',
+                    animationFillMode: 'forwards, forwards',
+                    animationIterationCount: '1, 1',
                     color: 'hsl(42 70% 55%)',
                     backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%) 0%, hsl(42 70% 55%) 35%, hsl(50 100% 85%) 50%, hsl(42 70% 55%) 65%, hsl(42 70% 55%) 100%)',
                     backgroundSize: '200% 100%',
@@ -99,16 +105,16 @@ const HeroSection = () => {
                   2004
                 </span>
                 <span 
-                  className="block animate-mask-reveal" 
-                  style={{ animationDelay: '1.3s' }}
+                  className="block animate-cascade-bounce" 
+                  style={{ animationDelay: '1.1s' }}
                 >
                   <span className="text-primary-foreground">M</span>
                   <span className="text-accent">00</span>
                   <span className="text-primary-foreground">VE</span>
                 </span>
                 <span 
-                  className="block text-secondary animate-mask-reveal" 
-                  style={{ animationDelay: '1.6s' }}
+                  className="block text-secondary animate-cascade-bounce" 
+                  style={{ animationDelay: '1.4s' }}
                 >
                   EXPERIENCE
                 </span>
@@ -123,11 +129,13 @@ const HeroSection = () => {
               From Healthy Bodies to Resilient Legacies
             </p>
 
-            {/* Countdown — Rises into view */}
+            {/* Countdown — Splash ripple from headline impact */}
             <div 
-              className="animate-hero-rise" 
-              style={{ animationDelay: '2.3s' }}
+              className="animate-splash-ripple" 
+              style={{ animationDelay: '1.7s' }}
             >
+              <div className="ripple-ring" style={{ animationDelay: '1.7s', animation: 'rippleRing 1.2s ease-out 1.7s forwards' }} />
+              <div className="ripple-ring" style={{ animation: 'rippleRing 1.2s ease-out 1.9s forwards' }} />
               <CountdownTimer />
             </div>
           </div>
