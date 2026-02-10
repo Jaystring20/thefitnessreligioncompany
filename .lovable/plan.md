@@ -1,66 +1,27 @@
 
-# Add Venue Map & Event Demo to Event Section
+# Reposition Scroll Indicator & Remove DCH from PartnersBar
 
 ## What's Changing
 
-The uploaded venue map image (`Hero_2.png`) will be placed in the Event section in two spots:
+### 1. Move Scroll Indicator Above "Powered By"
+The bounce scroll indicator currently sits inside the `HeroSection`. It needs to be positioned so it appears directly above the "Powered By" line of the `PartnersBar`, visually centered on that dividing line.
 
-1. **Venue Map** -- directly below the 4 feature cards (Marathon, Bootcamp, Vibe Village, Redemption Pavilion), serving as a visual reference for the activities listed above it
-2. **Event Demo Prototype** -- directly below the "REGISTER FOR APRIL 4TH" CTA button, as a closing visual that immerses visitors in the event experience
+**Approach**: Move the scroll indicator out of `HeroSection` and into `Index.tsx`, placed between `HeroSection` and `PartnersBar` as its own element. This way it sits naturally in the flow, right above the partners bar. It will have a negative bottom margin or relative positioning to tuck it close to the "Powered By" text.
 
-Both placements use the same image but serve different purposes: the first is a venue overview tied to the activity cards, the second is a demo/teaser that caps off the section.
-
-## Layout Flow (top to bottom)
-
-```text
-+------------------------------------------+
-|  Date/Location Badge                     |
-|  "The 2004 M00VE Experience" heading     |
-|  Subtitle                                |
-+------------------------------------------+
-|  [Marathon] [Bootcamp] [Vibe] [Pavilion] |
-|           (4 feature cards)              |
-+------------------------------------------+
-|        VENUE MAP IMAGE                   |
-|   (full-width, rounded, bordered)        |
-+------------------------------------------+
-|  Ambassador FREE / General Admission     |
-|  [REGISTER FOR APRIL 4TH] button        |
-+------------------------------------------+
-|     EVENT DAY DEMO PROTOTYPE             |
-|  (full-width with label/heading,         |
-|   blended into the dark background)      |
-+------------------------------------------+
-```
+### 2. Remove DCH Logo from PartnersBar
+Remove the "Digital Creatives Hub" entry from the `partners` array in `PartnersBar.tsx`. DCH will still appear in the footer area (the existing footer credit line: "Strategy & Creative by Digital Creatives Hub").
 
 ## Technical Detail
 
-### New Asset
-- Copy `user-uploads://Hero_2.png` to `src/assets/event-venue-map.png`
+### File 1: `src/components/sections/HeroSection.tsx`
+- Remove the scroll indicator div (lines 213-218)
 
-### File Modified: `src/components/sections/PortfolioSection.tsx`
+### File 2: `src/pages/Index.tsx`
+- Add the scroll indicator between `<HeroSection />` and `<PartnersBar />`:
+  - Centered div with `animate-bounce`, negative margin-bottom to overlap slightly with the PartnersBar
+  - Same pill + dot design as current
 
-**1. Import the image:**
-```tsx
-import eventVenueMap from '@/assets/event-venue-map.png';
-```
-
-**2. Add a new scroll animation hook:**
-```tsx
-const { ref: mapRef, isVisible: mapVisible } = useScrollAnimation();
-const { ref: demoRef, isVisible: demoVisible } = useScrollAnimation();
-```
-
-**3. Insert Venue Map block** between the feature cards grid (line 80) and the Event CTA (line 82):
-- Full-width container with `max-w-5xl mx-auto`
-- Rounded corners, subtle `border border-secondary/20` and a soft glow/shadow
-- Scroll-animated fade-in
-- Small label above: "VENUE LAYOUT" in accent color
-
-**4. Insert Event Demo block** after the CTA button (after line 108):
-- Section heading like "EVENT DAY DEMO" with a subtle label
-- Same image displayed full-width with `max-w-5xl mx-auto`
-- Slightly different treatment (e.g., a subtle gradient overlay or different border) to distinguish it from the venue map above
-- Scroll-animated fade-in
-
-Both images use responsive sizing (`w-full`, `object-contain`) and blend into the dark `bg-primary` background with matching border/shadow treatments. No new dependencies needed.
+### File 3: `src/components/PartnersBar.tsx`
+- Remove the DCH entry (lines 22-26) from the `partners` array
+- Remove the `dchLogo` import (line 4)
+- Partners bar now shows 3 logos: Fitness Religion, QShelter, 2004 Estate
