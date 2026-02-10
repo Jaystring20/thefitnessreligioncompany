@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowRight02Icon, FlashIcon, UserGroupIcon, Calendar01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
@@ -6,10 +6,21 @@ import CountdownTimer from '@/components/CountdownTimer';
 
 const HeroSection = () => {
   const [scrollY, setScrollY] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Trigger screen shake when EXPERIENCE lands (~1.4s delay + ~0.5s into animation)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      sectionRef.current?.classList.add('animate-screen-shake');
+      setTimeout(() => sectionRef.current?.classList.remove('animate-screen-shake'), 500);
+    }, 1900);
+    return () => clearTimeout(timer);
   }, []);
 
   const textParallax = scrollY * 0.25;
@@ -17,7 +28,7 @@ const HeroSection = () => {
   const bgParallax = scrollY * 0.04;
 
   return (
-    <section className="relative overflow-hidden min-h-screen flex items-center pt-24 md:pt-28">
+    <section ref={sectionRef} className="relative overflow-hidden min-h-screen flex items-center pt-24 md:pt-28">
       
       {/* Ambient Gradient Background — slow breathing */}
       <div 
