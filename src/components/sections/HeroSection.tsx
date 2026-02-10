@@ -88,11 +88,11 @@ const HeroSection = () => {
 
       {/* Main Content */}
       <div className="section-container relative z-10 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[80vh]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center min-h-[70vh]">
           
           {/* LEFT COLUMN */}
           <div 
-            className="space-y-6 lg:space-y-8 text-left order-1"
+            className="space-y-4 lg:space-y-6 text-left order-1"
             style={{ transform: `translateY(${-textParallax}px)` }}
           >
             {/* Badge */}
@@ -182,7 +182,7 @@ const HeroSection = () => {
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-wrap gap-4 justify-center mt-12 hero-el hero-el-cta">
+        <div className="flex flex-wrap gap-4 justify-center mt-6 hero-el hero-el-cta">
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
             <span className="relative z-10 flex items-center gap-2">
               <HugeiconsIcon icon={FlashIcon} size={20} />
@@ -196,7 +196,7 @@ const HeroSection = () => {
         </div>
 
         {/* Stats Bar */}
-        <div className="flex flex-wrap gap-6 justify-center mt-8 hero-el hero-el-stats">
+        <div className="flex flex-wrap gap-6 justify-center mt-4 hero-el hero-el-stats">
           <div className="flex items-center gap-2 text-primary-foreground/90">
             <HugeiconsIcon icon={UserGroupIcon} size={18} className="text-secondary" />
             <span className="font-bold">10,000+</span>
