@@ -1,27 +1,47 @@
 
-# Reposition Scroll Indicator & Remove DCH from PartnersBar
 
-## What's Changing
+## Bouncing Ball Animation for Hero Headline
 
-### 1. Move Scroll Indicator Above "Powered By"
-The bounce scroll indicator currently sits inside the `HeroSection`. It needs to be positioned so it appears directly above the "Powered By" line of the `PartnersBar`, visually centered on that dividing line.
+### What This Does
+Adds a small, glowing ball (like a karaoke-style bouncing ball) that visually drops onto each headline word in sequence: **THE** → **2004** → **M00VE** → **EXPERIENCE**, then triggers the screen shake, splashes into the countdown timer, and finally the CTAs and stats appear.
 
-**Approach**: Move the scroll indicator out of `HeroSection` and into `Index.tsx`, placed between `HeroSection` and `PartnersBar` as its own element. This way it sits naturally in the flow, right above the partners bar. It will have a negative bottom margin or relative positioning to tuck it close to the "Powered By" text.
+### How It Works
+The ball starts above the first word, drops down onto "THE", bounces up, moves to "2004", drops again, and so on — creating a playful, rhythmic effect where each word reveals as the ball lands on it.
 
-### 2. Remove DCH Logo from PartnersBar
-Remove the "Digital Creatives Hub" entry from the `partners` array in `PartnersBar.tsx`. DCH will still appear in the footer area (the existing footer credit line: "Strategy & Creative by Digital Creatives Hub").
+### Visual Details
+- The ball is a small neon-green circle (~14px) with a gold glow/trail
+- It follows an arc path between each word, using CSS keyframe animation
+- On each "landing", the corresponding word triggers its cascade bounce
+- After landing on "EXPERIENCE", the ball flies down into the countdown area, triggering the screen shake and splash ripple
+- The ball fades out after the splash
 
-## Technical Detail
+### Technical Approach
 
-### File 1: `src/components/sections/HeroSection.tsx`
-- Remove the scroll indicator div (lines 213-218)
+**New Elements (HeroSection.tsx):**
+- Add a single `.bouncing-ball` div positioned absolutely inside the headline container
+- The ball is purely CSS-animated with a single multi-step `@keyframes bouncingBall` animation that encodes all the positional stops
 
-### File 2: `src/pages/Index.tsx`
-- Add the scroll indicator between `<HeroSection />` and `<PartnersBar />`:
-  - Centered div with `animate-bounce`, negative margin-bottom to overlap slightly with the PartnersBar
-  - Same pill + dot design as current
+**New CSS (index.css):**
+- `@keyframes bouncingBall` — a long keyframe sequence that moves the ball's `top` and `left` (using `translate`) through each word position with arc-like vertical movement between stops:
+  - 0%: Above "THE", invisible
+  - ~8%: Land on "THE" (word appears)
+  - ~18%: Arc up and right
+  - ~25%: Land on "2004" (word appears)
+  - ~35%: Arc up and right
+  - ~42%: Land on "M00VE" (word appears)
+  - ~52%: Arc up and right
+  - ~58%: Land on "EXPERIENCE" (word appears + screen shake)
+  - ~70%: Arc down toward countdown
+  - ~80%: Impact on countdown (splash + ripple)
+  - ~100%: Fade out
+- Ball styling: neon green with a radial glow, slight motion blur via `box-shadow`
+- Total duration: ~3.2s (synced to the existing stagger delays)
 
-### File 3: `src/components/PartnersBar.tsx`
-- Remove the DCH entry (lines 22-26) from the `partners` array
-- Remove the `dchLogo` import (line 4)
-- Partners bar now shows 3 logos: Fitness Religion, QShelter, 2004 Estate
+**Timing Adjustments:**
+- The cascade bounce delays for each word will be re-synced to match when the ball "lands" on that word, so the ball impact and word appearance happen simultaneously
+- Screen shake fires when ball hits "EXPERIENCE" (~1.9s, already set)
+- Countdown splash fires when ball arrives at the timer (~2.2s)
+
+**Files Modified:**
+1. `src/index.css` — Add `@keyframes bouncingBall`, `.bouncing-ball` styles, and adjust hero element animation delays to match ball landing times
+2. `src/components/sections/HeroSection.tsx` — Add the bouncing ball `div` inside the headline block, controlled by the `hero-animate` / `hero-hidden` visibility system already in place
