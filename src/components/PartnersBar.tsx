@@ -36,7 +36,7 @@ const PartnersBar = () => {
               <img
                 src={partner.logo}
                 alt={partner.name}
-                className="h-10 md:h-12 w-auto max-w-[100px] md:max-w-[120px] object-contain opacity-70 hover:opacity-100 hover:scale-[1.08] hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] transition-all duration-300"
+                className="h-10 md:h-12 w-auto max-w-[100px] md:max-w-[120px] object-contain opacity-80 hover:opacity-100 hover:scale-[1.15] transition-all duration-300"
               />
             </div>
           ))}
