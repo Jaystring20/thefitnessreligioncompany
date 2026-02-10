@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PartnersBar from './PartnersBar';
+import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 
 const footerLinks = [
   { label: 'Home', href: '/' },
@@ -18,14 +19,9 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
             {/* Logo */}
-            <div className="flex items-center gap-2 justify-center md:justify-start">
-              <Link to="/" className="font-display text-2xl italic">
-                <span className="text-secondary">20</span>
-                <span className="text-secondary">0</span>
-                <span className="text-secondary">4</span>
-                <span className="text-primary-foreground ml-1">M</span>
-                <span className="text-accent">00</span>
-                <span className="text-primary-foreground">VE</span>
+            <div className="flex items-center justify-center md:justify-start">
+              <Link to="/">
+                <img src={mooveLogo} alt="2004 MOOVE Experience" className="h-12 md:h-14 w-auto" />
               </Link>
             </div>
 

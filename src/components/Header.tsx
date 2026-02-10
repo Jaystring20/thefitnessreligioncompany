@@ -3,6 +3,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 
 const Header = () => {
   const { theme, toggleTheme } = useTheme();
@@ -37,15 +38,8 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 md:h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <span className="font-display text-xl md:text-2xl tracking-tight italic">
-              <span className="text-secondary">20</span>
-              <span className="text-secondary">0</span>
-              <span className="text-secondary">4</span>
-              <span className="text-primary-foreground ml-0.5">M</span>
-              <span className="text-accent">00</span>
-              <span className="text-primary-foreground">VE</span>
-            </span>
+          <Link to="/" className="flex items-center">
+            <img src={mooveLogo} alt="2004 MOOVE Experience" className="h-10 md:h-14 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
