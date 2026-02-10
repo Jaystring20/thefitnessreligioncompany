@@ -1,17 +1,66 @@
 
-
-# Reduce Hero Headline Font Size
+# Add Venue Map & Event Demo to Event Section
 
 ## What's Changing
-Slightly reduce the `headline-massive` font size so the full 5-line headline ("THE / 2004 / M00VE / EXPERIENCE") fits comfortably in the hero section on desktop without feeling oversized.
+
+The uploaded venue map image (`Hero_2.png`) will be placed in the Event section in two spots:
+
+1. **Venue Map** -- directly below the 4 feature cards (Marathon, Bootcamp, Vibe Village, Redemption Pavilion), serving as a visual reference for the activities listed above it
+2. **Event Demo Prototype** -- directly below the "REGISTER FOR APRIL 4TH" CTA button, as a closing visual that immerses visitors in the event experience
+
+Both placements use the same image but serve different purposes: the first is a venue overview tied to the activity cards, the second is a demo/teaser that caps off the section.
+
+## Layout Flow (top to bottom)
+
+```text
++------------------------------------------+
+|  Date/Location Badge                     |
+|  "The 2004 M00VE Experience" heading     |
+|  Subtitle                                |
++------------------------------------------+
+|  [Marathon] [Bootcamp] [Vibe] [Pavilion] |
+|           (4 feature cards)              |
++------------------------------------------+
+|        VENUE MAP IMAGE                   |
+|   (full-width, rounded, bordered)        |
++------------------------------------------+
+|  Ambassador FREE / General Admission     |
+|  [REGISTER FOR APRIL 4TH] button        |
++------------------------------------------+
+|     EVENT DAY DEMO PROTOTYPE             |
+|  (full-width with label/heading,         |
+|   blended into the dark background)      |
++------------------------------------------+
+```
 
 ## Technical Detail
-In `src/index.css`, update the `.headline-massive` class:
 
-- **Current**: `font-size: clamp(4rem, 15vw, 10rem);`
-- **New**: `font-size: clamp(3.5rem, 12vw, 8rem);`
+### New Asset
+- Copy `user-uploads://Hero_2.png` to `src/assets/event-venue-map.png`
 
-This reduces the maximum desktop size from `10rem` to `8rem` and scales more gently (`12vw` instead of `15vw`), while keeping mobile sizes similar (`3.5rem` floor). The change is subtle but gives the 5-line headline proper breathing room.
+### File Modified: `src/components/sections/PortfolioSection.tsx`
 
-Only one line in one file needs to change.
+**1. Import the image:**
+```tsx
+import eventVenueMap from '@/assets/event-venue-map.png';
+```
 
+**2. Add a new scroll animation hook:**
+```tsx
+const { ref: mapRef, isVisible: mapVisible } = useScrollAnimation();
+const { ref: demoRef, isVisible: demoVisible } = useScrollAnimation();
+```
+
+**3. Insert Venue Map block** between the feature cards grid (line 80) and the Event CTA (line 82):
+- Full-width container with `max-w-5xl mx-auto`
+- Rounded corners, subtle `border border-secondary/20` and a soft glow/shadow
+- Scroll-animated fade-in
+- Small label above: "VENUE LAYOUT" in accent color
+
+**4. Insert Event Demo block** after the CTA button (after line 108):
+- Section heading like "EVENT DAY DEMO" with a subtle label
+- Same image displayed full-width with `max-w-5xl mx-auto`
+- Slightly different treatment (e.g., a subtle gradient overlay or different border) to distinguish it from the venue map above
+- Scroll-animated fade-in
+
+Both images use responsive sizing (`w-full`, `object-contain`) and blend into the dark `bg-primary` background with matching border/shadow treatments. No new dependencies needed.
