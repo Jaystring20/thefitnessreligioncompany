@@ -1,39 +1,24 @@
 
 
-## Add DCH Logo and Improve Logo Visibility in Partners Slider
+# Replace Text Logo with Official 2004 MOOVE Experience Logo
 
-### What Changes
+## What Will Change
+The current text-based "2004 M00VE" logo in both the header and footer will be replaced with the official 2004 MOOVE Experience graphic logo you uploaded. The white background will be removed so it sits cleanly on the dark theme.
 
-1. **Add Digital Creatives Hub (DCH) logo** to the partners slider (9 logos total)
-2. **Replace the grayscale/black-white filter effect** with a cleaner, more legible style that keeps logos visible at all times
+## Steps
 
-### New Logo
+1. **Process the logo** -- Remove the white background from the uploaded image to make it transparent, then copy it into the project assets folder.
 
-| Logo | Source | Notes |
-|------|--------|-------|
-| Digital Creatives Hub | Uploaded PNG | New addition |
+2. **Update the Header** -- Replace the current styled text logo (`<span>` elements spelling out "2004 M00VE") with an `<img>` tag referencing the new logo. It will be sized appropriately for the navbar (roughly 120-140px wide on desktop, slightly smaller on mobile).
 
-### Improved Logo Styling
+3. **Update the Footer** -- Same replacement in the footer section, swapping the text-based logo for the image logo, sized to fit the footer layout.
 
-Instead of `grayscale brightness-200 opacity-70` (which washes logos out), we'll use:
-- **Default state**: Full-color logos at **70% opacity** with a subtle soft glow -- no grayscale, no brightness boost
-- **Hover state**: **100% opacity** with a gentle scale-up (`scale(1.08)`) and a faint drop shadow for emphasis
+## Technical Details
 
-This keeps logos legible and recognizable at all times while still giving a premium hover interaction.
-
-### Technical Details
-
-**File to copy:**
-- `user-uploads://Digital_Creatives_HUb_Logo_1-2.png` -> `src/assets/logos/dch-logo.png`
-
-**File: `src/components/PartnersBar.tsx`**
-- Add DCH import and entry to the partners array
-- Replace logo classes from `grayscale brightness-200 opacity-70` to `opacity-70`
-- Update hover classes to `hover:opacity-100 hover:scale-[1.08] hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]`
-
-**File: `src/index.css`**
-- No changes needed (slider animation stays the same)
-
-**Update project memory:**
-- Update `brand/partners` to reflect DCH now appears in the Partners Bar
+- Copy `user-uploads://Untitled_design_6.png` to `src/assets/logos/2004-moove-logo.png`
+- Use AI image generation to produce a version with transparent background
+- Import the logo in both `src/components/Header.tsx` and `src/components/Footer.tsx` using ES6 module imports
+- Header logo: `h-10 md:h-14 w-auto`
+- Footer logo: `h-12 md:h-14 w-auto`
+- Both wrapped in the existing `<Link to="/">` elements
 
