@@ -949,14 +949,14 @@
 
   @media (min-width: 768px) {
     .countdown-unit {
-      padding: 1.5rem 2rem;
-      min-width: 100px;
+      padding: 1rem 1.25rem;
+      min-width: 72px;
     }
   }
 
   .countdown-number {
     font-family: 'Anton', sans-serif;
-    font-size: clamp(1.4rem, 5vw, 3.5rem);
+    font-size: clamp(1.4rem, 5vw, 2.5rem);
     color: hsl(120 100% 50%);
     line-height: 1;
     font-style: italic;
