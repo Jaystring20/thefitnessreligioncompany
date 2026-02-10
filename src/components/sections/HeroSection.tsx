@@ -46,7 +46,7 @@ const HeroSection = () => {
       shakeTimerRef.current = setTimeout(() => {
         sectionRef.current?.classList.add('animate-screen-shake');
         setTimeout(() => sectionRef.current?.classList.remove('animate-screen-shake'), 500);
-      }, 2100);
+      }, 2900);
     }
     return () => { if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current); };
   }, [isVisible]);
