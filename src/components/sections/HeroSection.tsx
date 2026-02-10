@@ -46,7 +46,7 @@ const HeroSection = () => {
       shakeTimerRef.current = setTimeout(() => {
         sectionRef.current?.classList.add('animate-screen-shake');
         setTimeout(() => sectionRef.current?.classList.remove('animate-screen-shake'), 500);
-      }, 1900);
+      }, 2100);
     }
     return () => { if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current); };
   }, [isVisible]);
@@ -102,7 +102,9 @@ const HeroSection = () => {
             </div>
 
             {/* Headline */}
-            <div className="space-y-1">
+            <div className="space-y-1 relative">
+              {/* Bouncing Ball */}
+              <div className="bouncing-ball hero-el" />
               <h1 className="headline-massive">
                 <span className="block text-primary-foreground hero-el hero-el-the">
                   THE
