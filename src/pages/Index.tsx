@@ -17,6 +17,11 @@ const Index = () => {
       <section id="home">
         <HeroSection />
       </section>
+      <div className="flex justify-center -mb-4 relative z-10 animate-bounce">
+        <div className="w-6 h-10 rounded-full border-2 border-secondary flex items-start justify-center p-2">
+          <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
+        </div>
+      </div>
       <PartnersBar />
       <ProblemSection />
       <SolutionSection />

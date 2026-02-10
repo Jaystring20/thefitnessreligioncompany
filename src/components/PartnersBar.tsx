@@ -1,7 +1,7 @@
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';
 import qshelterLogo from '@/assets/logos/qshelter-logo.png';
 import estateLogo from '@/assets/logos/2004-estate-logo.jpg';
-import dchLogo from '@/assets/logos/dch-logo.png';
+
 
 const partners = [
   {
@@ -18,11 +18,6 @@ const partners = [
     name: '2004 Estate',
     logo: estateLogo,
     role: 'The Vision',
-  },
-  {
-    name: 'Digital Creatives Hub',
-    logo: dchLogo,
-    role: 'The Strategy',
   },
 ];
 
