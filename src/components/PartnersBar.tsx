@@ -1,12 +1,12 @@
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
 import qshelterLogo from '@/assets/logos/qshelter-logo.png';
-import estateLogo from '@/assets/logos/2004-estate-logo.jpg';
-import rangoLogo from '@/assets/logos/rango-logo.jpeg';
-import infuseLogo from '@/assets/logos/infuse-logo.jpg';
-import ehaClinicsLogo from '@/assets/logos/eha-clinics-logo.jpg';
-import novareFitnessLogo from '@/assets/logos/novare-fitness-logo.jpg';
-import liquidBlackLogo from '@/assets/logos/liquid-black-logo.jpg';
-import dchLogo from '@/assets/logos/dch-logo.png';
+import estateLogo from '@/assets/logos/2004-estate-logo.png';
+import rangoLogo from '@/assets/logos/rango-logo.png';
+import infuseLogo from '@/assets/logos/infuse-logo.png';
+import ehaClinicsLogo from '@/assets/logos/eha-clinics-logo.png';
+import novareFitnessLogo from '@/assets/logos/novare-fitness-logo.png';
+import liquidBlackLogo from '@/assets/logos/liquid-black-logo.png';
+import dchLogo from '@/assets/logos/dch-logo-clean.png';
 
 const partners = [
   { name: 'Fitness Religion', logo: fitnessReligionLogo },
