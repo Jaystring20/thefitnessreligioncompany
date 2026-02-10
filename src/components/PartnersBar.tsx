@@ -1,54 +1,43 @@
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';
 import qshelterLogo from '@/assets/logos/qshelter-logo.png';
 import estateLogo from '@/assets/logos/2004-estate-logo.jpg';
-
+import rangoLogo from '@/assets/logos/rango-logo.jpeg';
+import infuseLogo from '@/assets/logos/infuse-logo.jpg';
+import ehaClinicsLogo from '@/assets/logos/eha-clinics-logo.jpg';
+import novareFitnessLogo from '@/assets/logos/novare-fitness-logo.jpg';
+import liquidBlackLogo from '@/assets/logos/liquid-black-logo.jpg';
 
 const partners = [
-  {
-    name: 'Fitness Religion',
-    logo: fitnessReligionLogo,
-    role: 'The Engine',
-  },
-  {
-    name: 'QShelter',
-    logo: qshelterLogo,
-    role: 'The Anchor',
-  },
-  {
-    name: '2004 Estate',
-    logo: estateLogo,
-    role: 'The Vision',
-  },
+  { name: 'Fitness Religion', logo: fitnessReligionLogo },
+  { name: 'QShelter', logo: qshelterLogo },
+  { name: '2004 Estate', logo: estateLogo },
+  { name: 'Rango Restaurant', logo: rangoLogo },
+  { name: 'Infuse', logo: infuseLogo },
+  { name: 'EHA Clinics', logo: ehaClinicsLogo },
+  { name: 'Novare Fitness Club', logo: novareFitnessLogo },
+  { name: 'Liquid Black', logo: liquidBlackLogo },
 ];
 
 const PartnersBar = () => {
   return (
     <div className="w-full bg-primary py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary-foreground/60 font-medium">
-            Powered By
-          </p>
-          
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-            {partners.map((partner) => (
-              <div
-                key={partner.name}
-                className="group flex flex-col items-center gap-2"
-              >
-                <div className="h-10 md:h-12 flex items-center">
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="h-full w-auto object-contain partner-logo max-w-[100px] md:max-w-[120px]"
-                  />
-                </div>
-                <span className="text-[10px] uppercase tracking-wider text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  {partner.role}
-                </span>
-              </div>
-            ))}
-          </div>
+        <p className="text-xs uppercase tracking-[0.3em] text-primary-foreground/60 font-medium text-center mb-6">
+          Our Partners &amp; Sponsors
+        </p>
+      </div>
+
+      <div className="partners-slider">
+        <div className="partners-track">
+          {[...partners, ...partners].map((partner, i) => (
+            <div key={`${partner.name}-${i}`} className="partner-item">
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                className="h-10 md:h-12 w-auto max-w-[100px] md:max-w-[120px] object-contain grayscale brightness-200 opacity-70 hover:grayscale-0 hover:brightness-100 hover:opacity-100 transition-all duration-300"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>
