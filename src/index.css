@@ -464,6 +464,22 @@
     }
   }
 
+  /* Splash ripple — countdown timer impact reveal */
+  @keyframes splashRipple {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
   /* Gentle fade with no blur — for buttons, stats, secondary elements */
   @keyframes gentleEmerge {
     0% {
@@ -734,6 +750,12 @@
 
   .hero-animate .hero-el-ripple-2 {
     animation: rippleRing 1.2s ease-out 3.0s forwards;
+  }
+
+  /* Athlete image */
+  .hero-animate .hero-el-image {
+    animation: cinematicReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    opacity: 0;
   }
 
   /* CTAs */
