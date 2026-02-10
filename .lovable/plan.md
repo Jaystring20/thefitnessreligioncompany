@@ -1,50 +1,38 @@
 
 
-## What's Actually Happening
+## Layout Adjustments for the Hero Section
 
-After investigating thoroughly, **nothing was removed from the hero section**. The countdown timer, CTA buttons, stats bar, subtitle, and all ripple effects are still in the code and rendering correctly.
+Two changes to tighten up the hero layout on desktop:
 
-The real issue is that when the bouncing ball animation was slowed down to 4.5 seconds, all the animation delays got pushed out significantly:
+### 1. Compact Countdown Timer (Single Line on Desktop)
 
-| Element | Previous delay | Current delay |
-|---------|---------------|---------------|
-| Countdown Timer | ~2.8s | **3.9s** |
-| CTA Buttons | ~3.2s | **4.3s** |
-| Stats Bar | ~3.5s | **4.6s** |
+Currently the countdown units are large boxes that can wrap. On desktop (md+), we'll make them smaller and more inline so all four units (DAYS : HRS : MIN : SEC) sit comfortably on one line.
 
-This means you have to wait almost **5 full seconds** before everything appears, which makes it feel like elements are missing.
+**Changes in `src/index.css`:**
+- Reduce the `md` breakpoint countdown-unit padding from `1.5rem 2rem` / `min-width: 100px` down to `1rem 1.25rem` / `min-width: 72px`
+- Reduce countdown-number font size max from `3.5rem` to `2.5rem`
+- Ensure `flex-wrap: nowrap` on desktop so they stay on one line
 
-## The Fix
+**Changes in `src/components/CountdownTimer.tsx`:**
+- Add `md:flex-nowrap` to the timer flex container so it doesn't wrap on desktop
+- Reduce gaps on desktop: change `md:gap-6` to `md:gap-3`
 
-Speed up the overall sequence while keeping the bouncing ball visible and dramatic. The ball animation will be shortened from 4.5s back to **3.5s** — a middle ground that keeps it large and visible but doesn't make users wait so long for the rest of the content.
+### 2. Reduce Spacing Between Grid and CTA Buttons
 
-**Updated timeline:**
+Currently the CTAs have `mt-12` (3rem margin-top) below the grid, and the grid itself has `min-h-[80vh]` which pushes things apart.
 
-| Element | New delay |
-|---------|-----------|
-| Badge | 0.2s |
-| THE | 0.55s |
-| 2004 | 1.1s |
-| M00VE | 1.65s |
-| EXPERIENCE | 2.15s |
-| Screen Shake | 2.15s |
-| Subtitle | 2.6s |
-| Countdown Timer + Splash | 2.8s |
-| CTA Buttons | 3.2s |
-| Stats Bar | 3.5s |
+**Changes in `src/components/sections/HeroSection.tsx`:**
+- Reduce `mt-12` on the CTA wrapper to `mt-6` to bring the buttons closer to the content above
+- Reduce `mt-8` on the stats bar to `mt-4`
+- Reduce the grid `min-h-[80vh]` to `min-h-[70vh]` to tighten vertical spacing
+- Reduce `gap-8 lg:gap-12` on the grid to `gap-6 lg:gap-8`
+- Reduce left column `space-y-6 lg:space-y-8` to `space-y-4 lg:space-y-6`
 
-Total sequence: ~3.5s instead of ~4.6s — still cinematic but snappier.
+### Technical Summary
 
-## Technical Details
+| File | What Changes |
+|------|-------------|
+| `src/index.css` | Smaller countdown units at `md` breakpoint, reduced font size |
+| `src/components/CountdownTimer.tsx` | `md:flex-nowrap` and tighter gaps on desktop |
+| `src/components/sections/HeroSection.tsx` | Reduced margins (`mt-12` to `mt-6`, `mt-8` to `mt-4`), tighter grid spacing, reduced `min-h` |
 
-**Files to modify:**
-
-1. **`src/index.css`**
-   - Change `.hero-animate .bouncing-ball` duration from `4.5s` to `3.5s`
-   - Update all `animation-delay` values for headline words, subtitle, countdown, ripples, CTAs, and stats to match the new ball timing
-   - Update `lightSweep` delay for 2004 accordingly
-
-2. **`src/components/sections/HeroSection.tsx`**
-   - Adjust the `shakeTimerRef` timeout from `2900ms` to `2150ms` to sync with the new EXPERIENCE landing time
-
-No elements need to be added back — they are all already present and working.
