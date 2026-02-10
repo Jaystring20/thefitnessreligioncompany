@@ -1,47 +1,50 @@
 
 
-## Bouncing Ball Animation for Hero Headline
+## What's Actually Happening
 
-### What This Does
-Adds a small, glowing ball (like a karaoke-style bouncing ball) that visually drops onto each headline word in sequence: **THE** → **2004** → **M00VE** → **EXPERIENCE**, then triggers the screen shake, splashes into the countdown timer, and finally the CTAs and stats appear.
+After investigating thoroughly, **nothing was removed from the hero section**. The countdown timer, CTA buttons, stats bar, subtitle, and all ripple effects are still in the code and rendering correctly.
 
-### How It Works
-The ball starts above the first word, drops down onto "THE", bounces up, moves to "2004", drops again, and so on — creating a playful, rhythmic effect where each word reveals as the ball lands on it.
+The real issue is that when the bouncing ball animation was slowed down to 4.5 seconds, all the animation delays got pushed out significantly:
 
-### Visual Details
-- The ball is a small neon-green circle (~14px) with a gold glow/trail
-- It follows an arc path between each word, using CSS keyframe animation
-- On each "landing", the corresponding word triggers its cascade bounce
-- After landing on "EXPERIENCE", the ball flies down into the countdown area, triggering the screen shake and splash ripple
-- The ball fades out after the splash
+| Element | Previous delay | Current delay |
+|---------|---------------|---------------|
+| Countdown Timer | ~2.8s | **3.9s** |
+| CTA Buttons | ~3.2s | **4.3s** |
+| Stats Bar | ~3.5s | **4.6s** |
 
-### Technical Approach
+This means you have to wait almost **5 full seconds** before everything appears, which makes it feel like elements are missing.
 
-**New Elements (HeroSection.tsx):**
-- Add a single `.bouncing-ball` div positioned absolutely inside the headline container
-- The ball is purely CSS-animated with a single multi-step `@keyframes bouncingBall` animation that encodes all the positional stops
+## The Fix
 
-**New CSS (index.css):**
-- `@keyframes bouncingBall` — a long keyframe sequence that moves the ball's `top` and `left` (using `translate`) through each word position with arc-like vertical movement between stops:
-  - 0%: Above "THE", invisible
-  - ~8%: Land on "THE" (word appears)
-  - ~18%: Arc up and right
-  - ~25%: Land on "2004" (word appears)
-  - ~35%: Arc up and right
-  - ~42%: Land on "M00VE" (word appears)
-  - ~52%: Arc up and right
-  - ~58%: Land on "EXPERIENCE" (word appears + screen shake)
-  - ~70%: Arc down toward countdown
-  - ~80%: Impact on countdown (splash + ripple)
-  - ~100%: Fade out
-- Ball styling: neon green with a radial glow, slight motion blur via `box-shadow`
-- Total duration: ~3.2s (synced to the existing stagger delays)
+Speed up the overall sequence while keeping the bouncing ball visible and dramatic. The ball animation will be shortened from 4.5s back to **3.5s** — a middle ground that keeps it large and visible but doesn't make users wait so long for the rest of the content.
 
-**Timing Adjustments:**
-- The cascade bounce delays for each word will be re-synced to match when the ball "lands" on that word, so the ball impact and word appearance happen simultaneously
-- Screen shake fires when ball hits "EXPERIENCE" (~1.9s, already set)
-- Countdown splash fires when ball arrives at the timer (~2.2s)
+**Updated timeline:**
 
-**Files Modified:**
-1. `src/index.css` — Add `@keyframes bouncingBall`, `.bouncing-ball` styles, and adjust hero element animation delays to match ball landing times
-2. `src/components/sections/HeroSection.tsx` — Add the bouncing ball `div` inside the headline block, controlled by the `hero-animate` / `hero-hidden` visibility system already in place
+| Element | New delay |
+|---------|-----------|
+| Badge | 0.2s |
+| THE | 0.55s |
+| 2004 | 1.1s |
+| M00VE | 1.65s |
+| EXPERIENCE | 2.15s |
+| Screen Shake | 2.15s |
+| Subtitle | 2.6s |
+| Countdown Timer + Splash | 2.8s |
+| CTA Buttons | 3.2s |
+| Stats Bar | 3.5s |
+
+Total sequence: ~3.5s instead of ~4.6s — still cinematic but snappier.
+
+## Technical Details
+
+**Files to modify:**
+
+1. **`src/index.css`**
+   - Change `.hero-animate .bouncing-ball` duration from `4.5s` to `3.5s`
+   - Update all `animation-delay` values for headline words, subtitle, countdown, ripples, CTAs, and stats to match the new ball timing
+   - Update `lightSweep` delay for 2004 accordingly
+
+2. **`src/components/sections/HeroSection.tsx`**
+   - Adjust the `shakeTimerRef` timeout from `2900ms` to `2150ms` to sync with the new EXPERIENCE landing time
+
+No elements need to be added back — they are all already present and working.
