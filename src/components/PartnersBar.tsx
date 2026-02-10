@@ -6,6 +6,7 @@ import infuseLogo from '@/assets/logos/infuse-logo.jpg';
 import ehaClinicsLogo from '@/assets/logos/eha-clinics-logo.jpg';
 import novareFitnessLogo from '@/assets/logos/novare-fitness-logo.jpg';
 import liquidBlackLogo from '@/assets/logos/liquid-black-logo.jpg';
+import dchLogo from '@/assets/logos/dch-logo.png';
 
 const partners = [
   { name: 'Fitness Religion', logo: fitnessReligionLogo },
@@ -16,6 +17,7 @@ const partners = [
   { name: 'EHA Clinics', logo: ehaClinicsLogo },
   { name: 'Novare Fitness Club', logo: novareFitnessLogo },
   { name: 'Liquid Black', logo: liquidBlackLogo },
+  { name: 'Digital Creatives Hub', logo: dchLogo },
 ];
 
 const PartnersBar = () => {
@@ -34,7 +36,7 @@ const PartnersBar = () => {
               <img
                 src={partner.logo}
                 alt={partner.name}
-                className="h-10 md:h-12 w-auto max-w-[100px] md:max-w-[120px] object-contain grayscale brightness-200 opacity-70 hover:grayscale-0 hover:brightness-100 hover:opacity-100 transition-all duration-300"
+                className="h-10 md:h-12 w-auto max-w-[100px] md:max-w-[120px] object-contain opacity-70 hover:opacity-100 hover:scale-[1.08] hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] transition-all duration-300"
               />
             </div>
           ))}
