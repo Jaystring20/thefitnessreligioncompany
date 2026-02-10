@@ -210,14 +210,12 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-10"
-      >
-        <div className="w-6 h-10 rounded-full border-2 border-secondary flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
+        {/* Scroll Indicator */}
+        <div className="flex justify-center mt-8 animate-bounce z-10">
+          <div className="w-6 h-10 rounded-full border-2 border-secondary flex items-start justify-center p-2">
+            <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
+          </div>
         </div>
-      </div>
     </section>
   );
 };
