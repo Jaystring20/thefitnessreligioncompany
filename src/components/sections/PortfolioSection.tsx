@@ -15,23 +15,23 @@ const EventSection = () => {
   const features = [
     {
       icon: AwardIcon,
-      title: "20K 4 GLORY MARATHON",
-      description: "Run it. Jog it. Walk it. Finish it. For glory, endurance, and prizes."
+      title: "F — FITNESS",
+      description: "The 20K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts."
     },
     {
       icon: Dumbbell01Icon,
-      title: "HYDROX 2004SECS BOOTCAMP",
-      description: "Elite 25-person rotations every 33 minutes. E go hot. E go sweet."
+      title: "R — RECREATION",
+      description: "Vibe Village, Green Carpet Football, Live Music, and Chill Zones."
     },
     {
       icon: MusicNote01Icon,
-      title: "THE VIBE VILLAGE",
-      description: "Food, smoothies, music, TikTok challenges, and masterclasses."
+      title: "E — EXPLORATION",
+      description: "VR Real Estate experiences, Art & Makeup Masterclasses, and Networking."
     },
     {
       icon: Medal02Icon,
-      title: "REDEMPTION PAVILION",
-      description: "Exchange your digital certificate for your physical Ambassador lanyard."
+      title: "E — EXPERIENCE",
+      description: "A high-energy fusion of nostalgia, pop culture, and future-proof health."
     }
   ];
 
@@ -54,12 +54,12 @@ const EventSection = () => {
           </div>
           
           <h2 className="mb-4 text-primary-foreground">
-            The <span className="text-secondary">2004 M00VE</span> Experience
+            More Than a Workout. <span className="text-secondary">An Experiential Event.</span>
           </h2>
           <p className={`text-lg text-primary-foreground/70 transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100' : 'opacity-0'
           }`}>
-            After 30 days of discipline, we celebrate like only Nigerians can. <span className="font-bold text-primary-foreground">10,000+ strong.</span>
+            At the end of the 30 days, we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event)—a massive celebration of movement and culture.
           </p>
         </div>
 

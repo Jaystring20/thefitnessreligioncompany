@@ -9,16 +9,16 @@ const ProblemSection = () => {
 
   const painPoints = [
     {
-      title: "No Community",
-      description: "You were doing it alone. No tribe checking on you. No one celebrating when you showed up."
+      title: "Connected but Sedentary",
+      description: "We got faster online but slower in real life. Our bodies pay the price for a world optimized for sitting and scrolling."
     },
     {
-      title: "Too Complex",
-      description: "They told you to do an hour, maybe two hours daily. For someone hustling sunrise to sunset, that's not sustainable."
+      title: "Consumers, Not Builders",
+      description: "We consume content, consume calories, consume time. But we stopped building—building health, building discipline, building community."
     },
     {
-      title: "No Real Purpose",
-      description: "They said it's about losing weight or looking good. But after two weeks, 'looking good' won't carry you anymore."
+      title: "Screens Over Streets",
+      description: "The pavement lost to the scroll. We traded sweat for the stream. It's time to step out from behind the blue light."
     }
   ];
 
@@ -34,14 +34,14 @@ const ProblemSection = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground font-semibold text-sm mb-6">
             <HugeiconsIcon icon={AlertCircleIcon} size={16} />
-            <span>WHY THIS MATTERS</span>
+            <span>THE NARRATIVE</span>
           </div>
           <h2 className="mb-4 text-primary">
-            Your New Year Resolutions Didn't Fail. <span className="text-secondary">The System Did.</span>
+            Two Decades Ago, the World Changed. <span className="text-secondary">Now, It's Your Turn.</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Every January, 80% of fitness goals get abandoned by March. Not because people lack willpower. 
-            Not because they're lazy. But because the system they followed was broken from the start.
+            In 2004, a digital revolution began. We got connected, we got faster, and we got smarter. But as our screens grew brighter, our worlds grew smaller. 
+            We traded the pavement for the scroll, and the sweat for the stream. The 2004 M00VE Experience is a cultural reset.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ const ProblemSection = () => {
           <h3 className={`text-center text-xl font-display font-semibold mb-8 text-primary transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}>
-            THE 3 THINGS NIGERIANS NEED MOST
+            WHAT WE LOST IN THE DIGITAL AGE
           </h3>
           
           <div ref={cardsRef} className="grid md:grid-cols-3 gap-6">
@@ -83,11 +83,10 @@ const ProblemSection = () => {
             <div className="flex items-start gap-4">
               <HugeiconsIcon icon={AlertCircleIcon} size={28} className="text-secondary shrink-0 mt-1" />
               <div>
-                <p className="text-primary-foreground font-bold text-lg mb-3">The Pattern You Know Too Well</p>
+                <p className="text-primary-foreground font-bold text-lg mb-3">We Aren't Just Building a Fitness Challenge</p>
                 <p className="text-primary-foreground/80 leading-relaxed">
-                  You showed up. You put in the work. You even posted about it to hold yourself accountable. 
-                  But somewhere around week three, the fire started dying. One missed day became two. 
-                  Two became a week. And just like that—<span className="font-bold text-secondary">e don scatter.</span>
+                  Born from the vision of 2004 Estate and powered by Fitness Religion, we are stepping out from behind the blue light to reclaim the power of the step. 
+                  We are building a community of <span className="font-bold text-secondary">Builders, not just consumers.</span>
                 </p>
               </div>
             </div>

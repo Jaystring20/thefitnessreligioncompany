@@ -135,7 +135,7 @@ const HeroSection = () => {
 
             {/* Subtitle */}
             <p className="text-lg md:text-xl text-primary-foreground/80 max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle">
-              From Healthy Bodies to Resilient Legacies
+              Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.
             </p>
 
             {/* Countdown */}
@@ -186,12 +186,12 @@ const HeroSection = () => {
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
             <span className="relative z-10 flex items-center gap-2">
               <HugeiconsIcon icon={FlashIcon} size={20} />
-              JOIN THE MOVEMENT
+              JOIN THE MOVEMENT — REGISTER NOW
               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
             </span>
           </Button>
           <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-base md:text-lg px-8 py-6 rounded-full">
-            EXPLORE THE CHALLENGE
+            WATCH THE MANIFESTO VIDEO
           </Button>
         </div>
 

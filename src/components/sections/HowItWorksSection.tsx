@@ -11,26 +11,26 @@ const HowItWorksSection = () => {
   const steps = [
     {
       number: "01",
-      title: "DO",
-      description: "Complete your daily 2004—whether steps, seconds, or reps. This is your non-negotiable. Your daily promise to yourself.",
+      title: "REGISTER",
+      description: "Sign up and join a Hub near you. Your journey starts with one decision—say yes to the movement.",
       icon: CheckmarkCircle01Icon
     },
     {
       number: "02",
-      title: "POST",
-      description: "Share a screenshot or 7–15 second video on Instagram, TikTok, or Facebook. Use #2004M00VE and tag @fitnessreligion.",
+      title: "MOVE",
+      description: "Commit to 2,004 steps or 2,004 seconds of activity daily. Walk it, run it, dance it—just move.",
       icon: Camera01Icon
     },
     {
       number: "03",
-      title: "TAG",
-      description: "Nominate two friends to join the movement. Keep it growing. Because there's strength in numbers—igwe bu ike.",
+      title: "TRACK",
+      description: "Sync your device and watch your name climb the leaderboard. Every step counts, every second matters.",
       icon: UserGroupIcon
     },
     {
       number: "04",
-      title: "VALIDATE",
-      description: "Submit your proof via our WhatsApp Channel. We track your streak and keep your progress on record.",
+      title: "WIN",
+      description: "Earn digital trophies, exclusive rewards, and the ultimate bragging rights. Builders get recognized.",
       icon: SentIcon
     }
   ];

@@ -32,6 +32,12 @@ const TestimonialsSection = () => {
       author: "Emeka K.",
       role: "Business Owner",
       location: "Ibadan"
+    },
+    {
+      quote: "I started for the rewards, but I stayed for the energy. Reclaiming my morning walk was the best thing I did this year.",
+      author: "Funke D.",
+      role: "Past Participant",
+      location: "Lagos"
     }
   ];
 
@@ -47,9 +53,9 @@ const TestimonialsSection = () => {
         >
           <div className="text-center hover-scale">
             <div className="font-display text-5xl md:text-6xl text-secondary italic">
-              <StatCounter end={10000} suffix="+" />
+              <StatCounter end={2000} suffix="+" />
             </div>
-            <p className="text-muted-foreground mt-2">Ambassadors Joining</p>
+            <p className="text-muted-foreground mt-2">Builders Registered</p>
           </div>
           <div className="text-center hover-scale">
             <div className="font-display text-5xl md:text-6xl text-secondary italic">
@@ -74,7 +80,7 @@ const TestimonialsSection = () => {
         >
           <div className="inline-flex items-center gap-2 bg-primary rounded-full px-4 py-2 mb-6">
             <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-primary-foreground" />
-            <span className="text-sm font-semibold text-primary-foreground">Built by Discipline. Backed by Community.</span>
+            <span className="text-sm font-semibold text-primary-foreground">Strong Feels Good. Join the 2,000+.</span>
           </div>
           <h2 className="mb-4 text-primary">
             Real People. <span className="text-secondary">Real Transformation.</span>
