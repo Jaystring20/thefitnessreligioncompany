@@ -12,24 +12,28 @@ const FAQSection = () => {
 
   const faqs = [
     {
-       question: "Do I need a gym membership?",
-       answer: "Not at all. You can do 2004 steps (walk anywhere), 2004 seconds (home workout, dancing, or cycling), or complete the 2004 reps Legacy Target across the 30 days (gym optional)."
+       question: "Do I need a smartwatch?",
+       answer: "No! Any smartphone with a tracking app works. Whether you use Google Fit, Apple Health, or any step counter—you're good to go."
+    },
+    {
+       question: "Is it only for athletes?",
+       answer: "Absolutely not. It's for anyone with a pulse and a desire to move. Start with 2,004 steps—that's just a 20-minute walk. Builders come in all shapes and sizes."
     },
     {
        question: "What if I miss a day?",
        answer: "Use Streak Insurance. Invite two people, and your streak gets saved. Life dey happen. We've built resilience into the system."
     },
     {
+       question: "Where is the main event?",
+       answer: "We are running simultaneous locations in Lagos, Nigeria. Venue details will be shared with all registered participants closer to the date."
+    },
+    {
+       question: "What do I get for registering?",
+       answer: "Access to the full 30-day challenge, a digital certificate of evolution, and entry into the FREE (Fitness Religion Experiential Event) on April 4th."
+    },
+    {
        question: "Is this really free?",
-       answer: "Yes. The 30-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete 20+ days)."
-    },
-    {
-       question: "How do I track my progress?",
-       answer: "Submit daily proof via our WhatsApp Channel. We track your streak and update the leaderboard so you can see your progress and compete for top positions."
-    },
-    {
-       question: "What if I'm a complete beginner?",
-       answer: "Perfect. 2004 is designed for every level. Start with 2004 steps—just a 20-minute walk. That's it. Small small, we go build am together."
+       answer: "Yes. The 30-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete 20+ days). General admission is ₦2,000."
     }
   ];
 

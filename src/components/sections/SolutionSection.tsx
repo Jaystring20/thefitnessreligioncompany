@@ -43,8 +43,8 @@ const SolutionSection = () => {
             2004 Wasn't Invented. <span className="text-secondary">It Was Discovered.</span>
           </h2>
           <p className="text-lg text-primary-foreground/70">
-            Our founder was stuck in the same cycle. Then one day, he stopped asking "How do I get motivated?" and started asking: 
-            <span className="font-semibold text-primary-foreground"> "What's the absolute minimum I can do today that would still count as progress?"</span>
+            As our screens grew brighter, our worlds grew smaller. One question changed everything: 
+            <span className="font-semibold text-primary-foreground"> "What's the absolute minimum I can do today that would still count as progress?"</span> The answer wasn't zero. But it wasn't the punishing two-hour gym session either.
           </p>
         </div>
 

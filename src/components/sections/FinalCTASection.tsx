@@ -32,14 +32,14 @@ const FinalCTASection = () => {
           <h2 className={`text-primary-foreground transition-all duration-500 delay-300 ${
             contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}>
-            Your Legacy Starts Now.
+            Stop Scrolling. Start Building.
           </h2>
           
           <p className={`text-xl text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed transition-all duration-500 delay-400 ${
             contentVisible ? 'opacity-100' : 'opacity-0'
           }`}>
-            Join 10,000+ Nigerians building discipline, community, and resilience—one step, one second, one rep at a time. 
-            <span className="font-bold text-primary-foreground"> The challenge starts soon. Will you move?</span>
+            Your 2,004 steps start today. 
+            <span className="font-bold text-primary-foreground"> Are you ready to evolve?</span>
           </p>
 
           {/* Countdown */}
@@ -58,7 +58,7 @@ const FinalCTASection = () => {
               className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-xl group font-black text-lg px-10 py-7 rounded-xl border-2 border-accent hover-lift"
             >
               <HugeiconsIcon icon={FlashIcon} size={22} className="mr-2" />
-              JOIN THE #2004M00VE NOW
+              REGISTER FOR THE 2004 M00VE EXPERIENCE
               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-2" />
             </Button>
           </div>
