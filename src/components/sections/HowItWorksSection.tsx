@@ -17,7 +17,7 @@ const HowItWorksSection = () => {
     },
     {
       number: "02",
-      title: "MOVE",
+      title: "M00VE",
       description: "Commit to 2,004 steps or 2,004 seconds of activity daily. Walk it, run it, dance it—just move.",
       icon: Camera01Icon
     },
