@@ -9,7 +9,7 @@ import About from "./pages/About";
 import Sponsors from "./pages/Sponsors";
 import Leaderboard from "./pages/Leaderboard";
 import Contact from "./pages/Contact";
-import Register from "./pages/Register";
+
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,7 +26,7 @@ const App = () => (
           <Route path="/sponsors" element={<Layout><Sponsors /></Layout>} />
           <Route path="/leaderboard" element={<Layout><Leaderboard /></Layout>} />
           <Route path="/contact" element={<Layout><Contact /></Layout>} />
-          <Route path="/register" element={<Layout><Register /></Layout>} />
+          {/* Register is now inline on the landing page */}
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
       </BrowserRouter>

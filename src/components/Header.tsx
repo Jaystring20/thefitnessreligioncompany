@@ -24,7 +24,7 @@ const Header = () => {
     { label: 'About', href: '/about' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Leaderboard', href: '/leaderboard', live: true },
-    { label: 'Register', href: '/register' },
+    { label: 'Register', href: '/#register' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -45,25 +45,31 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            {navItems.map(item => (
-              <Link
-                key={item.href}
-                to={item.href}
-                className={`text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 ${
-                  location.pathname === item.href
-                    ? 'text-accent'
-                    : 'text-primary-foreground/80 hover:text-accent'
-                }`}
-              >
-                {item.label}
-                {item.live && (
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-                  </span>
-                )}
-              </Link>
-            ))}
+            {navItems.map(item => {
+              const isHash = item.href.includes('#');
+              const isActive = !isHash && location.pathname === item.href;
+              const El = isHash ? 'a' : Link;
+              const linkProps = isHash ? { href: item.href } : { to: item.href };
+              return (
+                <El
+                  key={item.href}
+                  {...(linkProps as any)}
+                  className={`text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 ${
+                    isActive
+                      ? 'text-accent'
+                      : 'text-primary-foreground/80 hover:text-accent'
+                  }`}
+                >
+                  {item.label}
+                  {item.live && (
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                    </span>
+                  )}
+                </El>
+              );
+            })}
           </nav>
 
           {/* Right Side Actions */}
@@ -73,7 +79,7 @@ const Header = () => {
               className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
               asChild
             >
-              <Link to="/register">Register Now</Link>
+              <a href="/#register">Register Now</a>
             </Button>
             
             <Button 
@@ -102,28 +108,34 @@ const Header = () => {
         {mobileMenuOpen && (
           <nav className="md:hidden py-4 border-t border-secondary/20 animate-fade-in bg-primary">
             <div className="flex flex-col gap-2">
-              {navItems.map(item => (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-left px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 ${
-                    location.pathname === item.href
-                      ? 'text-accent bg-primary-foreground/5'
-                      : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
-                  }`}
-                >
-                  {item.label}
-                  {item.live && (
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-                    </span>
-                  )}
-                </Link>
-              ))}
+              {navItems.map(item => {
+                const isHash = item.href.includes('#');
+                const isActive = !isHash && location.pathname === item.href;
+                const El = isHash ? 'a' : Link;
+                const linkProps = isHash ? { href: item.href } : { to: item.href };
+                return (
+                  <El
+                    key={item.href}
+                    {...(linkProps as any)}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`text-left px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 ${
+                      isActive
+                        ? 'text-accent bg-primary-foreground/5'
+                        : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
+                    }`}
+                  >
+                    {item.label}
+                    {item.live && (
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+                      </span>
+                    )}
+                  </El>
+                );
+              })}
               <Button className="mx-4 mt-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent" asChild>
-                <Link to="/register">Register Now</Link>
+                <a href="/#register">Register Now</a>
               </Button>
             </div>
           </nav>

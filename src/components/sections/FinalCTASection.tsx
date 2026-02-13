@@ -1,14 +1,41 @@
+import { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowRight02Icon, FlashIcon } from '@hugeicons/core-free-icons';
 import CountdownTimer from '@/components/CountdownTimer';
+import InlineRegistrationForm from '@/components/InlineRegistrationForm';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const FinalCTASection = () => {
   const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation();
+  const [showForm, setShowForm] = useState(false);
+  const formRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  // Auto-expand when navigating with #register hash
+  useEffect(() => {
+    if (location.hash === '#register') {
+      setTimeout(() => {
+        setShowForm(true);
+        setTimeout(() => {
+          formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }, 300);
+    }
+  }, [location.hash]);
+
+  const handleToggleForm = () => {
+    setShowForm(prev => !prev);
+    if (!showForm) {
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  };
 
   return (
-    <section className="relative overflow-hidden bg-primary">
+    <section id="register" className="relative overflow-hidden bg-primary">
       <div className="section-container relative z-10">
         <div 
           ref={contentRef}
@@ -49,20 +76,18 @@ const FinalCTASection = () => {
             <CountdownTimer targetDate="2026-04-04T00:00:00" label="MAIN EVENT IN" />
           </div>
 
-          {/* CTAs */}
+          {/* CTA Button */}
           <div className={`flex flex-col sm:flex-row gap-4 justify-center pt-4 transition-all duration-500 delay-600 ${
             contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}>
             <Button 
               size="lg" 
               className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-xl group font-black text-sm sm:text-lg px-6 sm:px-10 py-5 sm:py-7 rounded-xl border-2 border-accent hover-lift w-full sm:w-auto h-auto whitespace-normal"
-              asChild
+              onClick={handleToggleForm}
             >
-              <a href="/register" className="flex items-center justify-center gap-2">
-                <HugeiconsIcon icon={FlashIcon} size={20} className="shrink-0" />
-                <span className="text-center">REGISTER FOR THE 2004 M00VE EXPERIENCE</span>
-                <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0 transition-transform group-hover:translate-x-2" />
-              </a>
+              <HugeiconsIcon icon={FlashIcon} size={20} className="shrink-0" />
+              <span className="text-center">{showForm ? 'CLOSE FORM' : 'REGISTER FOR THE 2004 M00VE EXPERIENCE'}</span>
+              <HugeiconsIcon icon={ArrowRight02Icon} size={18} className={`shrink-0 transition-transform ${showForm ? 'rotate-90' : 'group-hover:translate-x-2'}`} />
             </Button>
           </div>
 
@@ -71,6 +96,21 @@ const FinalCTASection = () => {
             contentVisible ? 'opacity-100' : 'opacity-0'
           }`}>
             <p className="italic">"Ara kíkú ni ìpìlẹ̀ ọrọ̀" — A strong body is the foundation of wealth</p>
+          </div>
+        </div>
+
+        {/* Inline Registration Form */}
+        <div
+          ref={formRef}
+          className={`overflow-hidden transition-all duration-500 ease-in-out ${
+            showForm ? 'max-h-[1200px] opacity-100 mt-12' : 'max-h-0 opacity-0 mt-0'
+          }`}
+        >
+          <div className="border-t border-primary-foreground/10 pt-10">
+            <h3 className="text-center text-primary-foreground text-2xl font-bold mb-2">
+              Register <span className="text-secondary">Now</span>
+            </h3>
+            <InlineRegistrationForm />
           </div>
         </div>
       </div>
