@@ -7,8 +7,13 @@ interface TimeLeft {
   seconds: number;
 }
 
-const CountdownTimer = () => {
-  const targetDate = new Date('2026-04-04T00:00:00').getTime();
+interface CountdownTimerProps {
+  targetDate: string;
+  label: string;
+}
+
+const CountdownTimer = ({ targetDate: targetDateStr, label }: CountdownTimerProps) => {
+  const targetDate = new Date(targetDateStr).getTime();
   const prevTimeRef = useRef<TimeLeft | null>(null);
 
   const calculateTimeLeft = (): TimeLeft => {
@@ -62,7 +67,7 @@ const CountdownTimer = () => {
   return (
     <div className="countdown-container flex flex-col items-center">
       <p className="text-xs sm:text-sm font-semibold text-secondary mb-3 sm:mb-4 tracking-widest animate-pulse-soft text-center">
-        ⏱️ CHALLENGE STARTS IN
+        ⏱️ {label}
       </p>
       <div className="flex items-center justify-center gap-1 sm:gap-3 md:gap-3 flex-nowrap">
         {timeUnits.map((unit, index) => (
