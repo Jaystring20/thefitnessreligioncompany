@@ -53,9 +53,9 @@ const Footer = () => {
                   Get Involved
                 </h4>
                 <nav className="flex flex-col gap-2">
-                  <Link to="/register" className="text-sm text-accent hover:text-accent/80 transition-colors font-medium">
+                  <a href="/#register" className="text-sm text-accent hover:text-accent/80 transition-colors font-medium">
                     Register Now
-                  </Link>
+                  </a>
                   <Link to="/leaderboard" className="text-sm text-accent hover:text-accent/80 transition-colors font-medium">
                     View Leaderboard
                   </Link>
