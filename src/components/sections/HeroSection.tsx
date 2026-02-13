@@ -92,13 +92,13 @@ const HeroSection = () => {
           
           {/* LEFT COLUMN */}
           <div 
-            className="space-y-4 lg:space-y-6 text-left order-1"
+            className="space-y-4 lg:space-y-6 text-center lg:text-left order-1"
             style={{ transform: `translateY(${-textParallax}px)` }}
           >
             {/* Badge */}
-            <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-5 py-2.5">
+            <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-3 sm:px-5 py-2 sm:py-2.5 mx-auto lg:mx-0">
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
-              <span className="text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
             </div>
 
             {/* Headline */}
@@ -134,7 +134,7 @@ const HeroSection = () => {
             </div>
 
             {/* Subtitle */}
-            <p className="text-base md:text-xl text-primary-foreground/80 max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle">
+            <p className="text-sm sm:text-base md:text-xl text-primary-foreground/80 max-w-[85%] sm:max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle mx-auto lg:mx-0">
               Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.
             </p>
 
@@ -182,15 +182,15 @@ const HeroSection = () => {
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center mt-6 px-2 sm:px-0 hero-el hero-el-cta">
-          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-sm sm:text-base md:text-lg px-6 sm:px-8 py-5 sm:py-6 rounded-full border-2 border-accent hover-lift w-full sm:w-auto" asChild>
-            <a href="/register" className="relative z-10 flex items-center justify-center gap-2">
-              <HugeiconsIcon icon={FlashIcon} size={18} />
-              <span className="whitespace-nowrap">JOIN THE MOVEMENT — REGISTER NOW</span>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-center mt-6 px-4 sm:px-0 hero-el hero-el-cta">
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full border-2 border-accent hover-lift w-full sm:w-auto" asChild>
+            <a href="/register" className="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2">
+              <HugeiconsIcon icon={FlashIcon} size={16} className="shrink-0" />
+              <span className="whitespace-normal sm:whitespace-nowrap text-center">JOIN THE MOVEMENT — REGISTER NOW</span>
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform group-hover:translate-x-2" />
             </a>
           </Button>
-          <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-sm sm:text-base md:text-lg px-6 sm:px-8 py-5 sm:py-6 rounded-full w-full sm:w-auto">
+          <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full w-full sm:w-auto">
             WATCH THE MANIFESTO VIDEO
           </Button>
         </div>

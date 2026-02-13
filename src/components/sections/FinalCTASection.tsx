@@ -55,13 +55,13 @@ const FinalCTASection = () => {
           }`}>
             <Button 
               size="lg" 
-              className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-xl group font-black text-lg px-10 py-7 rounded-xl border-2 border-accent hover-lift"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-xl group font-black text-sm sm:text-lg px-6 sm:px-10 py-5 sm:py-7 rounded-xl border-2 border-accent hover-lift w-full sm:w-auto h-auto whitespace-normal"
               asChild
             >
-              <a href="/register">
-                <HugeiconsIcon icon={FlashIcon} size={22} className="mr-2" />
-                REGISTER FOR THE 2004 M00VE EXPERIENCE
-                <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-2" />
+              <a href="/register" className="flex items-center justify-center gap-2">
+                <HugeiconsIcon icon={FlashIcon} size={20} className="shrink-0" />
+                <span className="text-center">REGISTER FOR THE 2004 M00VE EXPERIENCE</span>
+                <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="shrink-0 transition-transform group-hover:translate-x-2" />
               </a>
             </Button>
           </div>
