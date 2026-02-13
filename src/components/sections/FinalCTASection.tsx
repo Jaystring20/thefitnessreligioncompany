@@ -13,55 +13,57 @@ const FinalCTASection = () => {
   const formRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
+  const scrollToForm = () => {
+    setTimeout(() => {
+      if (formRef.current) {
+        const offset = 100;
+        const top = formRef.current.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }, 350); // wait for expand animation
+  };
+
   // Auto-expand when navigating with #register hash
   useEffect(() => {
     if (location.hash === '#register') {
-      // Small delay to let the page render first
       setTimeout(() => {
         setShowForm(true);
-        // Wait for form expand animation, then scroll to the section
-        setTimeout(() => {
-          const section = document.getElementById('register');
-          if (section) {
-            const offset = 80; // account for fixed header
-            const top = section.getBoundingClientRect().top + window.scrollY - offset;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-        }, 150);
+        scrollToForm();
       }, 400);
     }
   }, [location.hash]);
 
-  // Listen for hash changes on same page (e.g. clicking /#register while already on /)
+  // Listen for hash changes on same page
   useEffect(() => {
     const handleHashChange = () => {
       if (window.location.hash === '#register') {
         setShowForm(true);
-        setTimeout(() => {
-          const section = document.getElementById('register');
-          if (section) {
-            const offset = 80;
-            const top = section.getBoundingClientRect().top + window.scrollY - offset;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-        }, 150);
+        scrollToForm();
       }
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // Handle clicks on /#register links when hash is already #register (no hashchange fires)
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest('a');
+      if (target && (target.getAttribute('href') === '/#register' || target.getAttribute('href') === '#register')) {
+        e.preventDefault();
+        setShowForm(true);
+        scrollToForm();
+      }
+    };
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
+
   const handleToggleForm = () => {
-    setShowForm(prev => !prev);
-    if (!showForm) {
-      setTimeout(() => {
-        const section = document.getElementById('register');
-        if (section) {
-          const offset = 80;
-          const top = section.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 150);
+    const willShow = !showForm;
+    setShowForm(willShow);
+    if (willShow) {
+      scrollToForm();
     }
   };
 
