@@ -948,7 +948,15 @@
     }
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .countdown-unit {
+      padding: 0.5rem 0.6rem;
+      min-width: 48px;
+      border-width: 1.5px;
+    }
+  }
+
+  @media (min-width: 1024px) {
     .countdown-unit {
       padding: 1rem 1.25rem;
       min-width: 72px;
@@ -957,10 +965,16 @@
 
   .countdown-number {
     font-family: 'Anton', sans-serif;
-    font-size: clamp(1.4rem, 5vw, 2.5rem);
+    font-size: clamp(1.4rem, 4vw, 2.5rem);
     color: hsl(120 100% 50%);
     line-height: 1;
     font-style: italic;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .countdown-number {
+      font-size: 1.2rem;
+    }
   }
 
   .countdown-label {
@@ -971,7 +985,14 @@
     margin-top: 0.5rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .countdown-label {
+      font-size: 0.55rem;
+      margin-top: 0.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
     .countdown-label {
       font-size: 0.75rem;
     }
@@ -983,6 +1004,13 @@
     color: hsl(42 70% 55%);
     margin-bottom: 1.5rem;
     animation: pulseSoft 1.5s ease-in-out infinite;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .countdown-separator {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
   }
 
   /* ===== PARTNER LOGOS ===== */
