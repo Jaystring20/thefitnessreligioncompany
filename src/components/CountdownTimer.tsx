@@ -60,11 +60,11 @@ const CountdownTimer = () => {
   ];
 
   return (
-    <div className="countdown-container">
-      <p className="text-xs sm:text-sm font-semibold text-secondary mb-3 sm:mb-4 tracking-widest animate-pulse-soft">
+    <div className="countdown-container flex flex-col items-center">
+      <p className="text-xs sm:text-sm font-semibold text-secondary mb-3 sm:mb-4 tracking-widest animate-pulse-soft text-center">
         ⏱️ CHALLENGE STARTS IN
       </p>
-      <div className="flex items-center justify-center gap-1.5 sm:gap-3 md:gap-3 flex-wrap md:flex-nowrap">
+      <div className="flex items-center justify-center gap-1 sm:gap-3 md:gap-3 flex-nowrap">
         {timeUnits.map((unit, index) => (
           <div key={unit.key} className="flex items-center gap-1.5 sm:gap-3 md:gap-3">
             <div className={`countdown-unit ${flipping[unit.key] ? 'animate-flip-in' : ''}`}>
