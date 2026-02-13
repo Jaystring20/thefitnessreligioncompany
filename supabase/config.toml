@@ -1,1 +1,4 @@
 project_id = "kmdsgyzgyfagkevrhtof"
+
+[functions.register-challenge]
+verify_jwt = false

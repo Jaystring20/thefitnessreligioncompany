@@ -24,6 +24,7 @@ const Header = () => {
     { label: 'About', href: '/about' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Leaderboard', href: '/leaderboard', live: true },
+    { label: 'Register', href: '/register' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -72,7 +73,7 @@ const Header = () => {
               className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
               asChild
             >
-              <Link to="/contact">Join Now</Link>
+              <Link to="/register">Register Now</Link>
             </Button>
             
             <Button 
@@ -122,7 +123,7 @@ const Header = () => {
                 </Link>
               ))}
               <Button className="mx-4 mt-2 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent" asChild>
-                <Link to="/contact">Join Now</Link>
+                <Link to="/register">Register Now</Link>
               </Button>
             </div>
           </nav>
