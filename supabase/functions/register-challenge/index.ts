@@ -14,16 +14,14 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json();
 
-    // Validate required fields
-    const { full_name, email, phone, hub_location, tracking_device } = body;
-    if (!full_name || !email || !phone || !hub_location) {
+    const { full_name, email, phone, hub_category, hub_location } = body;
+    if (!full_name || !email || !phone || !hub_category || !hub_location) {
       return new Response(
         JSON.stringify({ error: "Missing required fields" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // Email format check
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return new Response(
@@ -42,11 +40,8 @@ Deno.serve(async (req) => {
       phone: phone.trim().slice(0, 20),
       gender: body.gender || null,
       age_group: body.age_group || null,
-      hub_location,
-      tracking_device: tracking_device || "manual",
-      emergency_contact_name: body.emergency_contact_name || null,
-      emergency_contact_phone: body.emergency_contact_phone || null,
-      tshirt_size: body.tshirt_size || null,
+      hub_category: hub_category.trim().slice(0, 50),
+      hub_location: hub_location.trim().slice(0, 200),
     }).select().single();
 
     if (error) {
@@ -75,7 +70,6 @@ Deno.serve(async (req) => {
                 <h1 style="color:#c4952a;font-size:28px;">Welcome, ${full_name}!</h1>
                 <p>You've successfully registered for the <strong>2004 M00VE Experience</strong> — both the 30-Day Challenge and the Main Event Day.</p>
                 <p><strong>Your Hub:</strong> ${hub_location}</p>
-                <p><strong>Tracking:</strong> ${tracking_device}</p>
                 <hr style="border-color:#333;margin:20px 0;" />
                 <p style="color:#00ff00;font-weight:bold;">Your 2,004 steps start now. Let's M00VE! 🏃‍♂️</p>
               </div>

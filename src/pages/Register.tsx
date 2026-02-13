@@ -18,24 +18,18 @@ const registrationSchema = z.object({
   phone: z.string().trim().min(1, 'Phone number is required').max(20),
   gender: z.string().optional(),
   age_group: z.string().optional(),
-  hub_location: z.string().min(1, 'Please select a hub location'),
-  tracking_device: z.string().min(1, 'Please select a tracking device'),
-  emergency_contact_name: z.string().max(100).optional(),
-  emergency_contact_phone: z.string().max(20).optional(),
-  tshirt_size: z.string().optional(),
+  hub_category: z.string().min(1, 'Please select a hub category'),
+  hub_location: z.string().trim().min(1, 'Please enter your hub/community name').max(200),
   terms_accepted: z.literal(true, { errorMap: () => ({ message: 'You must accept the terms' }) }),
 });
 
 type RegistrationForm = z.infer<typeof registrationSchema>;
 
-const hubLocations = [
-  'Novare Fitness Hub — Lekki',
-  'Fitness Religion — Victoria Island',
-  'Infuse Fitness — Ikeja',
-  'Rango Fitness — Surulere',
-  'EHA Clinics — Abuja',
-  'QShelter Hub — Port Harcourt',
-];
+const hubCategoryPlaceholders: Record<string, string> = {
+  'fitness-club': 'e.g. Novare Fitness Club',
+  'university': 'e.g. University of Lagos',
+  'others': 'e.g. My running group, or Individual',
+};
 
 const Register = () => {
   const navigate = useNavigate();
@@ -48,11 +42,8 @@ const Register = () => {
     phone: '',
     gender: '',
     age_group: '',
+    hub_category: '',
     hub_location: '',
-    tracking_device: '',
-    emergency_contact_name: '',
-    emergency_contact_phone: '',
-    tshirt_size: '',
     terms_accepted: false as boolean,
   });
 
@@ -85,11 +76,8 @@ const Register = () => {
           phone: result.data.phone,
           gender: result.data.gender || null,
           age_group: result.data.age_group || null,
+          hub_category: result.data.hub_category,
           hub_location: result.data.hub_location,
-          tracking_device: result.data.tracking_device,
-          emergency_contact_name: result.data.emergency_contact_name || null,
-          emergency_contact_phone: result.data.emergency_contact_phone || null,
-          tshirt_size: result.data.tshirt_size || null,
         },
       });
       if (error) throw error;
@@ -189,58 +177,33 @@ const Register = () => {
                   </div>
                 </div>
 
-                {/* Hub + Tracking Device */}
+                {/* Hub Category + Hub Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <Label className="text-foreground">Hub Location *</Label>
-                    <Select value={formData.hub_location} onValueChange={val => updateField('hub_location', val)}>
-                      <SelectTrigger className="mt-1"><SelectValue placeholder="Select a hub" /></SelectTrigger>
+                    <Label className="text-foreground">Hub Category *</Label>
+                    <Select value={formData.hub_category} onValueChange={val => { updateField('hub_category', val); updateField('hub_location', ''); }}>
+                      <SelectTrigger className="mt-1"><SelectValue placeholder="Select category" /></SelectTrigger>
                       <SelectContent>
-                        {hubLocations.map(hub => (
-                          <SelectItem key={hub} value={hub}>{hub}</SelectItem>
-                        ))}
+                        <SelectItem value="fitness-club">Fitness Club / Gym</SelectItem>
+                        <SelectItem value="university">University / Campus Community</SelectItem>
+                        <SelectItem value="others">Others (Individual / Independent)</SelectItem>
                       </SelectContent>
                     </Select>
+                    {errors.hub_category && <p className="text-destructive text-xs mt-1">{errors.hub_category}</p>}
+                  </div>
+                  <div>
+                    <Label htmlFor="hub_location" className="text-foreground">Hub / Community Name *</Label>
+                    <Input
+                      id="hub_location"
+                      value={formData.hub_location}
+                      onChange={e => updateField('hub_location', e.target.value)}
+                      placeholder={hubCategoryPlaceholders[formData.hub_category] || 'Select a category first'}
+                      disabled={!formData.hub_category}
+                      maxLength={200}
+                      className="mt-1"
+                    />
                     {errors.hub_location && <p className="text-destructive text-xs mt-1">{errors.hub_location}</p>}
                   </div>
-                  <div>
-                    <Label className="text-foreground">Tracking Device *</Label>
-                    <Select value={formData.tracking_device} onValueChange={val => updateField('tracking_device', val)}>
-                      <SelectTrigger className="mt-1"><SelectValue placeholder="Select" /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="strava">Strava</SelectItem>
-                        <SelectItem value="google-fit">Google Fit</SelectItem>
-                        <SelectItem value="apple-health">Apple Health</SelectItem>
-                        <SelectItem value="manual">Manual Entry</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    {errors.tracking_device && <p className="text-destructive text-xs mt-1">{errors.tracking_device}</p>}
-                  </div>
-                </div>
-
-                {/* Emergency Contact */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="ec_name" className="text-foreground">Emergency Contact Name</Label>
-                    <Input id="ec_name" value={formData.emergency_contact_name} onChange={e => updateField('emergency_contact_name', e.target.value)} placeholder="Contact name" maxLength={100} className="mt-1" />
-                  </div>
-                  <div>
-                    <Label htmlFor="ec_phone" className="text-foreground">Emergency Contact Phone</Label>
-                    <Input id="ec_phone" type="tel" value={formData.emergency_contact_phone} onChange={e => updateField('emergency_contact_phone', e.target.value)} placeholder="+234 xxx xxx xxxx" maxLength={20} className="mt-1" />
-                  </div>
-                </div>
-
-                {/* T-shirt Size */}
-                <div>
-                  <Label className="text-foreground">T-shirt Size (for event day merch)</Label>
-                  <Select value={formData.tshirt_size} onValueChange={val => updateField('tshirt_size', val)}>
-                    <SelectTrigger className="mt-1"><SelectValue placeholder="Select size" /></SelectTrigger>
-                    <SelectContent>
-                      {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(size => (
-                        <SelectItem key={size} value={size}>{size}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
                 </div>
 
                 {/* Terms */}

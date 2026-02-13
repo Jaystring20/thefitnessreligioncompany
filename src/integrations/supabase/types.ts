@@ -22,6 +22,7 @@ export type Database = {
           emergency_contact_phone: string | null
           full_name: string
           gender: string | null
+          hub_category: string | null
           hub_location: string
           id: string
           includes_event_pass: boolean
@@ -37,6 +38,7 @@ export type Database = {
           emergency_contact_phone?: string | null
           full_name: string
           gender?: string | null
+          hub_category?: string | null
           hub_location: string
           id?: string
           includes_event_pass?: boolean
@@ -52,6 +54,7 @@ export type Database = {
           emergency_contact_phone?: string | null
           full_name?: string
           gender?: string | null
+          hub_category?: string | null
           hub_location?: string
           id?: string
           includes_event_pass?: boolean

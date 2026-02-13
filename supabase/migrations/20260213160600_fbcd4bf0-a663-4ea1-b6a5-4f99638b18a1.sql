@@ -1,0 +1,1 @@
+ALTER TABLE public.challenge_registrations ADD COLUMN hub_category TEXT;
