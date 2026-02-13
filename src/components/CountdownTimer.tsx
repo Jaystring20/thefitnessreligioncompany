@@ -61,7 +61,7 @@ const CountdownTimer = () => {
 
   return (
     <div className="countdown-container">
-      <p className="text-sm font-semibold text-secondary mb-4 tracking-widest animate-pulse-soft">
+      <p className="text-xs sm:text-sm font-semibold text-secondary mb-3 sm:mb-4 tracking-widest animate-pulse-soft">
         ⏱️ CHALLENGE STARTS IN
       </p>
       <div className="flex items-center justify-center gap-1.5 sm:gap-3 md:gap-3 flex-wrap md:flex-nowrap">

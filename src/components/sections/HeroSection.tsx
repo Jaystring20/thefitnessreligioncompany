@@ -87,8 +87,8 @@ const HeroSection = () => {
       />
 
       {/* Main Content */}
-      <div className="section-container relative z-10 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center min-h-[70vh]">
+      <div className="section-container relative z-10 py-4 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 items-center min-h-[60vh] lg:min-h-[70vh]">
           
           {/* LEFT COLUMN */}
           <div 
@@ -134,7 +134,7 @@ const HeroSection = () => {
             </div>
 
             {/* Subtitle */}
-            <p className="text-lg md:text-xl text-primary-foreground/80 max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle">
+            <p className="text-base md:text-xl text-primary-foreground/80 max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle">
               Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.
             </p>
 
@@ -182,35 +182,35 @@ const HeroSection = () => {
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-wrap gap-4 justify-center mt-6 hero-el hero-el-cta">
-          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift" asChild>
-            <a href="/register" className="relative z-10 flex items-center gap-2">
-              <HugeiconsIcon icon={FlashIcon} size={20} />
-              JOIN THE MOVEMENT — REGISTER NOW
-              <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center mt-6 px-2 sm:px-0 hero-el hero-el-cta">
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-sm sm:text-base md:text-lg px-6 sm:px-8 py-5 sm:py-6 rounded-full border-2 border-accent hover-lift w-full sm:w-auto" asChild>
+            <a href="/register" className="relative z-10 flex items-center justify-center gap-2">
+              <HugeiconsIcon icon={FlashIcon} size={18} />
+              <span className="whitespace-nowrap">JOIN THE MOVEMENT — REGISTER NOW</span>
+              <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform group-hover:translate-x-2" />
             </a>
           </Button>
-          <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-base md:text-lg px-8 py-6 rounded-full">
+          <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-sm sm:text-base md:text-lg px-6 sm:px-8 py-5 sm:py-6 rounded-full w-full sm:w-auto">
             WATCH THE MANIFESTO VIDEO
           </Button>
         </div>
 
         {/* Stats Bar */}
-        <div className="flex flex-wrap gap-6 justify-center mt-4 hero-el hero-el-stats">
-          <div className="flex items-center gap-2 text-primary-foreground/90">
-            <HugeiconsIcon icon={UserGroupIcon} size={18} className="text-secondary" />
+        <div className="flex flex-wrap gap-4 sm:gap-6 justify-center mt-4 hero-el hero-el-stats">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
+            <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-secondary" />
             <span className="font-bold">10,000+</span>
-            <span className="text-primary-foreground/60 text-sm">Joining</span>
+            <span className="text-primary-foreground/60 text-xs sm:text-sm">Joining</span>
           </div>
-          <div className="flex items-center gap-2 text-primary-foreground/90">
-            <HugeiconsIcon icon={Calendar01Icon} size={18} className="text-secondary" />
+          <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
+            <HugeiconsIcon icon={Calendar01Icon} size={16} className="text-secondary" />
             <span className="font-bold">30</span>
-            <span className="text-primary-foreground/60 text-sm">Day Challenge</span>
+            <span className="text-primary-foreground/60 text-xs sm:text-sm">Day Challenge</span>
           </div>
-          <div className="flex items-center gap-2 text-primary-foreground/90">
-            <HugeiconsIcon icon={Tick02Icon} size={18} className="text-accent" />
+          <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
+            <HugeiconsIcon icon={Tick02Icon} size={16} className="text-accent" />
             <span className="font-bold text-accent">FREE</span>
-            <span className="text-primary-foreground/60 text-sm">Entry</span>
+            <span className="text-primary-foreground/60 text-xs sm:text-sm">Entry</span>
           </div>
         </div>
       </div>
