@@ -123,7 +123,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">Email</p>
-                    <p className="text-muted-foreground">info@2004moove.co.za</p>
+                    <p className="text-muted-foreground">info@thefitnessreligioncompany.com.ng</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -132,7 +132,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">Phone</p>
-                    <p className="text-muted-foreground">+27 (0) 12 345 6789</p>
+                    <p className="text-muted-foreground">+234 817 059 6412</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -141,7 +141,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">Location</p>
-                    <p className="text-muted-foreground">Johannesburg, South Africa</p>
+                    <p className="text-muted-foreground">Novare Lekki Mall, Cnr of Lekki-Epe Expressway & Monastery Road, Sangotedo, East, Lagos 106104, Lagos</p>
                   </div>
                 </div>
               </div>
