@@ -142,7 +142,7 @@ const HeroSection = () => {
             <div className="hero-el hero-el-countdown relative">
               <div className="ripple-ring hero-el-ripple-1" />
               <div className="ripple-ring hero-el-ripple-2" />
-              <CountdownTimer />
+              <CountdownTimer targetDate="2026-03-01T00:00:00" label="CHALLENGE STARTS IN" />
             </div>
           </div>
 

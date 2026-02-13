@@ -46,7 +46,7 @@ const FinalCTASection = () => {
           <div className={`py-4 transition-all duration-500 delay-500 ${
             contentVisible ? 'opacity-100' : 'opacity-0'
           }`}>
-            <CountdownTimer />
+            <CountdownTimer targetDate="2026-04-04T00:00:00" label="MAIN EVENT IN" />
           </div>
 
           {/* CTAs */}
