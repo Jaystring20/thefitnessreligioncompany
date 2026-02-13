@@ -16,21 +16,52 @@ const FinalCTASection = () => {
   // Auto-expand when navigating with #register hash
   useEffect(() => {
     if (location.hash === '#register') {
+      // Small delay to let the page render first
       setTimeout(() => {
         setShowForm(true);
+        // Wait for form expand animation, then scroll to the section
         setTimeout(() => {
-          formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-      }, 300);
+          const section = document.getElementById('register');
+          if (section) {
+            const offset = 80; // account for fixed header
+            const top = section.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }, 150);
+      }, 400);
     }
   }, [location.hash]);
+
+  // Listen for hash changes on same page (e.g. clicking /#register while already on /)
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#register') {
+        setShowForm(true);
+        setTimeout(() => {
+          const section = document.getElementById('register');
+          if (section) {
+            const offset = 80;
+            const top = section.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }, 150);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const handleToggleForm = () => {
     setShowForm(prev => !prev);
     if (!showForm) {
       setTimeout(() => {
-        formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
+        const section = document.getElementById('register');
+        if (section) {
+          const offset = 80;
+          const top = section.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 150);
     }
   };
 
