@@ -139,7 +139,7 @@
   /* Massive Event Headlines */
   .headline-massive {
     @apply font-display font-normal uppercase tracking-tighter italic;
-    font-size: clamp(2.4rem, 10vw, 8rem);
+    font-size: clamp(2.4rem, 7vw, 8rem);
     line-height: 0.9;
     word-break: break-word;
   }
