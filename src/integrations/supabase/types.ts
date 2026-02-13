@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      challenge_registrations: {
+        Row: {
+          age_group: string | null
+          email: string
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          full_name: string
+          gender: string | null
+          hub_location: string
+          id: string
+          includes_event_pass: boolean
+          phone: string
+          registered_at: string
+          tracking_device: string
+          tshirt_size: string | null
+        }
+        Insert: {
+          age_group?: string | null
+          email: string
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          full_name: string
+          gender?: string | null
+          hub_location: string
+          id?: string
+          includes_event_pass?: boolean
+          phone: string
+          registered_at?: string
+          tracking_device?: string
+          tshirt_size?: string | null
+        }
+        Update: {
+          age_group?: string | null
+          email?: string
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          full_name?: string
+          gender?: string | null
+          hub_location?: string
+          id?: string
+          includes_event_pass?: boolean
+          phone?: string
+          registered_at?: string
+          tracking_device?: string
+          tshirt_size?: string | null
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           created_at: string

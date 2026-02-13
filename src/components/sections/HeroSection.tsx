@@ -183,12 +183,12 @@ const HeroSection = () => {
 
         {/* CTAs */}
         <div className="flex flex-wrap gap-4 justify-center mt-6 hero-el hero-el-cta">
-          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift">
-            <span className="relative z-10 flex items-center gap-2">
+          <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-base md:text-lg px-8 py-6 rounded-full border-2 border-accent hover-lift" asChild>
+            <a href="/register" className="relative z-10 flex items-center gap-2">
               <HugeiconsIcon icon={FlashIcon} size={20} />
               JOIN THE MOVEMENT — REGISTER NOW
               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
-            </span>
+            </a>
           </Button>
           <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-base md:text-lg px-8 py-6 rounded-full">
             WATCH THE MANIFESTO VIDEO

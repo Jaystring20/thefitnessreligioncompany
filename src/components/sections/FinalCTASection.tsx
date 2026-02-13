@@ -56,10 +56,13 @@ const FinalCTASection = () => {
             <Button 
               size="lg" 
               className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-xl group font-black text-lg px-10 py-7 rounded-xl border-2 border-accent hover-lift"
+              asChild
             >
-              <HugeiconsIcon icon={FlashIcon} size={22} className="mr-2" />
-              REGISTER FOR THE 2004 M00VE EXPERIENCE
-              <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-2" />
+              <a href="/register">
+                <HugeiconsIcon icon={FlashIcon} size={22} className="mr-2" />
+                REGISTER FOR THE 2004 M00VE EXPERIENCE
+                <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-2" />
+              </a>
             </Button>
           </div>
 
