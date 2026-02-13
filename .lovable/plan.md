@@ -1,61 +1,72 @@
 
 
-# Redesign Footer -- Sophisticated & Standard Layout
+# Move Registration Inline into the Landing Page
 
-## Current State
-The footer is a simple 3-column grid (logo | nav links | copyright) that feels flat and minimal. It lacks visual hierarchy, structure, and the polish expected of a professional campaign site.
+## Overview
+Instead of navigating to a separate `/register` page, the registration form will live directly on the landing page. Clicking any "Register Now" button will smoothly expand/reveal the form right there in the Final CTA section. This reduces navigation friction and keeps users on the page.
 
-## New Design
+## How It Works
 
-The footer will be restructured into a multi-tier layout with clear sections and better visual hierarchy:
+1. The Final CTA section already has a prominent "Register" button -- clicking it will toggle open a collapsible registration form directly below the CTA content
+2. All "Register" links across the site (header nav, footer, hero CTA, other buttons) will become anchor links that scroll to the CTA section and auto-expand the form
+3. The `/register` route will be removed from the router
 
-```text
-+----------------------------------------------------------+
-|  PARTNERS & SPONSORS (scrolling logos -- already exists)  |
-+----------------------------------------------------------+
-|                                                          |
-|  [LOGO]              QUICK LINKS     GET INVOLVED        |
-|  2004 M00VE          Home            Register Now        |
-|  Experience          About           View Leaderboard    |
-|                      Sponsors                            |
-|  The movement that   Leaderboard     CONNECT             |
-|  transforms lives.   Contact         info@...            |
-|                                      Abuja, Nigeria      |
-+----------------------------------------------------------+
-|  Thin separator line                                     |
-|  (c) 2026 ... Fitness Religion  |  Strategy by DCH      |
-+----------------------------------------------------------+
-```
+## Changes
 
-### Structure Breakdown
+### 1. Create an Inline Registration Form Component
+- Extract the form logic from `Register.tsx` into a new `InlineRegistrationForm.tsx` component
+- Contains the full form (name, email, phone, gender, age group, hub category/name, terms checkbox, submit button)
+- Keeps the same Zod validation and edge function submission
+- Styled to fit inside the dark CTA section (uses `text-primary-foreground` instead of `text-foreground`)
 
-**Top tier** -- Partners bar (no change, already exists)
+### 2. Update FinalCTASection to Embed the Form
+- Add a `useState` toggle (`showForm`) -- default `false`
+- The "Register" button toggles `showForm` instead of linking to `/register`
+- When `showForm` is `true`, the registration form slides open below the CTA using a smooth CSS transition (max-height animation)
+- Add an `id="register"` anchor to the section so links can scroll to it
+- The "What You Get" perks sidebar is not included inline (keeps it clean); just the form
 
-**Main tier** -- 3-column grid on desktop, stacked on mobile:
-- **Column 1 (Brand)**: Logo, short tagline ("The movement that transforms 2,004 lives"), and social placeholder text
-- **Column 2 (Quick Links)**: Navigation links in a vertical list with the "QUICK LINKS" heading in muted gold
-- **Column 3 (Get Involved + Connect)**: Two sub-sections -- CTA links (Register, Leaderboard) styled as accent-colored links, and a contact block with location
+### 3. Update All Register Links Site-Wide
+- **Header.tsx**: Change `{ label: 'Register', href: '/register' }` to `{ label: 'Register', href: '/#register' }` and the "Register Now" button link
+- **Footer.tsx**: Change the "Register Now" link from `/register` to `/#register`
+- **HeroSection.tsx**: Change the "JOIN THE MOVEMENT" CTA `href` from `/register` to `/#register`
+- **Index.tsx**: Wrap the `FinalCTASection` in `<section id="register">`
 
-**Bottom bar** -- A slim copyright strip separated by a border line, with copyright left-aligned and "Strategy & Creative by DCH" right-aligned
+### 4. Remove the Register Route
+- Remove the `/register` route from `App.tsx`
+- The `Register.tsx` page file can remain but will no longer be routed to
 
-### Responsive Behavior
-- **Desktop (md+)**: 3-column grid
-- **Mobile**: Single column, all content centered, sections stacked with spacing
-
-## Files to Modify
-
-| File | Change |
-|------|--------|
-| `src/components/Footer.tsx` | Complete restructure of the footer layout into a branded multi-section footer |
+### 5. Smooth Scroll + Auto-Expand Behavior
+- When a user clicks any "Register" link, scroll smoothly to `#register` section
+- Auto-expand the form on arrival using a URL hash check or a shared state approach
+- On the landing page, use `useEffect` to detect `#register` in the URL and auto-open the form
 
 ## Technical Details
 
-- Keep `PartnersBar` import and placement at the top
-- Keep `mooveLogo` import
-- Use `font-display` for section headings ("QUICK LINKS", "GET INVOLVED") to match the brand's Anton font
-- Use `text-secondary` for headings (Muted Gold)
-- Use `text-accent` for CTA-style links (Neon Green)
-- Navigation links remain `text-primary-foreground/60` with `hover:text-accent`
-- Bottom bar uses a `border-t border-primary-foreground/10` separator
-- All mobile content centered with `text-center md:text-left`
-- Add `Register` to footer links since it's in the header nav but missing from the footer
+### Files to Modify
+
+| File | Change |
+|------|--------|
+| `src/components/sections/FinalCTASection.tsx` | Embed inline form with expand/collapse toggle |
+| `src/components/Header.tsx` | Change Register links from `/register` to `/#register` |
+| `src/components/Footer.tsx` | Change Register link from `/register` to `/#register` |
+| `src/components/sections/HeroSection.tsx` | Change CTA href from `/register` to `/#register` |
+| `src/pages/Index.tsx` | Add `id="register"` wrapper around FinalCTASection |
+| `src/App.tsx` | Remove `/register` route |
+
+### New File
+
+| File | Purpose |
+|------|---------|
+| `src/components/InlineRegistrationForm.tsx` | Extracted registration form component for inline use |
+
+### Expand/Collapse Mechanism
+- Uses CSS `max-height` transition with `overflow-hidden` for a smooth reveal
+- Collapsed: `max-height: 0; opacity: 0`
+- Expanded: `max-height: 1200px; opacity: 1` with a 500ms ease transition
+- Form auto-scrolls into view after expanding
+
+### Navigation Behavior
+- From other pages (About, Sponsors, etc.), clicking "Register" navigates to `/#register` which loads the landing page and scrolls to the section
+- `ScrollToTop` component should skip auto-scroll-to-top when `#register` hash is present so the anchor works correctly
+
