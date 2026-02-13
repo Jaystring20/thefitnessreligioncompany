@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -19,13 +20,31 @@ const Contact = () => {
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for your interest. We'll get back to you shortly.",
-    });
-    setFormData({ name: '', email: '', phone: '', interest: '', message: '' });
+    setIsSubmitting(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('contact-form', {
+        body: formData,
+      });
+      if (error) throw error;
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for your interest. We'll get back to you shortly.",
+      });
+      setFormData({ name: '', email: '', phone: '', interest: '', message: '' });
+    } catch (err) {
+      console.error('Contact form error:', err);
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or email us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -107,8 +126,8 @@ const Contact = () => {
                     className="mt-1"
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-full">
-                  Send Message
+                <Button type="submit" size="lg" disabled={isSubmitting} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-full">
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </Button>
               </form>
             </div>
