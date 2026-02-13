@@ -1,105 +1,62 @@
 
 
-# Registration Page for the 2004 M00VE Challenge + Event
+# Simplify Registration Form + Open Hub Input
 
 ## Overview
-Build a unified registration page at `/register` where users sign up for both the **30-Day Challenge** and the **Main Event Day** in a single flow. The form collects personal details, hub selection, fitness device preference, and bundles event-day access automatically. No authentication (login/password) is required at this stage -- just a clean, high-energy registration form that saves to the database and confirms participation.
+Streamline the registration form by removing unnecessary fields and replacing the predefined hub dropdown with a categorized, mostly free-text approach. No assumptions about which partners are fitness clubs.
 
----
+## Changes
 
-## What the User Sees
+### 1. Remove Fields
+Remove from the form, validation schema, and edge function:
+- Tracking Device
+- Emergency Contact Name and Phone
+- T-shirt Size
 
-### Page Structure
-1. **Inner Page Hero** -- "JOIN THE M00VEMENT" banner, consistent with About/Contact pages
-2. **Two-column layout** (desktop) / single-column (mobile):
-   - **Left: Registration Form** with the following fields:
-     - Full Name (required)
-     - Email (required)
-     - Phone Number (required)
-     - Gender (select: Male / Female / Non-binary / Prefer not to say)
-     - Age Group (select: 18-24 / 25-34 / 35-44 / 45+)
-     - Hub Location (select: populated from a predefined list of gym/partner hubs)
-     - Preferred Tracking Device (select: Strava / Google Fit / Apple Health / Manual)
-     - Emergency Contact Name + Phone
-     - T-shirt Size (for event-day merch: XS / S / M / L / XL / XXL)
-     - Checkbox: "I agree to the terms and conditions"
-     - Submit button: "REGISTER NOW"
-   - **Right: What You Get panel** -- a styled info card showing:
-     - "30-Day Challenge" access (included)
-     - "Event Day F.R.E.E. Pass" (bundled -- highlighted as bonus/perk)
-     - Live leaderboard tracking
-     - Digital trophies and rewards
-     - Community hub access
+These columns stay in the database (nullable) -- no migration needed for removal.
 
-3. **Post-submission** -- success toast + redirect to leaderboard page
+### 2. Restructure Hub Selection
+Replace the current dropdown of predefined hubs with a two-step flow:
 
-### Navigation
-- Add "Register" to the nav bar (replacing or alongside "Join Now" CTA button)
-- Update homepage CTAs (HeroSection, FinalCTASection, HowItWorksSection) to link to `/register`
+**Step 1 -- Select a Category (required):**
+- Fitness Club / Gym
+- University / Campus Community
+- Others (Individual / Independent)
 
----
+**Step 2 -- Type Your Hub Name (required, free text input):**
+- For ALL categories, the user types in their own hub/community name
+- No predefined dropdown lists -- the user tells us where they belong
+- Placeholder text changes based on category:
+  - Fitness Club / Gym: "e.g. Novare Fitness Club"
+  - University / Campus: "e.g. University of Lagos"
+  - Others: "e.g. My running group, or Individual"
 
-## Technical Details
-
-### Database Migration
-Create a `challenge_registrations` table:
-
+### 3. Database Migration
+Add a `hub_category` column:
 ```sql
-CREATE TABLE public.challenge_registrations (
-  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
-  full_name TEXT NOT NULL,
-  email TEXT NOT NULL UNIQUE,
-  phone TEXT NOT NULL,
-  gender TEXT,
-  age_group TEXT,
-  hub_location TEXT NOT NULL,
-  tracking_device TEXT NOT NULL DEFAULT 'manual',
-  emergency_contact_name TEXT,
-  emergency_contact_phone TEXT,
-  tshirt_size TEXT,
-  includes_event_pass BOOLEAN NOT NULL DEFAULT true,
-  registered_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
-);
-
-ALTER TABLE public.challenge_registrations ENABLE ROW LEVEL SECURITY;
-
--- Public insert (anyone can register)
-CREATE POLICY "Anyone can register"
-  ON public.challenge_registrations FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (true);
-
--- No public reads (admin only later)
-CREATE POLICY "No public select"
-  ON public.challenge_registrations FOR SELECT
-  TO authenticated
-  USING (false);
+ALTER TABLE public.challenge_registrations
+  ADD COLUMN hub_category TEXT;
 ```
 
-### Edge Function Update
-Extend or create a new edge function `register-challenge` that:
-- Validates all required fields with zod
-- Inserts into `challenge_registrations`
-- Sends a confirmation email via Resend to the registrant
-- Returns success/error response
+### 4. Update Edge Function
+- Remove `tracking_device`, `emergency_contact_name`, `emergency_contact_phone`, `tshirt_size` from the validation and insert
+- Add `hub_category` to the insert
 
-### New Files
-- `src/pages/Register.tsx` -- the registration page component
-- `supabase/functions/register-challenge/index.ts` -- backend handler
+### 5. Update "What You Get" Panel
+Remove references to tracking/device perks if any. Keep it focused on challenge access, event pass, leaderboard, and community.
 
-### Modified Files
-- `src/App.tsx` -- add `/register` route
-- `src/components/Header.tsx` -- update "Join Now" button to link to `/register`
-- `src/components/sections/HeroSection.tsx` -- update primary CTA link to `/register`
-- `src/components/sections/FinalCTASection.tsx` -- update CTA link to `/register`
-- `src/components/sections/HowItWorksSection.tsx` -- update "JOIN THE WHATSAPP CHANNEL" button to link to `/register`
+## Files Modified
+| File | Change |
+|------|--------|
+| `src/pages/Register.tsx` | Remove 4 fields, replace hub dropdown with category select + free text input |
+| `supabase/functions/register-challenge/index.ts` | Remove old fields, add `hub_category` |
+| Database migration | Add `hub_category` column |
 
-### Form Validation
-Client-side validation using zod schema with proper error messages for all required fields, email format, phone format, and max lengths.
-
-### Design Approach
-- Follows the existing Contact page pattern (InnerPageHero + form layout)
-- Uses the project's design system: charcoal backgrounds, gold accents, neon green CTAs
-- Mobile-responsive with stacked layout on small screens
-- Animated entrance using existing scroll animation hooks
+## Hub UX Flow
+```text
+[Select Hub Category]        --> [Type your hub/community name]
+  - Fitness Club / Gym             "e.g. Novare Fitness Club"
+  - University / Campus            "e.g. University of Lagos"
+  - Others                         "e.g. My running group, or Individual"
+```
 
