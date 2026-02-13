@@ -88,15 +88,15 @@ const HeroSection = () => {
 
       {/* Main Content */}
       <div className="section-container relative z-10 py-4 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 items-center min-h-[60vh] lg:min-h-[70vh]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-center min-h-[60vh] md:min-h-[70vh]">
           
           {/* LEFT COLUMN */}
           <div 
-            className="space-y-4 lg:space-y-6 text-center lg:text-left order-1"
+            className="space-y-4 md:space-y-6 text-center md:text-left order-1"
             style={{ transform: `translateY(${-textParallax}px)` }}
           >
             {/* Badge */}
-            <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-3 sm:px-5 py-2 sm:py-2.5 mx-auto lg:mx-0">
+            <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-3 sm:px-5 py-2 sm:py-2.5 mx-auto md:mx-0">
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
               <span className="text-xs sm:text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
             </div>
@@ -134,7 +134,7 @@ const HeroSection = () => {
             </div>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base md:text-xl text-primary-foreground/80 max-w-[85%] sm:max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle mx-auto lg:mx-0">
+            <p className="text-sm sm:text-base md:text-xl text-primary-foreground/80 max-w-[85%] sm:max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle mx-auto md:mx-0">
               Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.
             </p>
 
@@ -148,7 +148,7 @@ const HeroSection = () => {
 
           {/* RIGHT COLUMN */}
           <div 
-            className="relative order-2 flex justify-center lg:justify-end"
+            className="relative order-2 flex justify-center md:justify-end"
             style={{ transform: `translateY(${-imageParallax}px)` }}
           >
             <div className="relative hero-energy-trail">
@@ -174,7 +174,7 @@ const HeroSection = () => {
 
               <img 
                 alt="Athlete in motion" 
-                className="relative z-10 w-full max-w-lg lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image" 
+                className="relative z-10 w-full max-w-xs md:max-w-sm lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image" 
                 src="/lovable-uploads/258a8174-25d3-4db3-bcd6-318b4c9a54bb.jpg" 
               />
             </div>
