@@ -89,7 +89,7 @@ const HowItWorksSection = () => {
           stepsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold group text-lg px-8 py-6 rounded-xl border-2 border-accent hover-lift" asChild>
-            <a href="/register">
+            <a href="/#register">
               REGISTER NOW
               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="ml-2 transition-transform group-hover:translate-x-2" />
             </a>
