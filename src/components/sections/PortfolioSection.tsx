@@ -10,7 +10,7 @@ const EventSection = () => {
   const { ref: featuresRef, isVisible: featuresVisible, getDelay } = useStaggerAnimation(4, 150);
   const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation();
   const { ref: mapRef, isVisible: mapVisible } = useScrollAnimation();
-  const { ref: demoRef, isVisible: demoVisible } = useScrollAnimation();
+  
 
   const features = [
     {
@@ -158,19 +158,6 @@ const EventSection = () => {
           </Button>
         </div>
 
-        {/* Event Day Demo */}
-        <div
-          ref={demoRef}
-          className={`max-w-5xl mx-auto mt-16 transition-all duration-700 delay-200 ${
-            demoVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <p className="text-center text-sm font-bold tracking-[0.2em] text-secondary mb-2">EVENT DAY DEMO</p>
-          <p className="text-center text-primary-foreground/50 text-sm mb-6">A preview of what April 4th looks like</p>
-          <div className="rounded-2xl overflow-hidden border border-primary-foreground/10 shadow-[0_0_60px_-15px_hsl(var(--accent)/0.2)]">
-            <img src={eventVenueMap} alt="Event day demo prototype" className="w-full object-contain" />
-          </div>
-        </div>
       </div>
     </section>
   );
