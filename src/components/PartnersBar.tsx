@@ -9,9 +9,9 @@ import liquidBlackLogo from '@/assets/logos/liquid-black-logo.png';
 import dchLogo from '@/assets/logos/dch-logo-clean.png';
 
 const partners = [
-  { name: 'Fitness Religion', logo: fitnessReligionLogo },
-  { name: 'QShelter', logo: qshelterLogo },
-  { name: '2004 Estate', logo: estateLogo },
+  { name: 'QShelter', logo: qshelterLogo, headline: true },
+  { name: '2004 Estate', logo: estateLogo, headline: true },
+  { name: 'Fitness Religion', logo: fitnessReligionLogo, headline: true },
   { name: 'Rango Restaurant', logo: rangoLogo },
   { name: 'Infuse', logo: infuseLogo },
   { name: 'EHA Clinics', logo: ehaClinicsLogo },
@@ -36,7 +36,11 @@ const PartnersBar = () => {
               <img
                 src={partner.logo}
                 alt={partner.name}
-                className="h-14 md:h-16 w-auto max-w-[130px] md:max-w-[160px] object-contain opacity-80 hover:opacity-100 hover:scale-[1.15] transition-all duration-300"
+                className={`w-auto object-contain opacity-80 hover:opacity-100 hover:scale-[1.15] transition-all duration-300 ${
+                  partner.headline
+                    ? 'h-20 md:h-24 max-w-[200px] md:max-w-[220px]'
+                    : 'h-14 md:h-16 max-w-[130px] md:max-w-[160px]'
+                }`}
               />
             </div>
           ))}
