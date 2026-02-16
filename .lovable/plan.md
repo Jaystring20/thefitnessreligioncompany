@@ -1,30 +1,19 @@
 
 
-# Update Event Location to Novare Lekki Mall + Add Google Map
+# Remove Duplicate Venue Image
 
-## What Changes
+## Problem
+The same venue map image (`eventVenueMap`) is displayed twice in the event section:
+1. Under the "VENUE LAYOUT" heading
+2. Under the "EVENT DAY DEMO" heading
 
-### 1. Update the Location Badge
-The badge at the top of the event section currently reads "LAGOS, NIGERIA". It will be updated to show **"NOVARE LEKKI MALL, LAGOS"** so visitors immediately see the exact venue.
+Both use the exact same image, creating unnecessary repetition.
 
-### 2. Add Full Venue Address
-Below the main heading, a small address block will be added showing:
-- **Novare Lekki Mall**
-- Cnr of Lekki-Epe Expressway & Monastery Road, Sangotedo, Lagos 106104
-- A clickable "Get Directions" link that opens Google Maps
-
-### 3. Embed a Google Map
-Below the existing venue layout image, a new section will show an embedded Google Map pinpointing the Novare Lekki Mall location. This uses a standard Google Maps embed iframe -- no API key required.
-
-## Technical Details
+## Fix
 
 ### File: `src/components/sections/PortfolioSection.tsx`
+- Remove the entire "Event Day Demo" block (lines 161-175), including its heading, subtitle, and image container
+- Remove the `demoRef` and `demoVisible` scroll animation hook (line 14) since it will no longer be used
 
-| Area | Change |
-|------|--------|
-| Location badge (line 53) | Change text from "LAGOS, NIGERIA" to "NOVARE LEKKI MALL, LAGOS" |
-| Below heading (after line 63) | Add a venue address block with the full address and a "Get Directions" link |
-| After venue layout image (after line 96) | Add an embedded Google Maps iframe showing the Novare Lekki Mall pin, wrapped in a styled container matching the existing design |
-
-No new files or dependencies needed -- just updates to this single component.
+This keeps only the "VENUE LAYOUT" version of the image, which is the more relevant label for the content being shown.
 
