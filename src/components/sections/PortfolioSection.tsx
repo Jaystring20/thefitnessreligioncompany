@@ -10,7 +10,8 @@ const EventSection = () => {
   const { ref: featuresRef, isVisible: featuresVisible, getDelay } = useStaggerAnimation(4, 150);
   const { ref: ctaRef, isVisible: ctaVisible } = useScrollAnimation();
   const { ref: mapRef, isVisible: mapVisible } = useScrollAnimation();
-  
+  const { ref: quarterlyRef, isVisible: quarterlyVisible } = useScrollAnimation();
+
 
   const features = [
     {
@@ -81,7 +82,7 @@ const EventSection = () => {
 
         {/* Event Features Grid */}
         <div ref={featuresRef} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-          {features.map((feature, index) => (
+        {features.map((feature, index) => (
             <div 
               key={index}
               className={`bg-primary-foreground/10 backdrop-blur-sm rounded-xl p-6 text-center border-2 border-accent/20 hover:border-accent transition-all duration-300 hover-lift ${
@@ -96,6 +97,50 @@ const EventSection = () => {
               <p className="text-primary-foreground/60 text-sm">{feature.description}</p>
             </div>
           ))}
+        </div>
+
+        {/* Quarterly Event Schedule */}
+        <div
+          ref={quarterlyRef}
+          className={`max-w-6xl mx-auto mb-16 transition-all duration-700 ${
+            quarterlyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <p className="text-center text-primary-foreground/70 text-base mb-8 max-w-3xl mx-auto">
+            The <span className="font-bold text-secondary">F.R.E.E.</span> is a quarterly experiential event series organized by the <span className="font-bold text-accent">Fitness Religion Company</span>.
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { edition: "Edition 1", quarter: "Q1", date: "April 4th, 2026", location: "Novare Lekki Mall, Lagos", active: true },
+              { edition: "Edition 2", quarter: "Q2", date: "Coming Soon", location: "Location TBD", active: false },
+              { edition: "Edition 3", quarter: "Q3", date: "Coming Soon", location: "Location TBD", active: false },
+              { edition: "Edition 4", quarter: "Q4", date: "Coming Soon", location: "Location TBD", active: false },
+            ].map((event, i) => (
+              <div
+                key={i}
+                className={`rounded-xl p-5 text-center border-2 transition-all duration-300 ${
+                  event.active
+                    ? 'border-accent bg-accent/10'
+                    : 'border-primary-foreground/10 bg-primary-foreground/5'
+                }`}
+              >
+                <span className={`text-xs font-bold tracking-widest ${event.active ? 'text-accent' : 'text-primary-foreground/40'}`}>
+                  {event.quarter}
+                </span>
+                <h5 className={`font-display text-lg mt-1 ${event.active ? 'text-primary-foreground' : 'text-primary-foreground/50'}`}>
+                  {event.edition}
+                </h5>
+                <div className="mt-3 space-y-1">
+                  <p className={`text-sm font-semibold flex items-center justify-center gap-1 ${event.active ? 'text-secondary' : 'text-primary-foreground/30'}`}>
+                    <HugeiconsIcon icon={Calendar01Icon} size={14} /> {event.date}
+                  </p>
+                  <p className={`text-xs flex items-center justify-center gap-1 ${event.active ? 'text-primary-foreground/60' : 'text-primary-foreground/25'}`}>
+                    <HugeiconsIcon icon={Location01Icon} size={14} /> {event.location}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Venue Map */}
