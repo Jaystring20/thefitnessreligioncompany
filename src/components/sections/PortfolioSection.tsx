@@ -50,7 +50,7 @@ const EventSection = () => {
             <span className="text-lg font-bold text-secondary-foreground">APRIL 4TH, 2026</span>
             <span className="text-secondary-foreground/60">•</span>
             <HugeiconsIcon icon={Location01Icon} size={20} className="text-secondary-foreground" />
-            <span className="text-lg font-bold text-secondary-foreground">LAGOS, NIGERIA</span>
+            <span className="text-lg font-bold text-secondary-foreground">NOVARE LEKKI MALL, LAGOS</span>
           </div>
           
           <h2 className="mb-4 text-primary-foreground">
@@ -61,6 +61,22 @@ const EventSection = () => {
           }`}>
             At the end of the 30 days, we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event)—a massive celebration of movement and culture.
           </p>
+
+          {/* Venue Address Block */}
+          <div className={`mt-6 flex flex-col items-center gap-1 transition-all duration-500 delay-300 ${
+            headerVisible ? 'opacity-100' : 'opacity-0'
+          }`}>
+            <p className="text-primary-foreground font-bold text-base">📍 Novare Lekki Mall</p>
+            <p className="text-primary-foreground/50 text-sm text-center">Cnr of Lekki-Epe Expressway & Monastery Road, Sangotedo, Lagos 106104</p>
+            <a
+              href="https://www.google.com/maps/dir//Novare+Mall+Lekki,+Cnr+of+Lekki-Epe+Expressway+%26+Monastery+Rd,+Sangotedo,+Lagos+106104"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-accent font-semibold text-sm mt-1 hover:underline"
+            >
+              Get Directions →
+            </a>
+          </div>
         </div>
 
         {/* Event Features Grid */}
@@ -92,6 +108,24 @@ const EventSection = () => {
           <p className="text-center text-sm font-bold tracking-[0.2em] text-accent mb-4">VENUE LAYOUT</p>
           <div className="rounded-2xl border border-secondary/20 overflow-hidden shadow-[0_0_40px_-10px_hsl(var(--secondary)/0.15)]">
             <img src={eventVenueMap} alt="2004 M00VE event venue layout" className="w-full object-contain" />
+          </div>
+        </div>
+
+        {/* Google Map Embed */}
+        <div className="max-w-5xl mx-auto mb-12">
+          <p className="text-center text-sm font-bold tracking-[0.2em] text-accent mb-4">FIND US HERE</p>
+          <div className="rounded-2xl border border-secondary/20 overflow-hidden shadow-[0_0_40px_-10px_hsl(var(--secondary)/0.15)]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.8377!2d3.5372!3d6.4398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf70a0a3028e7%3A0x5c0a4b6b6e6b6e6b!2sNovare%20Mall%20Lekki!5e0!3m2!1sen!2sng!4v1700000000000"
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Novare Lekki Mall location"
+              className="w-full"
+            />
           </div>
         </div>
 
