@@ -1,32 +1,32 @@
 
-# Add Quarterly Event Schedule Below the F.R.E.E. Cards
+
+# Prioritize Headline Sponsors in Partners Bar
 
 ## What Changes
 
-Below the four F.R.E.E. feature cards (Fitness, Recreation, Exploration, Experience), a new "Quarterly Events" block will be added explaining that these events are organized by Fitness Religion Company every quarter, with the upcoming schedule listed.
+The Partners & Sponsors slider will be updated to visually distinguish the three headline partners from the rest:
 
-### New Content Block
-
-A styled section will appear right after the F.R.E.E. grid containing:
-
-1. **Intro line**: "The F.R.E.E. is a quarterly experiential event series organized by the Fitness Religion Company."
-2. **Four quarterly event cards** displayed in a horizontal row (stacking on mobile):
-
-| Quarter | Label | Date | Location |
-|---------|-------|------|----------|
-| Q1 | Edition 1 | April 4th, 2026 | Novare Lekki Mall, Lagos |
-| Q2 | Edition 2 | Coming Soon | Location TBD |
-| Q3 | Edition 3 | Coming Soon | Location TBD |
-| Q4 | Edition 4 | Coming Soon | Location TBD |
-
-The first card (April) will be highlighted with an accent border to show it's the active/confirmed edition. The remaining three will have a subtler style indicating "upcoming."
+1. **Reorder**: QShelter, 2004 Estate, and Fitness Religion will appear first in the list
+2. **Larger Logos**: These three will have bigger logos (h-20 / md:h-24, max-w-[200px]) compared to the standard partners (h-14 / md:h-16, max-w-[160px])
 
 ## Technical Details
 
-### File: `src/components/sections/PortfolioSection.tsx`
+### File: `src/components/PartnersBar.tsx`
 
-- Add a new scroll animation hook for the quarterly block
-- Insert a new JSX block between the F.R.E.E. feature grid (line 99) and the Venue Map (line 101)
-- The block will use a `grid md:grid-cols-2 lg:grid-cols-4` layout matching the existing cards
-- Each quarterly card will show the edition number, date, and location with consistent styling (dark card with border)
-- The Q1 card gets `border-accent` styling; Q2-Q4 get `border-primary-foreground/10` with muted text
+| Change | Detail |
+|--------|--------|
+| Reorder array | Move QShelter, 2004 Estate, and Fitness Religion to positions 1-3 |
+| Add `headline` flag | Add a boolean `headline: true` property to those three partners |
+| Conditional sizing | Use the `headline` flag to apply larger classes: `h-20 md:h-24 max-w-[200px] md:max-w-[220px]` for headline sponsors vs the current `h-14 md:h-16 max-w-[160px]` for others |
+
+The updated partners array order will be:
+1. QShelter (headline)
+2. 2004 Estate (headline)
+3. Fitness Religion (headline)
+4. Rango Restaurant
+5. Infuse
+6. EHA Clinics
+7. Novare Fitness Club
+8. Liquid Black
+9. Digital Creatives Hub
+
