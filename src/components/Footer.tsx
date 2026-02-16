@@ -24,7 +24,7 @@ const Footer = () => {
                 <img src={mooveLogo} alt="2004 MOOVE Experience" className="h-12 md:h-14 w-auto mx-auto md:mx-0" />
               </Link>
               <p className="text-sm text-primary-foreground/60 leading-relaxed max-w-xs mx-auto md:mx-0">
-                The movement that transforms 2,004 lives. One challenge. One community. One legacy.
+                A movement built to inspire thousands. One challenge. One community. One legacy.
               </p>
             </div>
 
