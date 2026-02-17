@@ -270,14 +270,15 @@ const WhatWeDoSection = () => {
 };
 
 // ─── FLAGSHIP EVENT ────────────────────────────────────────────────────────
-const FitnessFestaSection = () => {
+const FlagshipEventSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
-  const events = [
-  { icon: '🛍️', name: 'Fitness Bazaar', desc: 'Vendors, exhibitors, fitness products & services all in one dynamic marketplace.' },
-  { icon: '🎵', name: 'Lifestyle & Music', desc: 'Live music and DJ performances that keep the energy high and the crowd moving.' },
-  { icon: '🧠', name: 'Wellness & Health', desc: 'Talks, masterclasses, and training sessions led by industry experts.' }];
-
+  const pillars = [
+    { letter: 'F', word: 'FITNESS', icon: '🏃', desc: 'The 20K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts.' },
+    { letter: 'R', word: 'RECREATION', icon: '🎵', desc: 'Vibe Village, Green Carpet Football, Live Music, and Chill Zones.' },
+    { letter: 'E', word: 'EXPLORATION', icon: '🌐', desc: 'VR Real Estate experiences, Art & Makeup Masterclasses, and Networking.' },
+    { letter: 'E', word: 'EXPERIENCE', icon: '✨', desc: 'A high-energy fusion of nostalgia, pop culture, and future-proof health.' },
+  ];
 
   return (
     <section className="bg-background py-20 md:py-28">
@@ -285,25 +286,34 @@ const FitnessFestaSection = () => {
         <div ref={ref} className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <div className="section-header">
             <p className="text-xs uppercase tracking-[0.3em] text-secondary font-bold mb-4">Flagship Event</p>
-            <h2 className="text-foreground">The Fitness Fiesta.</h2>
+            <h2 className="text-foreground">The 2004 M00VE Experience.</h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-base md:text-lg">
-              Our annual celebration of fitness, culture, and community — a multi-experience event featuring activities like the 5km Run, Spinning Class, HIIT Sessions, and Zumba.
+              The 2004 M00VE Experience is Fitness Religion's flagship event — a 30-day community challenge culminating in the F.R.E.E. (Fitness Religion Experiential Event), a massive celebration of movement and culture.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-            {events.map((e, i) =>
-            <div key={i} className="card-hover bg-primary border border-secondary/15 rounded-2xl p-8 text-center">
-                <div className="text-5xl mb-4">{e.icon}</div>
-                <h3 className="text-secondary text-lg md:text-xl mb-3 normal-case tracking-normal font-display italic">{e.name}</h3>
-                <p className="text-primary-foreground/60 text-sm leading-relaxed">{e.desc}</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+            {pillars.map((p, i) =>
+              <div key={i} className="card-hover bg-primary border border-secondary/15 rounded-2xl p-8 text-center">
+                <div className="text-5xl mb-4">{p.icon}</div>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <span className="font-display italic text-3xl font-bold text-secondary">{p.letter}</span>
+                  <span className="text-xs font-bold tracking-[0.2em] text-secondary/70 uppercase">— {p.word}</span>
+                </div>
+                <p className="text-primary-foreground/60 text-sm leading-relaxed">{p.desc}</p>
               </div>
             )}
           </div>
+
+          <div className="text-center mt-10">
+            <Link to="/challenge" className="btn-hero inline-block font-black tracking-wide uppercase text-sm md:text-base">
+              EXPLORE THE CHALLENGE →
+            </Link>
+          </div>
         </div>
       </div>
-    </section>);
-
+    </section>
+  );
 };
 
 // ─── UN SDG BANNER ─────────────────────────────────────────────────────────
@@ -390,7 +400,7 @@ const FitnessReligion = () => {
       <QuoteSection />
       <MissionSection />
       <WhatWeDoSection />
-      <FitnessFestaSection />
+      <FlagshipEventSection />
       <SDGBanner />
       <ChallengeCTASection />
     </>);
