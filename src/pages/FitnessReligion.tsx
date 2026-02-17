@@ -12,7 +12,7 @@ import parkourImg from '@/assets/activities/parkour.jpg';
 // ─── HERO ──────────────────────────────────────────────────────────────────
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
+    <section className="relative min-h-screen flex items-center overflow-hidden pt-20 w-full">
       {/* Background grid of activity images */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 opacity-20 pointer-events-none">
         {[sprintImg, kettlebellImg, battleRopesImg, boxJumpImg, medicineballImg, parkourImg].map((src, i) => (
@@ -44,7 +44,7 @@ const HeroSection = () => {
 
           {/* Main Headline */}
           <h1
-            className="headline-massive text-primary-foreground mb-6 animate-slide-up animate-stagger-2"
+            className="headline-massive text-primary-foreground mb-6 animate-slide-up animate-stagger-2 break-words"
           >
             Fitness Is A{' '}
             <span
