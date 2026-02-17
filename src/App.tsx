@@ -5,11 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "@/components/Layout";
 import Index from "./pages/Index";
+import Challenge from "./pages/Challenge";
 import About from "./pages/About";
 import Sponsors from "./pages/Sponsors";
 import Leaderboard from "./pages/Leaderboard";
 import Contact from "./pages/Contact";
-
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,11 +22,11 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout><Index /></Layout>} />
+          <Route path="/challenge" element={<Layout><Challenge /></Layout>} />
           <Route path="/about" element={<Layout><About /></Layout>} />
           <Route path="/sponsors" element={<Layout><Sponsors /></Layout>} />
           <Route path="/leaderboard" element={<Layout><Leaderboard /></Layout>} />
           <Route path="/contact" element={<Layout><Contact /></Layout>} />
-          {/* Register is now inline on the landing page */}
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
       </BrowserRouter>
