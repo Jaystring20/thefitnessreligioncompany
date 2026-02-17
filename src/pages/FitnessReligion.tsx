@@ -29,7 +29,7 @@ const HeroSection = () => {
       <div className="absolute top-[15%] right-[6%] w-64 h-64 md:w-96 md:h-96 border border-secondary/15 rounded-sm rotate-12 animate-float-slow pointer-events-none" />
       <div className="absolute bottom-[10%] left-[3%] w-48 h-48 border border-accent/10 rounded-full animate-float-delayed pointer-events-none" />
 
-      <div className="section-container relative z-10">
+      <div className="section-container relative z-10 !py-0">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 border border-secondary/40 rounded-full px-5 py-2 mb-8 animate-fade-in animate-stagger-1">
