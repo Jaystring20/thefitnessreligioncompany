@@ -6,7 +6,6 @@ import infuseLogo from '@/assets/logos/infuse-logo.png';
 import ehaClinicsLogo from '@/assets/logos/eha-clinics-logo.png';
 import novareFitnessLogo from '@/assets/logos/novare-fitness-logo.png';
 import liquidBlackLogo from '@/assets/logos/liquid-black-logo.png';
-import dchLogo from '@/assets/logos/dch-logo-clean.png';
 
 const partners = [
   { name: 'QShelter', logo: qshelterLogo, headline: true },
@@ -17,7 +16,6 @@ const partners = [
   { name: 'EHA Clinics', logo: ehaClinicsLogo },
   { name: 'Novare Fitness Club', logo: novareFitnessLogo },
   { name: 'Liquid Black', logo: liquidBlackLogo },
-  { name: 'Digital Creatives Hub', logo: dchLogo },
 ];
 
 const PartnersBar = () => {
