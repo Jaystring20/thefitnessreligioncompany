@@ -165,14 +165,14 @@
     background-clip: text;
   }
  
-  /* Card Hover Effects */
+  /* Card Hover Effects — elevated depth system */
   .card-hover {
-    transition: var(--transition-smooth);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
  
   .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-strong);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px hsl(220 15% 8% / 0.35);
   }
  
   /* Button Variants */
@@ -180,14 +180,18 @@
     @apply px-8 py-4 rounded-xl font-semibold text-lg;
     background: hsl(var(--accent));
     color: hsl(var(--accent-foreground));
-    box-shadow: var(--shadow-medium);
-    transition: var(--transition-smooth);
+    box-shadow: 0 0 0 0 hsl(120 100% 50% / 0);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
  
   .btn-hero:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-strong);
-    filter: brightness(1.1);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -8px hsl(120 100% 50% / 0.35), 0 0 0 2px hsl(120 100% 50% / 0.15);
+    filter: brightness(1.08);
+  }
+
+  .btn-hero:active {
+    transform: translateY(-1px);
   }
  
   /* Section Containers */
@@ -197,6 +201,11 @@
 
   .section-header {
     @apply text-center mb-12 md:mb-16;
+  }
+
+  /* Primary light utility */
+  .bg-primary-light {
+    background: hsl(var(--primary-light));
   }
 }
  
