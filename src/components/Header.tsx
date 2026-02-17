@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
 import {
   Sheet,
   SheetContent,
@@ -17,6 +18,9 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const isHomePage = location.pathname === '/';
+  const logoSrc = isHomePage ? fitnessReligionLogo : mooveLogo;
+  const logoAlt = isHomePage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,7 +90,7 @@ const Header = () => {
         <div className="flex h-16 md:h-20 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={mooveLogo} alt="2004 MOOVE Experience" className="h-10 md:h-14 w-auto" />
+            <img src={logoSrc} alt={logoAlt} className="h-10 md:h-14 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}
