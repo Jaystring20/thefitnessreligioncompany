@@ -10,112 +10,125 @@ const TestimonialsSection = () => {
 
   const testimonials = [
     {
-      quote: "I used to be the person who quit everything by week two. Then I joined #2004M00VE. By day 20, something clicked. I'm on a 47-day streak now—I'm no longer the person who quits.",
-      author: "Chioma A.",
-      role: "UNILAG Student",
-      location: "Lagos"
+      quote:
+        'I used to be the person who quit everything by week two. Then I joined #2004M00VE. By day 20, something clicked. I\'m on a 47-day streak now—I\'m no longer the person who quits.',
+      author: 'Chioma A.',
+      role: 'UNILAG Student',
+      location: 'Lagos',
     },
     {
-      quote: "2004 steps felt impossible at first. I work 12-hour days. But I learned that 2004 isn't one more thing—it's the thing that makes everything else work. I've lost 7kg but the real win? I've gained a community.",
-      author: "Tunde O.",
-      role: "Entrepreneur",
-      location: "Lagos"
+      quote:
+        '2004 steps felt impossible at first. I work 12-hour days. But I learned that 2004 isn\'t one more thing—it\'s the thing that makes everything else work. I\'ve lost 7kg but the real win? I\'ve gained a community.',
+      author: 'Tunde O.',
+      role: 'Entrepreneur',
+      location: 'Lagos',
     },
     {
-      quote: "My 8-year-old son now asks me every evening, 'Daddy, you do your 2004 today?' That question alone is worth more than any weight I could lose. I'm modeling discipline for my children.",
-      author: "Amaka N.",
-      role: "Civil Servant",
-      location: "Abuja"
+      quote:
+        'My 8-year-old son now asks me every evening, \'Daddy, you do your 2004 today?\' That question alone is worth more than any weight I could lose. I\'m modeling discipline for my children.',
+      author: 'Amaka N.',
+      role: 'Civil Servant',
+      location: 'Abuja',
     },
     {
-      quote: "When you show up for 2004 every day, discipline spreads. I started showing up differently at work, for my marriage, for my family. This thing pass gym.",
-      author: "Emeka K.",
-      role: "Business Owner",
-      location: "Ibadan"
+      quote:
+        'When you show up for 2004 every day, discipline spreads. I started showing up differently at work, for my marriage, for my family. This thing pass gym.',
+      author: 'Emeka K.',
+      role: 'Business Owner',
+      location: 'Ibadan',
     },
     {
-      quote: "I started for the rewards, but I stayed for the energy. Reclaiming my morning walk was the best thing I did this year.",
-      author: "Funke D.",
-      role: "Past Participant",
-      location: "Lagos"
-    }
+      quote:
+        'I started for the rewards, but I stayed for the energy. Reclaiming my morning walk was the best thing I did this year.',
+      author: 'Funke D.',
+      role: 'Past Participant',
+      location: 'Lagos',
+    },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-background">
-      <div className="section-container relative z-10">
-        {/* Stats Bar */}
-        <div 
+    <section className="relative overflow-hidden bg-background py-24 md:py-32">
+      {/* Background accents */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-secondary/15 to-transparent" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-secondary/15 to-transparent" />
+      </div>
+
+      <div className="section-container !py-0 relative z-10">
+        {/* Stats Bar — editorial numbers */}
+        <div
           ref={statsRef}
-          className={`flex flex-wrap justify-center gap-8 md:gap-16 mb-16 transition-all duration-500 ${
+          className={`grid grid-cols-3 gap-4 max-w-xl mx-auto mb-20 transition-all duration-500 ${
             statsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="text-center hover-scale">
-            <div className="font-display text-5xl md:text-6xl text-secondary italic">
-              <StatCounter end={2000} suffix="+" />
+          {[
+            { end: 2000, suffix: '+', label: 'Builders Registered' },
+            { end: 30, suffix: '', label: 'Day Challenge' },
+            { end: 47, suffix: '', label: 'Longest Streak' },
+          ].map((s, i) => (
+            <div key={i} className="text-center py-6 border border-secondary/10 rounded-2xl bg-primary/30 hover:border-secondary/25 transition-all duration-300 cursor-default group">
+              <div className="font-display text-4xl md:text-5xl text-secondary italic group-hover:scale-105 transition-transform duration-300">
+                <StatCounter end={s.end} suffix={s.suffix} />
+              </div>
+              <p className="text-muted-foreground mt-2 text-xs tracking-wider uppercase">{s.label}</p>
             </div>
-            <p className="text-muted-foreground mt-2">Builders Registered</p>
-          </div>
-          <div className="text-center hover-scale">
-            <div className="font-display text-5xl md:text-6xl text-secondary italic">
-              <StatCounter end={30} />
-            </div>
-            <p className="text-muted-foreground mt-2">Day Challenge</p>
-          </div>
-          <div className="text-center hover-scale">
-            <div className="font-display text-5xl md:text-6xl text-secondary italic">
-              <StatCounter end={47} />
-            </div>
-            <p className="text-muted-foreground mt-2">Longest Streak</p>
-          </div>
+          ))}
         </div>
 
         {/* Section Header */}
-        <div 
+        <div
           ref={headerRef}
           className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="inline-flex items-center gap-2 bg-primary rounded-full px-4 py-2 mb-6">
-            <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-primary-foreground" />
+          <div className="inline-flex items-center gap-2 bg-primary rounded-full px-4 py-2 mb-6 border border-secondary/15">
+            <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-secondary" />
             <span className="text-sm font-semibold text-primary-foreground">Strong Feels Good. Join the 2,000+.</span>
           </div>
           <h2 className="mb-4 text-primary">
             Real People. <span className="text-secondary">Real Transformation.</span>
           </h2>
+          <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
         </div>
 
         {/* Testimonials Grid */}
-        <div ref={testimonialsRef} className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+        <div ref={testimonialsRef} className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto mt-12">
           {testimonials.map((testimonial, index) => (
-            <div 
+            <div
               key={index}
-              className={`bg-card rounded-2xl p-8 relative group shadow-lg hover-lift transition-all duration-500 ${
+              className={`group depth-card bg-card rounded-2xl p-8 relative cursor-default transition-all duration-500 border border-border hover:border-secondary/25 ${
                 testimonialsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={getDelay(index)}
             >
-              {/* Quote Icon */}
-              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-accent flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                <HugeiconsIcon icon={QuoteDownIcon} size={20} className="text-accent-foreground" />
+              {/* Quote icon */}
+              <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-300">
+                <HugeiconsIcon
+                  icon={QuoteDownIcon}
+                  size={18}
+                  className="text-accent group-hover:text-accent-foreground transition-colors duration-300"
+                />
               </div>
 
+              {/* Top accent line */}
+              <div className="w-8 h-0.5 bg-secondary mb-6" />
+
               {/* Quote */}
-              <p className="text-foreground/80 mb-6 leading-relaxed text-lg">
+              <p className="text-foreground/80 mb-8 leading-relaxed text-base md:text-lg pr-12">
                 "{testimonial.quote}"
               </p>
 
               {/* Author */}
-              <div className="flex items-center gap-4 pt-4 border-t border-border">
-                <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground font-display text-xl group-hover:scale-110 transition-transform duration-200">
+              <div className="flex items-center gap-4 pt-5 border-t border-border/50">
+                <div className="w-11 h-11 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground font-display text-xl flex-shrink-0 group-hover:scale-110 transition-transform duration-200">
                   {testimonial.author.charAt(0)}
                 </div>
                 <div>
-                  <p className="font-semibold text-foreground">{testimonial.author}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {testimonial.role} • {testimonial.location}
+                  <p className="font-bold text-foreground text-sm">{testimonial.author}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {testimonial.role} · {testimonial.location}
                   </p>
                 </div>
               </div>

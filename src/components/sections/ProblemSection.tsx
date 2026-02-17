@@ -1,5 +1,10 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { CancelCircleIcon, AlertCircleIcon } from '@hugeicons/core-free-icons';
+import {
+  SmartPhone01Icon,
+  UserLove01Icon,
+  RunningShoesIcon,
+  AlertCircleIcon,
+} from '@hugeicons/core-free-icons';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 
 const ProblemSection = () => {
@@ -9,95 +14,121 @@ const ProblemSection = () => {
 
   const painPoints = [
     {
-      title: "Connected but Sedentary",
-      description: "We got faster online but slower in real life. Our bodies pay the price for a world optimized for sitting and scrolling."
+      icon: SmartPhone01Icon,
+      title: 'Connected but Sedentary',
+      description:
+        'We got faster online but slower in real life. Our bodies pay the price for a world optimized for sitting and scrolling.',
     },
     {
-      title: "Consumers, Not Builders",
-      description: "We consume content, consume calories, consume time. But we stopped building—building health, building discipline, building community."
+      icon: UserLove01Icon,
+      title: 'Consumers, Not Builders',
+      description:
+        'We consume content, consume calories, consume time. But we stopped building — building health, building discipline, building community.',
     },
     {
-      title: "Screens Over Streets",
-      description: "The pavement lost to the scroll. We traded sweat for the stream. It's time to step out from behind the blue light."
-    }
+      icon: RunningShoesIcon,
+      title: 'Screens Over Streets',
+      description:
+        'The pavement lost to the scroll. We traded sweat for the stream. It\'s time to step out from behind the blue light.',
+    },
   ];
 
   return (
-    <section className="relative bg-background overflow-hidden">
-      <div className="section-container relative z-10">
+    <section className="relative bg-background overflow-hidden py-24 md:py-32">
+      {/* Ambient background glow */}
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-secondary/3 blur-3xl pointer-events-none" />
+
+      <div className="section-container !py-0 relative z-10">
         {/* Section Header */}
-        <div 
+        <div
           ref={headerRef}
           className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground font-semibold text-sm mb-6">
-            <HugeiconsIcon icon={AlertCircleIcon} size={16} />
-            <span>THE NARRATIVE</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary/30 bg-secondary/5 text-secondary font-semibold text-xs tracking-widest uppercase mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+            <span>The Narrative</span>
           </div>
           <h2 className="mb-4 text-primary">
-            Two Decades Ago, the World Changed. <span className="text-secondary">Now, It's Your Turn.</span>
+            Two Decades Ago, the World Changed.{' '}
+            <span className="text-secondary">Now, It's Your Turn.</span>
           </h2>
-          <p className="text-lg text-muted-foreground">
-            In 2004, a digital revolution began. We got connected, we got faster, and we got smarter. But as our screens grew brighter, our worlds grew smaller. 
-            We traded the pavement for the scroll, and the sweat for the stream. The 2004 M00VE Experience is a cultural reset.
+          <div className="w-16 h-0.5 bg-accent mx-auto my-6" />
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            In 2004, a digital revolution began. We got connected, we got faster, and we got smarter. But as our
+            screens grew brighter, our worlds grew smaller. We traded the pavement for the scroll, and the sweat
+            for the stream. The 2004 M00VE Experience is a cultural reset.
           </p>
         </div>
 
         {/* Pain Points Grid */}
-        <div className="max-w-5xl mx-auto">
-          <h3 className={`text-center text-xl font-display font-semibold mb-8 text-primary transition-all duration-500 delay-200 ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}>
-            WHAT WE LOST IN THE DIGITAL AGE
-          </h3>
-          
+        <div className="max-w-5xl mx-auto mt-16">
+          <p
+            className={`text-center text-xs font-bold tracking-[0.3em] text-secondary/70 uppercase mb-8 transition-all duration-500 delay-200 ${
+              headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            What We Lost in the Digital Age
+          </p>
+
           <div ref={cardsRef} className="grid md:grid-cols-3 gap-6">
             {painPoints.map((point, index) => (
-              <div 
+              <div
                 key={index}
-                className={`bg-card rounded-xl p-6 border-l-4 border-l-secondary hover-lift transition-all duration-500 ${
+                className={`group depth-card bg-card rounded-2xl p-6 border-t-2 border-t-secondary hover:border-t-accent transition-all duration-300 cursor-default ${
                   cardsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
                 style={getDelay(index)}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                    <HugeiconsIcon icon={CancelCircleIcon} size={24} className="text-accent" />
-                  </div>
-                  <h4 className="font-display text-xl text-primary">{point.title}</h4>
+                <div className="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center mb-5 group-hover:bg-secondary/20 group-hover:scale-110 transition-all duration-300">
+                  <HugeiconsIcon icon={point.icon} size={24} className="text-secondary" />
                 </div>
+                <h4 className="font-display text-xl text-primary mb-3">{point.title}</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">{point.description}</p>
               </div>
             ))}
           </div>
 
-          {/* The Pattern */}
-          <div 
+          {/* The Pattern — editorial callout block */}
+          <div
             ref={patternRef}
-            className={`mt-12 bg-primary rounded-xl p-8 border-l-4 border-l-secondary shadow-lg transition-all duration-500 ${
+            className={`mt-10 relative overflow-hidden bg-primary rounded-2xl p-8 border border-secondary/15 shadow-lg transition-all duration-500 ${
               patternVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
             }`}
           >
-            <div className="flex items-start gap-4">
-              <HugeiconsIcon icon={AlertCircleIcon} size={28} className="text-secondary shrink-0 mt-1" />
+            {/* Left accent bar */}
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-secondary via-accent to-secondary rounded-l-2xl" />
+
+            <div className="flex items-start gap-4 pl-4">
+              <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                <HugeiconsIcon icon={AlertCircleIcon} size={26} className="text-secondary" />
+              </div>
               <div>
-                <p className="text-primary-foreground font-bold text-lg mb-3">We Aren't Just Building a Fitness Challenge</p>
-                <p className="text-primary-foreground/80 leading-relaxed">
-                  Born from the vision of 2004 Estate and powered by Fitness Religion, we are stepping out from behind the blue light to reclaim the power of the step. 
-                  We are building a community of <span className="font-bold text-secondary">Builders, not just consumers.</span>
+                <p className="text-primary-foreground font-bold text-lg mb-3">
+                  We Aren't Just Building a Fitness Challenge
+                </p>
+                <p className="text-primary-foreground/75 leading-relaxed">
+                  Born from the vision of 2004 Estate and powered by Fitness Religion, we are stepping out from
+                  behind the blue light to reclaim the power of the step. We are building a community of{' '}
+                  <span className="font-bold text-secondary">Builders, not just consumers.</span>
                 </p>
               </div>
             </div>
           </div>
 
           {/* Proverb */}
-          <div className={`text-center mt-10 transition-all duration-500 delay-500 ${
-            patternVisible ? 'opacity-100' : 'opacity-0'
-          }`}>
-            <p className="text-sm italic text-muted-foreground">"Oke pupa kì í ṣubú, kò sì ní wo"</p>
-            <p className="text-xs text-muted-foreground/60 mt-1">A red hill doesn't fall, yet it cannot be climbed — Yoruba</p>
+          <div
+            className={`text-center mt-10 transition-all duration-500 delay-500 ${
+              patternVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <p className="text-sm italic text-muted-foreground">
+              "Oke pupa kì í ṣubú, kò sì ní wo"
+            </p>
+            <p className="text-xs text-muted-foreground/50 mt-1">
+              A red hill doesn't fall, yet it cannot be climbed — Yoruba
+            </p>
           </div>
         </div>
       </div>
