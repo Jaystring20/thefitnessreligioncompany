@@ -15,11 +15,11 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20 w-full">
       {/* Background grid of activity images */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 opacity-20 pointer-events-none">
-        {[sprintImg, kettlebellImg, battleRopesImg, boxJumpImg, medicineballImg, parkourImg].map((src, i) => (
-          <div key={i} className="overflow-hidden">
+        {[sprintImg, kettlebellImg, battleRopesImg, boxJumpImg, medicineballImg, parkourImg].map((src, i) =>
+        <div key={i} className="overflow-hidden">
             <img src={src} alt="" className="w-full h-full object-cover scale-110" />
           </div>
-        ))}
+        )}
       </div>
 
       {/* Dark overlay */}
@@ -33,7 +33,7 @@ const HeroSection = () => {
         <div className="max-w-4xl mx-auto text-center">
           {/* Logo */}
           <div className="flex justify-center mb-8 animate-fade-in">
-            <img src={fitnessReligionLogo} alt="Fitness Religion" className="h-16 md:h-20 w-auto opacity-90" />
+            
           </div>
 
           {/* Badge */}
@@ -44,17 +44,17 @@ const HeroSection = () => {
 
           {/* Main Headline */}
           <h1
-            className="headline-massive text-primary-foreground mb-6 animate-slide-up animate-stagger-2 break-words"
-          >
+            className="headline-massive text-primary-foreground mb-6 animate-slide-up animate-stagger-2 break-words">
+
             Fitness Is A{' '}
             <span
               style={{
                 backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%), hsl(50 100% 75%), hsl(42 70% 55%))',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
+                WebkitTextFillColor: 'transparent'
+              }}>
+
               Way Of Life.
             </span>
           </h1>
@@ -68,14 +68,14 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in animate-stagger-4">
             <Link
               to="/challenge"
-              className="btn-hero text-center font-black tracking-wide uppercase text-sm md:text-base"
-            >
+              className="btn-hero text-center font-black tracking-wide uppercase text-sm md:text-base">
+
               Explore The 2004 M00VE Challenge →
             </Link>
             <Link
               to="/about"
-              className="px-8 py-4 rounded-xl border-2 border-secondary text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 transition-all duration-200 uppercase tracking-wide"
-            >
+              className="px-8 py-4 rounded-xl border-2 border-secondary text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 transition-all duration-200 uppercase tracking-wide">
+
               Learn More About Us
             </Link>
           </div>
@@ -88,8 +88,8 @@ const HeroSection = () => {
           <div className="w-1.5 h-3 bg-secondary/60 rounded-full animate-pulse-soft" />
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── STATS ─────────────────────────────────────────────────────────────────
@@ -97,10 +97,10 @@ const StatsSection = () => {
   const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
 
   const stats = [
-    { value: '< 5%', label: 'of adults get 30 minutes of physical activity daily', icon: '🏃' },
-    { value: '1 in 3', label: 'adults receive the recommended weekly physical activity', icon: '📊' },
-    { value: '$1.2T', label: 'projected annual cost of obesity-related illness from 2025', icon: '💸' },
-  ];
+  { value: '< 5%', label: 'of adults get 30 minutes of physical activity daily', icon: '🏃' },
+  { value: '1 in 3', label: 'adults receive the recommended weekly physical activity', icon: '📊' },
+  { value: '$1.2T', label: 'projected annual cost of obesity-related illness from 2025', icon: '💸' }];
+
 
   return (
     <section className="bg-background py-20 md:py-28">
@@ -114,23 +114,23 @@ const StatsSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-12">
-          {stats.map((stat, i) => (
-            <div
-              key={i}
-              ref={i === 0 ? ref : undefined}
-              className={`card-hover bg-card border border-border rounded-2xl p-8 text-center transition-all duration-700`}
-              style={getDelay(i)}
-            >
+          {stats.map((stat, i) =>
+          <div
+            key={i}
+            ref={i === 0 ? ref : undefined}
+            className={`card-hover bg-card border border-border rounded-2xl p-8 text-center transition-all duration-700`}
+            style={getDelay(i)}>
+
               <div className="text-4xl mb-4">{stat.icon}</div>
               <div
-                className="font-display italic text-5xl md:text-6xl font-bold mb-3"
-                style={{ color: 'hsl(42 70% 55%)' }}
-              >
+              className="font-display italic text-5xl md:text-6xl font-bold mb-3"
+              style={{ color: 'hsl(42 70% 55%)' }}>
+
                 {stat.value}
               </div>
               <p className="text-muted-foreground text-sm md:text-base leading-relaxed">{stat.label}</p>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Nigeria specific stat */}
@@ -141,8 +141,8 @@ const StatsSection = () => {
           </p>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── QUOTE ─────────────────────────────────────────────────────────────────
@@ -158,8 +158,8 @@ const QuoteSection = () => {
       <div className="section-container text-center">
         <div
           ref={ref}
-          className={`max-w-3xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-        >
+          className={`max-w-3xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+
           {/* Quote mark */}
           <div className="text-8xl font-display text-secondary/20 leading-none mb-2 italic">"</div>
           <blockquote className="text-2xl md:text-3xl lg:text-4xl font-display italic text-primary-foreground/90 leading-snug normal-case tracking-normal mb-8">
@@ -171,8 +171,8 @@ const QuoteSection = () => {
           </cite>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── MISSION PILLARS ───────────────────────────────────────────────────────
@@ -180,22 +180,22 @@ const MissionSection = () => {
   const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
 
   const pillars = [
-    {
-      icon: '🌍',
-      title: 'Cultural Diversity & Wellness',
-      desc: 'Celebrating cultural diversity, lifestyle and wellness — building bridges between communities through the universal language of movement.',
-    },
-    {
-      icon: '🤝',
-      title: 'Partnerships & Innovation',
-      desc: 'An ecosystem for partnerships and innovation in the fitness industry, connecting brands, practitioners, and communities.',
-    },
-    {
-      icon: '🏙️',
-      title: 'Community Across Cities',
-      desc: 'Promoting diverse fitness and wellness campaigns across cities and inter-cities within Nigeria and beyond.',
-    },
-  ];
+  {
+    icon: '🌍',
+    title: 'Cultural Diversity & Wellness',
+    desc: 'Celebrating cultural diversity, lifestyle and wellness — building bridges between communities through the universal language of movement.'
+  },
+  {
+    icon: '🤝',
+    title: 'Partnerships & Innovation',
+    desc: 'An ecosystem for partnerships and innovation in the fitness industry, connecting brands, practitioners, and communities.'
+  },
+  {
+    icon: '🏙️',
+    title: 'Community Across Cities',
+    desc: 'Promoting diverse fitness and wellness campaigns across cities and inter-cities within Nigeria and beyond.'
+  }];
+
 
   return (
     <section className="bg-background py-20 md:py-28">
@@ -209,23 +209,23 @@ const MissionSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-12">
-          {pillars.map((p, i) => (
-            <div
-              key={i}
-              className={`card-hover bg-primary text-primary-foreground rounded-2xl p-8 transition-all duration-700 border border-secondary/10`}
-              style={getDelay(i)}
-            >
+          {pillars.map((p, i) =>
+          <div
+            key={i}
+            className={`card-hover bg-primary text-primary-foreground rounded-2xl p-8 transition-all duration-700 border border-secondary/10`}
+            style={getDelay(i)}>
+
               <div className="text-5xl mb-5">{p.icon}</div>
               <h3 className="text-xl md:text-2xl text-secondary mb-4 normal-case tracking-normal font-display italic">
                 {p.title}
               </h3>
               <p className="text-primary-foreground/60 text-sm md:text-base leading-relaxed">{p.desc}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── WHAT WE DO ────────────────────────────────────────────────────────────
@@ -233,25 +233,25 @@ const WhatWeDoSection = () => {
   const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
 
   const themes = [
-    {
-      img: kettlebellImg,
-      tag: 'Fitness & Nutrition',
-      headline: 'Eat Well. Move Well. Live Well.',
-      desc: 'When healthy eating habits become a lifestyle, we are healthier and happier. We champion nutrition as a pillar of whole-body wellness.',
-    },
-    {
-      img: parkourImg,
-      tag: 'Fitness & Urban Culture',
-      headline: 'The City Is Your Gym.',
-      desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.',
-    },
-    {
-      img: battleRopesImg,
-      tag: 'Fitness & Occupational Health',
-      headline: 'Perform Better at Work.',
-      desc: 'A workout or short exercise at work may improve job performance, productivity and the overall workplace environment. Healthy people build better businesses.',
-    },
-  ];
+  {
+    img: kettlebellImg,
+    tag: 'Fitness & Nutrition',
+    headline: 'Eat Well. Move Well. Live Well.',
+    desc: 'When healthy eating habits become a lifestyle, we are healthier and happier. We champion nutrition as a pillar of whole-body wellness.'
+  },
+  {
+    img: parkourImg,
+    tag: 'Fitness & Urban Culture',
+    headline: 'The City Is Your Gym.',
+    desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.'
+  },
+  {
+    img: battleRopesImg,
+    tag: 'Fitness & Occupational Health',
+    headline: 'Perform Better at Work.',
+    desc: 'A workout or short exercise at work may improve job performance, productivity and the overall workplace environment. Healthy people build better businesses.'
+  }];
+
 
   return (
     <section className="bg-muted/30 py-20 md:py-28">
@@ -262,12 +262,12 @@ const WhatWeDoSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-12">
-          {themes.map((t, i) => (
-            <div
-              key={i}
-              className={`card-hover bg-card rounded-2xl overflow-hidden border border-border transition-all duration-700`}
-              style={getDelay(i)}
-            >
+          {themes.map((t, i) =>
+          <div
+            key={i}
+            className={`card-hover bg-card rounded-2xl overflow-hidden border border-border transition-all duration-700`}
+            style={getDelay(i)}>
+
               <div className="h-52 overflow-hidden">
                 <img src={t.img} alt={t.tag} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </div>
@@ -279,11 +279,11 @@ const WhatWeDoSection = () => {
                 <p className="text-muted-foreground text-sm leading-relaxed">{t.desc}</p>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── FLAGSHIP EVENT ────────────────────────────────────────────────────────
@@ -291,10 +291,10 @@ const FitnessFestaSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   const events = [
-    { icon: '🛍️', name: 'Fitness Bazaar', desc: 'Vendors, exhibitors, fitness products & services all in one dynamic marketplace.' },
-    { icon: '🎵', name: 'Lifestyle & Music', desc: 'Live music and DJ performances that keep the energy high and the crowd moving.' },
-    { icon: '🧠', name: 'Wellness & Health', desc: 'Talks, masterclasses, and training sessions led by industry experts.' },
-  ];
+  { icon: '🛍️', name: 'Fitness Bazaar', desc: 'Vendors, exhibitors, fitness products & services all in one dynamic marketplace.' },
+  { icon: '🎵', name: 'Lifestyle & Music', desc: 'Live music and DJ performances that keep the energy high and the crowd moving.' },
+  { icon: '🧠', name: 'Wellness & Health', desc: 'Talks, masterclasses, and training sessions led by industry experts.' }];
+
 
   return (
     <section className="bg-background py-20 md:py-28">
@@ -309,18 +309,18 @@ const FitnessFestaSection = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-            {events.map((e, i) => (
-              <div key={i} className="card-hover bg-primary border border-secondary/15 rounded-2xl p-8 text-center">
+            {events.map((e, i) =>
+            <div key={i} className="card-hover bg-primary border border-secondary/15 rounded-2xl p-8 text-center">
                 <div className="text-5xl mb-4">{e.icon}</div>
                 <h3 className="text-secondary text-lg md:text-xl mb-3 normal-case tracking-normal font-display italic">{e.name}</h3>
                 <p className="text-primary-foreground/60 text-sm leading-relaxed">{e.desc}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── UN SDG BANNER ─────────────────────────────────────────────────────────
@@ -332,8 +332,8 @@ const SDGBanner = () => {
       <div className="section-container">
         <div
           ref={ref}
-          className={`flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-        >
+          className={`flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+
           <div className="flex-shrink-0 w-16 h-16 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center text-2xl">
             🌱
           </div>
@@ -346,8 +346,8 @@ const SDGBanner = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── CHALLENGE CTA ─────────────────────────────────────────────────────────
@@ -364,13 +364,13 @@ const ChallengeCTASection = () => {
       <div className="section-container relative z-10 text-center">
         <div
           ref={ref}
-          className={`max-w-3xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-        >
+          className={`max-w-3xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+
           <p className="text-xs uppercase tracking-[0.3em] text-accent font-bold mb-6">Our Flagship Initiative</p>
           <h2
             className="headline-massive text-primary-foreground mb-6"
-            style={{ fontSize: 'clamp(2rem, 6vw, 6rem)' }}
-          >
+            style={{ fontSize: 'clamp(2rem, 6vw, 6rem)' }}>
+
             The 2004 M00VE{' '}
             <span style={{ color: 'hsl(42 70% 55%)' }}>Experience.</span>
           </h2>
@@ -380,21 +380,21 @@ const ChallengeCTASection = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/challenge"
-              className="btn-hero text-center font-black tracking-widest uppercase text-sm md:text-base inline-block"
-            >
+              className="btn-hero text-center font-black tracking-widest uppercase text-sm md:text-base inline-block">
+
               Join The Challenge →
             </Link>
             <Link
               to="/about"
-              className="px-8 py-4 rounded-xl border-2 border-primary-foreground/20 text-primary-foreground/70 font-bold text-sm md:text-base hover:border-secondary hover:text-secondary transition-all duration-200 uppercase tracking-wide"
-            >
+              className="px-8 py-4 rounded-xl border-2 border-primary-foreground/20 text-primary-foreground/70 font-bold text-sm md:text-base hover:border-secondary hover:text-secondary transition-all duration-200 uppercase tracking-wide">
+
               About Fitness Religion
             </Link>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── PAGE ASSEMBLY ──────────────────────────────────────────────────────────
@@ -410,8 +410,8 @@ const FitnessReligion = () => {
       <FitnessFestaSection />
       <SDGBanner />
       <ChallengeCTASection />
-    </>
-  );
+    </>);
+
 };
 
 export default FitnessReligion;
