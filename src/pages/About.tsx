@@ -3,7 +3,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import qshelterLogo from '@/assets/logos/qshelter-logo.png';
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';
 import estatesLogo from '@/assets/logos/2004-estate-logo.jpg';
-import dchLogo from '@/assets/logos/dch-logo.png';
+
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 
@@ -25,12 +25,6 @@ const partners = [
     role: 'The Vision — Visionary Partner',
     description: '2004 Estate brings the vision and legacy to this campaign. Rooted in community development and forward-thinking initiatives, they are the heartbeat of why this movement exists.',
     logo: estatesLogo,
-  },
-  {
-    name: 'Digital Creatives Hub',
-    role: 'The Strategy — Creative Partner',
-    description: 'Digital Creatives Hub is the strategic and creative mind behind the campaign identity, digital presence, and brand storytelling that brings the 2004 M00VE Experience to life.',
-    logo: dchLogo,
   },
 ];
 
