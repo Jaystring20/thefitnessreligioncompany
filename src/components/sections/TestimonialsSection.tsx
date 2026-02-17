@@ -2,6 +2,9 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { QuoteDownIcon, UserGroupIcon } from '@hugeicons/core-free-icons';
 import StatCounter from '@/components/StatCounter';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
+import communityConnectImg from '@/assets/community/community-connect.jpg';
+import communitySmileImg from '@/assets/community/community-smile.jpg';
+import communityCrewImg from '@/assets/community/community-crew.jpg';
 
 const TestimonialsSection = () => {
   const { ref: statsRef, isVisible: statsVisible } = useScrollAnimation();
@@ -55,6 +58,34 @@ const TestimonialsSection = () => {
       </div>
 
       <div className="section-container !py-0 relative z-10">
+
+        {/* Community photo proof strip */}
+        <div
+          className={`relative max-w-5xl mx-auto mb-12 rounded-2xl overflow-hidden transition-all duration-700 ${
+            statsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <div className="grid grid-cols-3 h-52 md:h-64">
+            {[
+              { src: communityConnectImg, position: 'object-top' },
+              { src: communitySmileImg, position: 'object-top' },
+              { src: communityCrewImg, position: 'object-center' },
+            ].map((photo, i) => (
+              <div key={i} className="relative overflow-hidden">
+                <img src={photo.src} alt="" className={`w-full h-full object-cover ${photo.position}`} />
+                <div className="absolute inset-0 bg-primary/50" />
+              </div>
+            ))}
+          </div>
+          {/* Overlay text */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-primary/30 backdrop-blur-[1px]">
+            <p className="font-display italic text-2xl md:text-3xl text-primary-foreground text-center px-4">
+              2,000+ Builders. <span className="text-secondary">One Movement.</span>
+            </p>
+            <div className="w-12 h-0.5 bg-secondary mt-3" />
+          </div>
+        </div>
+
         {/* Stats Bar — editorial numbers */}
         <div
           ref={statsRef}

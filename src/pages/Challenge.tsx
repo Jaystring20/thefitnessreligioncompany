@@ -6,6 +6,7 @@ import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import EventSection from '@/components/sections/PortfolioSection';
 import BenefitsSection from '@/components/sections/BenefitsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
+import CommunitySection from '@/components/sections/CommunitySection';
 import FAQSection from '@/components/sections/FAQSection';
 import FinalCTASection from '@/components/sections/FinalCTASection';
 import PartnersBar from '@/components/PartnersBar';
@@ -34,6 +35,7 @@ const Challenge = () => {
       <section id="testimonials">
         <TestimonialsSection />
       </section>
+      <CommunitySection />
       <LeaderboardPreview />
       <section id="faq">
         <FAQSection />
