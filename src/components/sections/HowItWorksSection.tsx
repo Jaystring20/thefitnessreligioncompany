@@ -1,5 +1,7 @@
+// HowItWorksSection — fixed icon imports
 import { Button } from '@/components/ui/button';
 import { HugeiconsIcon } from '@hugeicons/react';
+import type { IconSvgElement } from '@hugeicons/react';
 import {
   ArrowRight02Icon,
   UserAdd01Icon,
@@ -8,7 +10,6 @@ import {
   Award01Icon,
 } from '@hugeicons/core-free-icons';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
-import type { IconSvgElement } from '@hugeicons/react';
 
 const HowItWorksSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
