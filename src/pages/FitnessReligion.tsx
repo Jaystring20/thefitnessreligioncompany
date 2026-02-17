@@ -31,11 +31,6 @@ const HeroSection = () => {
 
       <div className="section-container relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Logo */}
-          <div className="flex justify-center mb-8 animate-fade-in">
-            
-          </div>
-
           {/* Badge */}
           <div className="inline-flex items-center gap-2 border border-secondary/40 rounded-full px-5 py-2 mb-8 animate-fade-in animate-stagger-1">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
@@ -43,20 +38,14 @@ const HeroSection = () => {
           </div>
 
           {/* Main Headline */}
-          <h1
-            className="headline-massive text-primary-foreground mb-6 animate-slide-up animate-stagger-2 break-words">
-
+          <h1 className="headline-massive text-primary-foreground mb-6 animate-slide-up animate-stagger-2 break-words">
             Fitness Is A{' '}
-            <span
-              style={{
-                backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%), hsl(50 100% 75%), hsl(42 70% 55%))',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
-              }}>
-
-              Way Of Life.
-            </span>
+            <span style={{
+              backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%), hsl(50 100% 75%), hsl(42 70% 55%))',
+              backgroundClip: 'text',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent'
+            }}>Way Of Life.</span>
           </h1>
 
           {/* Sub-headline */}
@@ -66,16 +55,10 @@ const HeroSection = () => {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in animate-stagger-4">
-            <Link
-              to="/challenge"
-              className="btn-hero text-center font-black tracking-wide uppercase text-sm md:text-base">
-
+            <Link to="/challenge" className="btn-hero text-center font-black tracking-wide uppercase text-sm md:text-base">
               Explore The 2004 M00VE Challenge →
             </Link>
-            <Link
-              to="/about"
-              className="px-8 py-4 rounded-xl border-2 border-secondary text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 transition-all duration-200 uppercase tracking-wide">
-
+            <Link to="/about" className="px-8 py-4 rounded-xl border-2 border-secondary text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 transition-all duration-200 uppercase tracking-wide">
               Learn More About Us
             </Link>
           </div>
