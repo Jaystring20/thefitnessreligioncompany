@@ -8,6 +8,14 @@ import battleRopesImg from '@/assets/activities/battle-ropes.jpg';
 import boxJumpImg from '@/assets/activities/box-jump.jpg';
 import medicineballImg from '@/assets/activities/medicine-ball.jpg';
 import parkourImg from '@/assets/activities/parkour.jpg';
+import communityMcKickImg from '@/assets/community/community-mc-kick.jpg';
+import communityMagentaImg from '@/assets/community/community-magenta.jpg';
+import communityMcJumpImg from '@/assets/community/community-mc-jump.jpg';
+import communityLeapImg from '@/assets/community/community-leap.jpg';
+import communityKickDuoImg from '@/assets/community/community-kick-duo.jpg';
+import communitySmileImg from '@/assets/community/community-smile.jpg';
+import communityCrewImg from '@/assets/community/community-crew.jpg';
+import communityConnectImg from '@/assets/community/community-connect.jpg';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   FlashIcon,
@@ -31,9 +39,9 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20 w-full">
       {/* Full-bleed background grid of activity images */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 pointer-events-none">
-        {[sprintImg, kettlebellImg, battleRopesImg, boxJumpImg, medicineballImg, parkourImg].map((src, i) => (
+        {[sprintImg, kettlebellImg, communityMcKickImg, communityMagentaImg, communityMcJumpImg, parkourImg].map((src, i) => (
           <div key={i} className="overflow-hidden">
-            <img src={src} alt="" className="w-full h-full object-cover scale-110 transition-transform duration-[8000ms] hover:scale-100" />
+            <img src={src} alt="" className="w-full h-full object-cover object-center scale-110 transition-transform duration-[8000ms] hover:scale-100" />
           </div>
         ))}
       </div>
@@ -187,26 +195,47 @@ const QuoteSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section className="bg-primary py-24 md:py-32 relative overflow-hidden">
+    <section className="bg-primary py-20 md:py-28 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
-      {/* Ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-secondary/4 blur-3xl pointer-events-none" />
 
-      <div className="section-container text-center relative z-10">
+      <div className="section-container relative z-10">
         <div
           ref={ref}
-          className={`max-w-3xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
-          <div className="text-8xl font-display text-secondary/15 leading-none mb-2 italic">"</div>
-          <blockquote className="text-2xl md:text-3xl lg:text-4xl font-display italic text-primary-foreground/90 leading-snug normal-case tracking-normal mb-8">
-            We do not stop exercising because we grow old — we grow old because we stop exercising.
-          </blockquote>
-          <div className="w-12 h-0.5 bg-secondary mx-auto mb-6" />
-          <cite className="not-italic">
-            <span className="text-secondary font-bold tracking-widest text-sm uppercase">— Dr. Kenneth Cooper</span>
-            <span className="block text-primary-foreground/40 text-xs mt-1 tracking-wider">Air Force Colonel & Doctor of Medicine</span>
-          </cite>
+          {/* Quote text — left */}
+          <div className="text-center lg:text-left">
+            <div className="text-7xl font-display text-secondary/15 leading-none mb-2 italic">"</div>
+            <blockquote className="text-2xl md:text-3xl lg:text-4xl font-display italic text-primary-foreground/90 leading-snug normal-case tracking-normal mb-8">
+              We do not stop exercising because we grow old — we grow old because we stop exercising.
+            </blockquote>
+            <div className="w-12 h-0.5 bg-secondary mb-6 mx-auto lg:mx-0" />
+            <cite className="not-italic">
+              <span className="text-secondary font-bold tracking-widest text-sm uppercase">— Dr. Kenneth Cooper</span>
+              <span className="block text-primary-foreground/40 text-xs mt-1 tracking-wider">Air Force Colonel & Doctor of Medicine</span>
+            </cite>
+          </div>
+
+          {/* Photo — right */}
+          <div className="relative rounded-2xl overflow-hidden border-2 border-secondary/20 shadow-2xl group">
+            <div className="aspect-[3/4]">
+              <img
+                src={communityLeapImg}
+                alt="Participant leaping with fist raised in triumph"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            {/* Dark cinematic overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
+            {/* Neon accent corner */}
+            <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-secondary" />
+            <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-secondary" />
+            {/* Caption */}
+            <div className="absolute bottom-6 left-6">
+              <p className="text-primary-foreground/90 text-sm font-bold tracking-wide uppercase">Joy is the destination.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -277,20 +306,23 @@ const WhatWeDoSection = () => {
   const themes = [
     {
       img: kettlebellImg,
+      imgPosition: 'object-center',
       tag: 'Fitness & Nutrition',
       headline: 'Eat Well. Move Well. Live Well.',
       desc: 'When healthy eating habits become a lifestyle, we are healthier and happier. We champion nutrition as a pillar of whole-body wellness.',
       icon: HeartCheckIcon,
     },
     {
-      img: parkourImg,
+      img: communityKickDuoImg,
+      imgPosition: 'object-top',
       tag: 'Fitness & Urban Culture',
       headline: 'The City Is Your Gym.',
       desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.',
       icon: RunningShoesIcon,
     },
     {
-      img: battleRopesImg,
+      img: communitySmileImg,
+      imgPosition: 'object-top',
       tag: 'Fitness & Occupational Health',
       headline: 'Perform Better at Work.',
       desc: 'A workout or short exercise at work may improve job performance, productivity and the overall workplace environment. Healthy people build better businesses.',
@@ -316,7 +348,7 @@ const WhatWeDoSection = () => {
             >
               {/* Image with overlay on hover */}
               <div className="relative h-52 overflow-hidden">
-                <img src={t.img} alt={t.tag} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={t.img} alt={t.tag} className={`w-full h-full object-cover ${t.imgPosition} group-hover:scale-105 transition-transform duration-700`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 {/* Icon badge */}
                 <div className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-primary/80 backdrop-blur-sm border border-secondary/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
@@ -391,6 +423,25 @@ const FlagshipEventSection = () => {
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto text-base md:text-lg">
               Fitness Religion's flagship event — a 30-day community challenge culminating in the F.R.E.E. (Fitness Religion Experiential Event), a massive celebration of movement and culture.
             </p>
+          </div>
+
+          {/* Photo proof strip — "Real community. Real results." */}
+          <div className="grid grid-cols-2 gap-3 max-w-3xl mx-auto mb-10 mt-8">
+            {[
+              { src: communityCrewImg, caption: 'The crew.' },
+              { src: communityConnectImg, caption: 'The connection.' },
+            ].map((photo, i) => (
+              <div key={i} className="relative rounded-xl overflow-hidden h-44 group border border-secondary/10 hover:border-secondary/35 transition-colors duration-300">
+                <img src={photo.src} alt={photo.caption} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
+                <div className="absolute bottom-3 left-4">
+                  <p className="text-primary-foreground/80 text-xs font-bold tracking-wide uppercase">{photo.caption}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mb-8">
+            <span className="text-xs font-bold tracking-[0.3em] text-secondary/70 uppercase">Real community. Real results.</span>
           </div>
 
           {/* F.R.E.E. label */}

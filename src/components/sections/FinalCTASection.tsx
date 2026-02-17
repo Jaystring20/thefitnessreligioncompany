@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HugeiconsIcon } from '@hugeicons/react';
+import communityMcJumpImg from '@/assets/community/community-mc-jump.jpg';
 import {
   ArrowRight02Icon,
   FlashIcon,
@@ -82,14 +83,22 @@ const FinalCTASection = () => {
 
   return (
     <section id="register" className="relative overflow-hidden bg-primary py-24 md:py-36">
-      {/* Layered background effects */}
+      {/* Cinematic full-bleed background photo */}
       <div className="absolute inset-0 pointer-events-none">
+        <img
+          src={communityMcJumpImg}
+          alt=""
+          className="w-full h-full object-cover object-center"
+        />
+        {/* Dark overlay — keeps text readable, maintains brand */}
+        <div className="absolute inset-0 bg-primary/88" />
+        {/* Radial glow accents on top */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(120_100%_50%/0.05)_0%,transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(42_70%_55%/0.07)_0%,transparent_70%)]" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(120_100%_50%/0.04)_0%,transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(42_70%_55%/0.06)_0%,transparent_70%)]" />
         {/* Corner accents */}
-        <div className="absolute top-0 left-0 w-64 h-64 rounded-br-full bg-accent/3 blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-80 h-80 rounded-tl-full bg-secondary/5 blur-3xl" />
+        <div className="absolute top-0 left-0 w-64 h-64 rounded-br-full bg-accent/4 blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 rounded-tl-full bg-secondary/6 blur-3xl" />
       </div>
 
       <div className="section-container !py-0 relative z-10">
