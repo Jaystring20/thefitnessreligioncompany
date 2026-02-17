@@ -33,10 +33,10 @@ const Header = () => {
 
   const navItems = [
     { label: 'Home', href: '/' },
+    { label: 'The Challenge', href: '/challenge' },
     { label: 'About', href: '/about' },
     { label: 'Sponsors', href: '/sponsors' },
     { label: 'Leaderboard', href: '/leaderboard', live: true },
-    { label: 'Register', href: '/#register' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -103,7 +103,7 @@ const Header = () => {
               className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
               asChild
             >
-              <a href="/#register">Register Now</a>
+              <a href="/challenge#register">Register Now</a>
             </Button>
             
             <Button 
@@ -137,7 +137,7 @@ const Header = () => {
                     <NavItem key={item.href} item={item} mobile />
                   ))}
                   <Button className="mt-4 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent" asChild>
-                    <a href="/#register" onClick={() => setMobileMenuOpen(false)}>Register Now</a>
+                    <a href="/challenge#register" onClick={() => setMobileMenuOpen(false)}>Register Now</a>
                   </Button>
                 </nav>
               </SheetContent>

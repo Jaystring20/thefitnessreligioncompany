@@ -1,0 +1,48 @@
+import HeroSection from '@/components/sections/HeroSection';
+import ProblemSection from '@/components/sections/ProblemSection';
+import SolutionSection from '@/components/sections/SolutionSection';
+import ActivitiesSection from '@/components/sections/ActivitiesSection';
+import HowItWorksSection from '@/components/sections/HowItWorksSection';
+import EventSection from '@/components/sections/PortfolioSection';
+import BenefitsSection from '@/components/sections/BenefitsSection';
+import TestimonialsSection from '@/components/sections/TestimonialsSection';
+import FAQSection from '@/components/sections/FAQSection';
+import FinalCTASection from '@/components/sections/FinalCTASection';
+import PartnersBar from '@/components/PartnersBar';
+import LeaderboardPreview from '@/components/sections/LeaderboardPreview';
+
+const Challenge = () => {
+  return (
+    <>
+      <section id="home">
+        <HeroSection />
+      </section>
+      <div className="flex justify-center py-6 relative z-10 bg-primary">
+        <div className="w-6 h-10 rounded-full border-2 border-secondary flex items-start justify-center p-2 animate-bounce">
+          <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
+        </div>
+      </div>
+      <PartnersBar />
+      <ProblemSection />
+      <SolutionSection />
+      <ActivitiesSection />
+      <section id="how-it-works">
+        <HowItWorksSection />
+      </section>
+      <BenefitsSection />
+      <EventSection />
+      <section id="testimonials">
+        <TestimonialsSection />
+      </section>
+      <LeaderboardPreview />
+      <section id="faq">
+        <FAQSection />
+      </section>
+      <section id="register">
+        <FinalCTASection />
+      </section>
+    </>
+  );
+};
+
+export default Challenge;
