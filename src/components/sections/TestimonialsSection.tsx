@@ -120,7 +120,7 @@ const TestimonialsSection = () => {
             <span className="text-sm font-semibold text-primary-foreground">Strong Feels Good. Join the 2,000+.</span>
           </div>
           <h2 className="mb-4 text-primary">
-            Real People. <span className="text-secondary">Real Transformation.</span>
+            <span className="dark:text-secondary">Real People.</span> <span className="text-secondary">Real Transformation.</span>
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
         </div>
