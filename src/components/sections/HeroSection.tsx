@@ -49,7 +49,7 @@ const HeroSection = () => {
         setTimeout(() => sectionRef.current?.classList.remove('animate-screen-shake'), 500);
       }, 2150);
     }
-    return () => { if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current); };
+    return () => {if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current);};
   }, [isVisible]);
 
   const textParallax = scrollY * 0.25;
@@ -60,42 +60,42 @@ const HeroSection = () => {
     <section ref={sectionRef} className={`relative overflow-hidden min-h-screen flex items-center pt-24 md:pt-28 ${isVisible ? 'hero-animate' : 'hero-hidden'}`}>
       
       {/* Ambient Gradient Background — slow breathing */}
-      <div 
+      <div
         className="absolute inset-0 animate-ambient-gradient"
         style={{
           background: 'linear-gradient(135deg, hsl(220 18% 5%) 0%, hsl(220 15% 10%) 25%, hsl(220 18% 6%) 50%, hsl(220 12% 12%) 75%, hsl(220 18% 5%) 100%)',
           backgroundSize: '200% 200%',
-          transform: `translateY(${bgParallax}px)`,
-        }}
-      />
+          transform: `translateY(${bgParallax}px)`
+        }} />
+
 
       {/* Geometric Accent 1 */}
-      <div 
+      <div
         className="absolute top-[12%] right-[8%] w-48 h-48 md:w-80 md:h-80 border border-secondary/12 rounded-sm animate-architectural-drift pointer-events-none"
-        style={{ transform: `rotate(15deg) translateY(${-scrollY * 0.06}px)` }}
-      />
+        style={{ transform: `rotate(15deg) translateY(${-scrollY * 0.06}px)` }} />
+
 
       {/* Geometric Accent 2 */}
-      <div 
+      <div
         className="absolute bottom-[18%] left-[4%] w-36 h-36 md:w-60 md:h-60 border border-secondary/10 rounded-full animate-architectural-drift pointer-events-none"
-        style={{ animationDelay: '4s', transform: `rotate(-5deg) translateY(${-scrollY * 0.09}px)` }}
-      />
+        style={{ animationDelay: '4s', transform: `rotate(-5deg) translateY(${-scrollY * 0.09}px)` }} />
+
 
       {/* Geometric Accent 3 */}
-      <div 
+      <div
         className="absolute top-[35%] left-[12%] w-px h-48 md:h-72 bg-gradient-to-b from-transparent via-secondary/15 to-transparent animate-architectural-drift pointer-events-none"
-        style={{ animationDelay: '6s', transform: `rotate(20deg) translateY(${-scrollY * 0.05}px)` }}
-      />
+        style={{ animationDelay: '6s', transform: `rotate(20deg) translateY(${-scrollY * 0.05}px)` }} />
+
 
       {/* Main Content */}
       <div className="section-container relative z-10 py-4 sm:py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-center min-h-[60vh] md:min-h-[70vh]">
           
           {/* LEFT COLUMN */}
-          <div 
+          <div
             className="space-y-4 md:space-y-6 text-center md:text-left order-1"
-            style={{ transform: `translateY(${-textParallax}px)` }}
-          >
+            style={{ transform: `translateY(${-textParallax}px)` }}>
+
             {/* Badge */}
             <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-3 sm:px-5 py-2 sm:py-2.5 mx-auto md:mx-0">
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
@@ -110,17 +110,17 @@ const HeroSection = () => {
                 <span className="block text-primary-foreground hero-el hero-el-the">
                   THE
                 </span>
-                <span 
+                <span
                   className="block hero-el hero-el-2004"
-                  style={{ 
+                  style={{
                     color: 'hsl(42 70% 55%)',
                     backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%) 0%, hsl(42 70% 55%) 35%, hsl(50 100% 85%) 50%, hsl(42 70% 55%) 65%, hsl(42 70% 55%) 100%)',
                     backgroundSize: '200% 100%',
                     backgroundClip: 'text',
                     WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                >
+                    WebkitTextFillColor: 'transparent'
+                  }}>
+
                   2004
                 </span>
                 <span className="block hero-el hero-el-moove">
@@ -148,37 +148,37 @@ const HeroSection = () => {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div 
+          <div
             className="relative order-2 flex justify-center md:justify-end"
-            style={{ transform: `translateY(${-imageParallax}px)` }}
-          >
+            style={{ transform: `translateY(${-imageParallax}px)` }}>
+
             <div className="relative hero-energy-trail">
               <div className="absolute -top-8 -left-8 w-32 h-32 md:w-48 md:h-48 rounded-full bg-accent/15 blur-3xl animate-energy-orb-1 pointer-events-none" />
               <div className="absolute -bottom-6 -right-6 w-28 h-28 md:w-40 md:h-40 rounded-full bg-secondary/20 blur-2xl animate-energy-orb-2 pointer-events-none" />
               <div className="absolute top-1/3 -right-10 w-20 h-20 md:w-32 md:h-32 rounded-full bg-accent/10 blur-2xl animate-energy-orb-3 pointer-events-none" />
               
-              {[...Array(12)].map((_, i) => (
-                <div 
-                  key={i}
-                  className="absolute rounded-full pointer-events-none animate-particle"
-                  style={{
-                    width: `${3 + (i % 4) * 2}px`,
-                    height: `${3 + (i % 4) * 2}px`,
-                    background: i % 3 === 0 ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)',
-                    top: `${15 + (i * 7) % 75}%`,
-                    left: `${5 + (i * 11) % 90}%`,
-                    animationDelay: `${i * 0.6}s`,
-                    animationDuration: `${3 + (i % 3) * 2}s`,
-                  }}
-                />
-              ))}
+              {[...Array(12)].map((_, i) =>
+              <div
+                key={i}
+                className="absolute rounded-full pointer-events-none animate-particle"
+                style={{
+                  width: `${3 + i % 4 * 2}px`,
+                  height: `${3 + i % 4 * 2}px`,
+                  background: i % 3 === 0 ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)',
+                  top: `${15 + i * 7 % 75}%`,
+                  left: `${5 + i * 11 % 90}%`,
+                  animationDelay: `${i * 0.6}s`,
+                  animationDuration: `${3 + i % 3 * 2}s`
+                }} />
 
-              <img 
-                alt="Community member leaping with fist raised in triumph" 
-                className="relative z-10 w-full max-w-xs md:max-w-sm lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image" 
-                src={communityLeapImg}
-                style={{ objectPosition: 'center top' }}
-              />
+              )}
+
+              <img
+                alt="Community member leaping with fist raised in triumph"
+                className="relative z-10 w-full max-w-xs md:max-w-sm lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image"
+
+                style={{ objectPosition: 'center top' }} src="/lovable-uploads/f3c091e5-ea0a-4cbe-8de7-a1c4cb660438.jpg" />
+
             </div>
           </div>
         </div>
@@ -217,8 +217,8 @@ const HeroSection = () => {
         </div>
       </div>
 
-    </section>
-  );
+    </section>);
+
 };
 
 export default HeroSection;
