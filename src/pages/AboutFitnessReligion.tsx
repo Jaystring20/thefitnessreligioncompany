@@ -1,10 +1,3 @@
-declare global {
-  interface Window {
-    instgrm?: { Embeds: { process: () => void } };
-  }
-}
-
-import { useEffect } from 'react';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
@@ -107,22 +100,6 @@ const AboutFitnessReligion = () => {
   const whatWeDoRef = useScrollAnimation();
   const founderRef = useScrollAnimation();
   const instagramRef = useScrollAnimation();
-
-  // Load Instagram embed script once
-  useEffect(() => {
-    if (!document.getElementById('instagram-embed-script')) {
-      const script = document.createElement('script');
-      script.id = 'instagram-embed-script';
-      script.src = '//www.instagram.com/embed.js';
-      script.async = true;
-      script.onload = () => {
-        window.instgrm?.Embeds?.process();
-      };
-      document.body.appendChild(script);
-    } else {
-      window.instgrm?.Embeds?.process();
-    }
-  }, []);
 
   return (
     <>
@@ -277,47 +254,28 @@ const AboutFitnessReligion = () => {
                 <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-secondary/40 rounded-br-sm" />
               </div>
 
-              {/* Instagram post embed */}
+              {/* Instagram Reel embed — video only, chrome clipped */}
               <div className="w-full max-w-sm mx-auto lg:mx-0">
-                <p className="text-xs font-bold tracking-[0.3em] text-secondary/60 uppercase mb-3">Featured Post</p>
-                {/*
-                  ── INSTAGRAM EMBED ──
-                  Replace the data-instgrm-permalink value below with the specific
-                  Coach Graham Instagram post URL, e.g.:
-                  https://www.instagram.com/p/XXXXXXXXXXX/
-                */}
-                <blockquote
-                  className="instagram-media"
-                  data-instgrm-permalink="https://www.instagram.com/reel/DSabSObjMql/?igsh=aHl3OGdkYzV1YXZh"
-                  data-instgrm-version="14"
-                  style={{
-                    background: 'transparent',
-                    border: 0,
-                    margin: 0,
-                    padding: 0,
-                    width: '100%',
-                    minWidth: 'auto',
-                  }}
+                <p className="text-xs font-bold tracking-[0.3em] text-secondary/60 uppercase mb-3">Featured Reel</p>
+                <div
+                  className="rounded-2xl overflow-hidden"
+                  style={{ height: '520px' }}
                 >
-                  {/* Fallback shown before Instagram script loads */}
-                  <div className="rounded-2xl border border-secondary/20 bg-background/5 p-6 text-center">
-                    <div
-                      className="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center"
-                      style={{ background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}
-                    >
-                      <HugeiconsIcon icon={InstagramIcon} size={20} className="text-white" />
-                    </div>
-                    <p className="text-primary-foreground/60 text-sm">Loading Instagram post…</p>
-                    <a
-                       href="https://www.instagram.com/reel/DSabSObjMql/?igsh=aHl3OGdkYzV1YXZh"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-secondary text-xs mt-2 inline-block hover:underline"
-                    >
-                      @fitnessreligionng ↗
-                    </a>
+                  <div style={{ marginTop: '-60px', marginBottom: '-80px' }}>
+                    <iframe
+                      src="https://www.instagram.com/reel/DSabSObjMql/embed/"
+                      allowFullScreen
+                      scrolling="no"
+                      style={{
+                        width: '100%',
+                        height: '660px',
+                        border: 'none',
+                        display: 'block',
+                      }}
+                      title="Coach Graham — Featured Reel"
+                    />
                   </div>
-                </blockquote>
+                </div>
               </div>
             </div>
 
