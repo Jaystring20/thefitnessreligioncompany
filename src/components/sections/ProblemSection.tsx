@@ -51,7 +51,7 @@ const ProblemSection = () => {
             <span>The Narrative</span>
           </div>
           <h2 className="mb-4 text-primary">
-            Two Decades Ago, the World Changed.{' '}
+            <span className="dark:text-secondary">Two Decades Ago, the World Changed.</span>{' '}
             <span className="text-secondary">Now, It's Your Turn.</span>
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto my-6" />
