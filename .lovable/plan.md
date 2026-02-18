@@ -1,74 +1,43 @@
 
-# Hero Section Revamp — Replace All AI/Stock Images
+# Fix: Fitness Religion Logo — Blend Into Dark Header
 
-## The Problem
+## What's Wrong
 
-There are two hero sections on the site, both still using AI-generated or stock photography that clashes with the authentic community visuals you've built elsewhere:
+The screenshot reveals two problems:
+1. The `fitness-religion-logo-transparent.png` created in the last step is broken — it renders as a tiny grey checkered box (about 72x72px) in the top-left corner, barely visible
+2. The original `fitness-religion-logo.png` has a solid white background, which would appear as a white rectangle on the dark transparent header
 
-**Homepage (`/`) — `FitnessReligion.tsx` Hero Grid:**
-The 3×2 background grid currently mixes 3 real photos with 3 AI stock images:
-- `sprintImg` — AI stock (slot 1)
-- `kettlebellImg` — AI stock (slot 2)  
-- `communityMcKickImg` — real (slot 3) ✓
-- `communityMagentaImg` — real (slot 4) ✓
-- `communityMcJumpImg` — real (slot 5) ✓
-- `parkourImg` — AI stock (slot 6)
+## The Fix — CSS `mix-blend-mode: screen`
 
-**Challenge Page (`/challenge`) — `HeroSection.tsx` Right Column:**
-The main featured hero image is `/lovable-uploads/258a8174...` — this is the AI-generated stock "athlete" photo that sits prominently in the right column alongside the headline and countdown.
+No new image file is needed. The native CSS property `mix-blend-mode: screen` makes **white pixels in an image disappear on dark backgrounds** — it's the same technique used by Nike, Peloton, and Equinox to render white-background logos cleanly on dark hero headers.
 
----
+How `screen` blend mode works:
+- Dark/black pixels in the logo → become transparent (invisible)
+- Mid-tone pixels → blend with the background
+- White pixels → show as bright white (the logo art itself)
+- Result: the Fitness Religion wordmark appears crisp white against the deep charcoal header, with zero white box artifact
 
-## The Fix — All 9 Real Photos, Perfectly Placed
+## Changes Required
 
-### 1. Homepage Hero Grid (FitnessReligion.tsx)
+### `src/components/Header.tsx`
 
-Replace all 6 grid slots with 100% real community photos — no more AI stock:
+1. Revert the logo import back to the original working file: `fitness-religion-logo.png` (not the broken transparent version)
+2. Add `mix-blend-mode: screen` to the logo `<img>` tag on the homepage — using inline style `style={{ mixBlendMode: 'screen' }}` since Tailwind's `mix-blend-screen` class achieves the same but inline ensures it's scoped only to the homepage logo
+3. Increase the homepage logo size to `h-16 md:h-24` (from `h-14 md:h-20`) — now that there's no white box, the larger size will look bold and editorial against the hero
+
+### What it looks like
 
 ```text
-Slot 1: community-connect.jpg    (IMG_1690 — women connecting, joy, belonging)
-Slot 2: community-dancer.jpg     (IMG_1723 — dancer mid-move, pure energy)
-Slot 3: community-mc-kick.jpg    (IMG_1749 — MC kick on red carpet) ← already here
-Slot 4: community-magenta.jpg    (IMG_1719 — magenta boxer) ← already here
-Slot 5: community-mc-jump.jpg    (IMG_1751 — peak jump) ← already here
-Slot 6: community-crew.jpg       (IMG_1683 — group crew shot, social proof)
+Before: [▪ tiny grey box]  Home  The Challenge  About ...
+After:  [FITNESS RELIGION COMPANY wordmark, white, crisp]  Home  The Challenge  About ...
 ```
 
-Remove imports for `sprintImg`, `kettlebellImg`, `parkourImg` entirely — they are not used anywhere else in the hero.
+The scrolled state (when `isScrolled = true`) adds `bg-primary/95` to the header — the `screen` blend mode still works correctly because `primary` is Deep Charcoal (very dark), so white logo art remains fully visible.
 
-Each photo gets `object-position` tuned individually so faces and peak action moments are visible in the landscape grid cells:
-- `community-connect.jpg` → `object-center 30%` (faces in upper portion)
-- `community-dancer.jpg` → `object-center 25%` (dancer's expression visible)
-- `community-crew.jpg` → `object-center 35%` (group faces visible)
+## Mobile
 
-### 2. Challenge Page Hero Right Column (HeroSection.tsx)
+On mobile the sheet drawer uses `bg-primary` (Deep Charcoal) — the logo is only shown in the header bar, not inside the drawer, so no additional changes needed there.
 
-Replace the AI stock photo (`/lovable-uploads/258a8174...`) with a real community photo. The best choice is `community-leap.jpg` (IMG_1758 — woman leaping with fist raised), as it:
-- Is the most kinetic, powerful single-figure shot
-- Works perfectly as a portrait-ratio hero image (right column)
-- Embodies "triumph" — exactly what the 2004 M00VE Experience promises
-- Already resonates with "Reclaim your vitality" in the subtitle
+## Files to Modify
 
-The import comes from `@/assets/community/community-leap.jpg` as an ES6 module — proper Vite bundling, no CDN dependency.
-
----
-
-## Image Position Tuning
-
-Portrait-format photos cropped into landscape slots need careful `objectPosition` to keep faces in frame:
-
-| Photo | Slot Shape | objectPosition |
-|---|---|---|
-| community-connect | landscape grid cell | `center 30%` |
-| community-dancer | landscape grid cell | `center 20%` |
-| community-crew | landscape grid cell | `center 25%` |
-| community-leap | portrait hero image | `center top` (face + fist at top) |
-
----
-
-## Technical Changes
-
-- **`src/pages/FitnessReligion.tsx`**: Remove `sprintImg`, `kettlebellImg`, `parkourImg` imports. Add `communityConnectImg`, `communityDancerImg`, `communityCrewImg` to the grid array. Update `objectPosition` per slot.
-- **`src/components/sections/HeroSection.tsx`**: Import `communityLeapImg` from `@/assets/community/community-leap.jpg`. Replace the `src` of the hero `<img>` tag. Adjust `objectPosition` to `center top`.
-
-No structural layout changes — only image sources and positioning are updated.
+- **`src/components/Header.tsx`**: Update logo import → original PNG, add `mix-blend-mode: screen` inline style, increase size to `h-16 md:h-24`
