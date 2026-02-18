@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import CommunitySection from '@/components/sections/CommunitySection';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import PartnersBar from '@/components/PartnersBar';
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
@@ -605,6 +606,7 @@ const FitnessReligion = () => {
       <MissionSection />
       <WhatWeDoSection />
       <FlagshipEventSection />
+      <CommunitySection />
       <SDGBanner />
       <ChallengeCTASection />
     </>
