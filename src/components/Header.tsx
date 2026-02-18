@@ -81,7 +81,7 @@ const Header = () => {
               src={logoSrc}
               alt={logoAlt}
               className={`w-auto ${isFitnessReligionPage ? 'h-16 md:h-24' : 'h-10 md:h-14'}`}
-              style={isFitnessReligionPage ? { mixBlendMode: 'multiply' } : undefined}
+              style={isFitnessReligionPage ? { mixBlendMode: 'screen' } : undefined}
             />
           </Link>
 
