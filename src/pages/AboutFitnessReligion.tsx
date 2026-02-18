@@ -1,3 +1,10 @@
+declare global {
+  interface Window {
+    instgrm?: { Embeds: { process: () => void } };
+  }
+}
+
+import { useEffect } from 'react';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Button } from '@/components/ui/button';
@@ -12,7 +19,9 @@ import {
   Target02Icon,
   GlobalIcon,
   LaurelWreathFirst01Icon,
+  InstagramIcon,
 } from '@hugeicons/core-free-icons';
+import CommunitySection from '@/components/sections/CommunitySection';
 
 const pillars = [
   {
@@ -62,10 +71,58 @@ const whatWeDo = [
   },
 ];
 
+const instagramAccounts = [
+  {
+    handle: '@fitnessreligionng',
+    url: 'https://www.instagram.com/fitnessreligionng',
+    bio: 'The official home of the Fitness Religion movement in Nigeria. Fitness events, community challenges & transformation.',
+    label: 'Main Brand',
+  },
+  {
+    handle: '@novarefitnesscommunity',
+    url: 'https://www.instagram.com/novarefitnesscommunity',
+    bio: 'Your community hub for the Novare Fitness experience — workouts, motivation, and movement for everyone.',
+    label: 'Community Page',
+  },
+];
+
+// Decorative Instagram grid placeholder squares
+const InstagramGridPlaceholder = () => (
+  <div className="grid grid-cols-3 gap-1 my-5">
+    {Array.from({ length: 9 }).map((_, i) => (
+      <div
+        key={i}
+        className="aspect-square rounded-sm"
+        style={{
+          background: `linear-gradient(135deg, hsl(var(--secondary) / ${0.08 + i * 0.025}), hsl(var(--accent) / ${0.06 + i * 0.02}))`,
+        }}
+      />
+    ))}
+  </div>
+);
+
 const AboutFitnessReligion = () => {
   const missionRef = useScrollAnimation();
   const pillarsRef = useScrollAnimation();
   const whatWeDoRef = useScrollAnimation();
+  const founderRef = useScrollAnimation();
+  const instagramRef = useScrollAnimation();
+
+  // Load Instagram embed script once
+  useEffect(() => {
+    if (!document.getElementById('instagram-embed-script')) {
+      const script = document.createElement('script');
+      script.id = 'instagram-embed-script';
+      script.src = '//www.instagram.com/embed.js';
+      script.async = true;
+      script.onload = () => {
+        window.instgrm?.Embeds?.process();
+      };
+      document.body.appendChild(script);
+    } else {
+      window.instgrm?.Embeds?.process();
+    }
+  }, []);
 
   return (
     <>
@@ -121,11 +178,9 @@ const AboutFitnessReligion = () => {
                 className="group depth-card bg-background/5 rounded-2xl p-8 border border-secondary/10 hover:border-secondary/30 transition-all duration-300 cursor-default"
                 style={{ transitionDelay: `${index * 120}ms` }}
               >
-                {/* Icon */}
                 <div className="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center mb-5 group-hover:bg-secondary/20 transition-colors duration-300">
                   <HugeiconsIcon icon={pillar.icon} size={22} className="text-secondary" />
                 </div>
-                {/* Accent top line */}
                 <div className="w-8 h-0.5 bg-secondary mb-4 group-hover:w-14 transition-all duration-300" />
                 <h3 className="text-xl text-primary-foreground not-italic font-display tracking-tight mb-3">
                   {pillar.title}
@@ -172,28 +227,272 @@ const AboutFitnessReligion = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* CTA */}
-          <div className="text-center mt-14">
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Button
-                className="group bg-accent hover:bg-accent/90 text-accent-foreground font-black px-8 py-6 rounded-full border-2 border-accent uppercase tracking-wide text-sm"
-                asChild
-              >
-                <Link to="/challenge" className="flex items-center gap-2">
-                  <HugeiconsIcon icon={FlashIcon} size={18} />
-                  Join the M00VE
-                  <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                className="border-2 border-secondary text-secondary hover:bg-secondary/10 font-bold px-8 py-6 rounded-full uppercase tracking-wide text-sm"
-                asChild
-              >
-                <Link to="/contact">Get in Touch</Link>
-              </Button>
+      {/* ── NEW: Founding Partner ───────────────────────────────── */}
+      <section className="bg-primary py-20 md:py-32 relative overflow-hidden">
+        {/* Subtle top/bottom rules */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/25 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/25 to-transparent" />
+
+        <div
+          ref={founderRef.ref}
+          className={`section-container transition-all duration-700 ${
+            founderRef.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          {/* Section label */}
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <div className="h-px w-8 bg-secondary" />
+              <span className="text-xs font-bold tracking-[0.4em] text-secondary uppercase">Founding Partner</span>
+              <div className="h-px w-8 bg-secondary" />
             </div>
+            <h2 className="text-primary-foreground">
+              The <span className="text-secondary italic">Heartbeat</span> Behind the Movement
+            </h2>
+            <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
+          </div>
+
+          {/* Two-column grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+            {/* LEFT — Placeholder photo + Instagram embed */}
+            <div className="flex flex-col gap-6">
+              {/* Photo placeholder */}
+              <div className="relative w-full aspect-[4/5] max-w-sm mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-secondary/20 bg-background/5 flex items-center justify-center">
+                {/* Gradient backdrop */}
+                <div className="absolute inset-0 bg-gradient-to-br from-secondary/10 via-primary to-accent/5" />
+                {/* Initials */}
+                <div className="relative z-10 text-center">
+                  <p className="font-display text-6xl md:text-7xl text-secondary/80 font-black tracking-tight leading-none">
+                    GOL
+                  </p>
+                  <div className="w-12 h-0.5 bg-secondary/40 mx-auto my-3" />
+                  <p className="text-primary-foreground/40 text-xs tracking-widest uppercase">Photo coming soon</p>
+                </div>
+                {/* Corner accent */}
+                <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-secondary/40 rounded-tl-sm" />
+                <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-secondary/40 rounded-br-sm" />
+              </div>
+
+              {/* Instagram post embed */}
+              <div className="w-full max-w-sm mx-auto lg:mx-0">
+                <p className="text-xs font-bold tracking-[0.3em] text-secondary/60 uppercase mb-3">Featured Post</p>
+                {/*
+                  ── INSTAGRAM EMBED ──
+                  Replace the data-instgrm-permalink value below with the specific
+                  Coach Graham Instagram post URL, e.g.:
+                  https://www.instagram.com/p/XXXXXXXXXXX/
+                */}
+                <blockquote
+                  className="instagram-media"
+                  data-instgrm-permalink="https://www.instagram.com/fitnessreligionng/"
+                  data-instgrm-version="14"
+                  style={{
+                    background: 'transparent',
+                    border: 0,
+                    margin: 0,
+                    padding: 0,
+                    width: '100%',
+                    minWidth: 'auto',
+                  }}
+                >
+                  {/* Fallback shown before Instagram script loads */}
+                  <div className="rounded-2xl border border-secondary/20 bg-background/5 p-6 text-center">
+                    <div
+                      className="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center"
+                      style={{ background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}
+                    >
+                      <HugeiconsIcon icon={InstagramIcon} size={20} className="text-white" />
+                    </div>
+                    <p className="text-primary-foreground/60 text-sm">Loading Instagram post…</p>
+                    <a
+                      href="https://www.instagram.com/fitnessreligionng/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-secondary text-xs mt-2 inline-block hover:underline"
+                    >
+                      @fitnessreligionng ↗
+                    </a>
+                  </div>
+                </blockquote>
+              </div>
+            </div>
+
+            {/* RIGHT — Bio */}
+            <div className="flex flex-col justify-center gap-6 lg:pt-4">
+              {/* Name & title */}
+              <div>
+                <h3 className="text-3xl md:text-4xl font-display text-primary-foreground not-italic font-black tracking-tight leading-tight">
+                  Coach Graham<br />
+                  <span className="text-secondary">Oluwasanmi Lawal</span>
+                </h3>
+                <p className="text-secondary/60 text-sm font-bold tracking-widest uppercase mt-2">
+                  Founding Partner & Head Coach
+                </p>
+                <p className="text-primary-foreground/40 text-xs tracking-widest uppercase">
+                  Fitness Religion Company
+                </p>
+              </div>
+
+              <div className="w-12 h-0.5 bg-secondary" />
+
+              {/* Bio */}
+              <div className="space-y-4">
+                <p className="text-primary-foreground/75 leading-relaxed">
+                  Graham is the heartbeat of the Fitness Religion movement. A certified fitness professional and community builder, he has dedicated his career to bringing structured, joyful, and transformative fitness experiences to the streets of Lagos and beyond.
+                </p>
+                <p className="text-primary-foreground/75 leading-relaxed">
+                  With a philosophy rooted in accessibility and accountability, Coach Graham believes that every body is an athlete in waiting — and that the right community makes all the difference.
+                </p>
+                <p className="text-primary-foreground/75 leading-relaxed">
+                  Under his leadership, Fitness Religion has grown from a local movement into a nationally recognised force for wellness — inspiring thousands to move, connect, and transform.
+                </p>
+              </div>
+
+              {/* Value badges */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {['Certified Coach', 'Community Builder', 'Lagos-Born', 'Movement Architect'].map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase border border-secondary/25 text-secondary/80 bg-secondary/5"
+                  >
+                    {badge}
+                  </span>
+                ))}
+              </div>
+
+              {/* Instagram follow link */}
+              <a
+                href="https://www.instagram.com/fitnessreligionng/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-secondary/70 hover:text-secondary transition-colors duration-200 mt-2 w-fit"
+              >
+                <div
+                  className="w-6 h-6 rounded-full flex items-center justify-center"
+                  style={{ background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}
+                >
+                  <HugeiconsIcon icon={InstagramIcon} size={12} className="text-white" />
+                </div>
+                <span className="font-bold tracking-wide">@fitnessreligionng</span>
+                <HugeiconsIcon icon={ArrowRight02Icon} size={14} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── NEW: Instagram Presence ─────────────────────────────── */}
+      <section className="bg-background py-20 md:py-28">
+        <div
+          ref={instagramRef.ref}
+          className={`section-container transition-all duration-700 ${
+            instagramRef.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <div className="h-px w-8 bg-secondary" />
+              <span className="text-xs font-bold tracking-[0.4em] text-accent uppercase">Follow Our Journey</span>
+              <div className="h-px w-8 bg-secondary" />
+            </div>
+            <h2 className="text-foreground">
+              Find Us on <span className="text-secondary">Instagram</span>
+            </h2>
+            <div className="w-16 h-0.5 bg-secondary mx-auto mt-4" />
+            <p className="text-muted-foreground text-base mt-4 max-w-xl mx-auto">
+              Stay connected with real-time updates, behind-the-scenes moments, and community highlights across our pages.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {instagramAccounts.map((account) => (
+              <div
+                key={account.handle}
+                className="group relative rounded-2xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-secondary/40 hover:shadow-lg"
+                style={{
+                  boxShadow: '0 0 0 1px transparent',
+                }}
+              >
+                {/* Instagram gradient top bar */}
+                <div
+                  className="h-1 w-full"
+                  style={{
+                    background: 'linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
+                  }}
+                />
+
+                <div className="p-6">
+                  {/* Header */}
+                  <div className="flex items-center gap-3 mb-4">
+                    {/* Avatar placeholder */}
+                    <div
+                      className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                      style={{
+                        background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
+                      }}
+                    >
+                      <HugeiconsIcon icon={InstagramIcon} size={22} className="text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-foreground text-sm">{account.handle}</p>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase border border-accent/25 text-accent/80 bg-accent/5">
+                        {account.label}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Bio */}
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-2">{account.bio}</p>
+
+                  {/* Fake photo grid */}
+                  <InstagramGridPlaceholder />
+
+                  {/* Follow button */}
+                  <a
+                    href={account.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold tracking-wide border border-secondary/30 text-secondary hover:bg-secondary/10 transition-colors duration-200"
+                  >
+                    <HugeiconsIcon icon={InstagramIcon} size={15} />
+                    Follow on Instagram
+                    <HugeiconsIcon icon={ArrowRight02Icon} size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── NEW: Community Gallery ──────────────────────────────── */}
+      <CommunitySection />
+
+      {/* CTA */}
+      <section className="bg-background py-20 md:py-28">
+        <div className="section-container text-center">
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Button
+              className="group bg-accent hover:bg-accent/90 text-accent-foreground font-black px-8 py-6 rounded-full border-2 border-accent uppercase tracking-wide text-sm"
+              asChild
+            >
+              <Link to="/challenge" className="flex items-center gap-2">
+                <HugeiconsIcon icon={FlashIcon} size={18} />
+                Join the M00VE
+                <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              className="border-2 border-secondary text-secondary hover:bg-secondary/10 font-bold px-8 py-6 rounded-full uppercase tracking-wide text-sm"
+              asChild
+            >
+              <Link to="/contact">Get in Touch</Link>
+            </Button>
           </div>
         </div>
       </section>
