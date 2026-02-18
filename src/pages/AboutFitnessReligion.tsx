@@ -118,18 +118,19 @@ const AboutFitnessReligion = () => {
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <p className="text-xs uppercase tracking-[0.3em] text-accent font-bold">Who We Are</p>
             <h2 className="text-foreground">
-              Fitness is a <span className="text-secondary">Way of Life</span>
+              Making Fitness <span className="text-secondary">Human Again</span>
             </h2>
             <div className="w-16 h-0.5 bg-secondary mx-auto" />
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Fitness Religion Company was founded on a simple but radical idea: that fitness should not be a privilege or a punishment — it should be a joyful, communal, and deeply human practice. We are Lagos-born, Nigeria-rooted, and globally inspired.
+              When we started the Fitness Religion Company in 2022, the goal was simple: to make fitness feel human again and to change the way people perceive fitness.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Dr. Kenneth Cooper said it best: <em className="text-foreground/80">"We do not stop exercising because we grow old; we grow old because we stop exercising."</em> This is the philosophy we live by — and the one we bring to every person, every community, and every city we touch.
+              Fitness has always been seen as an exercise that is mainly for the athletes, the gym lovers, or the perfect people you see online. However, we exist to change that narrative and perception — and to make you understand that fitness is for everyone and can be a lifestyle you can enjoy.
             </p>
-            <p className="text-muted-foreground text-lg leading-relaxed">
-              Today, less than 5% of adults get 30 minutes of physical activity per day. The annual cost of obesity is projected to reach $1.2 trillion. We exist to change those numbers — one community, one challenge, one movement at a time.
-            </p>
+            <blockquote className="border-l-4 border-secondary pl-6 text-left italic text-foreground/80 text-lg leading-relaxed">
+              "We do not stop exercising because we grow old — we grow old because we stop exercising."
+              <cite className="block not-italic text-sm text-muted-foreground mt-2 font-bold tracking-wide">— Dr. Kenneth Cooper</cite>
+            </blockquote>
           </div>
         </div>
       </section>
@@ -141,11 +142,14 @@ const AboutFitnessReligion = () => {
           className={`section-container animate-on-scroll ${pillarsRef.isVisible ? 'visible' : ''}`}
         >
           <div className="text-center mb-14">
-            <p className="text-xs uppercase tracking-[0.3em] text-secondary font-bold mb-4">Our Foundation</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-secondary font-bold mb-4">Our Mission</p>
             <h2 className="text-primary-foreground">
               Three <span className="text-accent">Pillars</span> We Stand On
             </h2>
-            <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
+            <div className="w-16 h-0.5 bg-accent mx-auto mt-4 mb-6" />
+            <p className="text-primary-foreground/60 max-w-xl mx-auto text-base leading-relaxed">
+              We believe fitness should be <span className="text-secondary font-semibold">accessible</span>, <span className="text-secondary font-semibold">enjoyable</span>, and a <span className="text-secondary font-semibold">natural part of everyday life</span> — whether that's taking a walk, eating mindfully, or embracing small habits that improve your well-being.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
@@ -180,9 +184,14 @@ const AboutFitnessReligion = () => {
           <div className="text-center mb-14">
             <p className="text-xs uppercase tracking-[0.3em] text-accent font-bold mb-4">What We Do</p>
             <h2 className="text-foreground">
-              How We <span className="text-secondary">Show Up</span>
+              We Create <span className="text-secondary">Movements</span>
             </h2>
-            <div className="w-16 h-0.5 bg-secondary mx-auto mt-4" />
+            <div className="w-16 h-0.5 bg-secondary mx-auto mt-4 mb-6" />
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base leading-relaxed">
+              We don't just organise programmes; we create movements. Through{' '}
+              <span className="font-bold text-foreground">F.R.E.E.</span>{' '}
+              <span className="text-muted-foreground/80">(Fitness Religion Experiential Events)</span>, we design experiences to elevate healthy living across cities, cultures, and communities.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -435,6 +444,14 @@ const AboutFitnessReligion = () => {
       {/* CTA */}
       <section className="bg-background py-20 md:py-28">
         <div className="section-container text-center">
+          <p className="text-xs uppercase tracking-[0.3em] text-accent font-bold mb-4">Join The Movement</p>
+          <h2 className="text-foreground mb-4">
+            A New <span className="text-secondary">Religion</span> for a Healthier Nigeria
+          </h2>
+          <div className="w-16 h-0.5 bg-secondary mx-auto mb-6" />
+          <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+            We remain committed to bringing this movement to your city and all over multiple cities and inner cities across Nigeria — to create a new religion where fitness becomes a way of life. <span className="text-foreground font-semibold">We are the Fitness Religion Company.</span>
+          </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Button
               className="group bg-accent hover:bg-accent/90 text-accent-foreground font-black px-8 py-6 rounded-full border-2 border-accent uppercase tracking-wide text-sm"
