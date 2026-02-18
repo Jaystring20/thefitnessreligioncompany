@@ -15,9 +15,9 @@ const quickLinks = [
 
 const Footer = () => {
   const location = useLocation();
-  const isHomePage = location.pathname === '/';
-  const logoSrc = isHomePage ? fitnessReligionLogo : mooveLogo;
-  const logoAlt = isHomePage ? 'Fitness Religion Company' : '2004 M00VE Experience';
+  const isFitnessReligionPage = ['/', '/about', '/contact'].includes(location.pathname);
+  const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
+  const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 
   return (
     <footer className="border-t border-border">
@@ -29,7 +29,12 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="space-y-4">
               <Link to="/">
-                <img src={logoSrc} alt={logoAlt} className="h-12 md:h-14 w-auto mx-auto md:mx-0" />
+                <img
+                  src={logoSrc}
+                  alt={logoAlt}
+                  className="h-12 md:h-14 w-auto mx-auto md:mx-0"
+                  style={isFitnessReligionPage ? { mixBlendMode: 'screen' } : undefined}
+                />
               </Link>
               <p className="text-sm text-primary-foreground/60 leading-relaxed max-w-xs mx-auto md:mx-0">
                 A movement built to inspire thousands. One challenge. One community. One legacy.

@@ -46,9 +46,9 @@ const Header = () => {
   const [eventsOpen, setEventsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const isHomePage = location.pathname === '/';
-  const logoSrc = isHomePage ? fitnessReligionLogo : mooveLogo;
-  const logoAlt = isHomePage ? 'Fitness Religion Company' : '2004 M00VE Experience';
+  const isFitnessReligionPage = ['/', '/about', '/contact'].includes(location.pathname);
+  const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
+  const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -74,10 +74,15 @@ const Header = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`flex items-center justify-between ${isHomePage ? 'h-20 md:h-20' : 'h-16 md:h-20'}`}>
+          <div className={`flex items-center justify-between ${isFitnessReligionPage ? 'h-20 md:h-20' : 'h-16 md:h-20'}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logoSrc} alt={logoAlt} className={isHomePage ? 'h-16 md:h-24 w-auto' : 'h-10 md:h-14 w-auto'} />
+            <img
+              src={logoSrc}
+              alt={logoAlt}
+              className={`w-auto ${isFitnessReligionPage ? 'h-16 md:h-24' : 'h-10 md:h-14'}`}
+              style={isFitnessReligionPage ? { mixBlendMode: 'screen' } : undefined}
+            />
           </Link>
 
           {/* Desktop Navigation */}
