@@ -74,7 +74,7 @@ const whatWeDo = [
 const instagramAccounts = [
   {
     handle: '@fitnessreligionng',
-    url: 'https://www.instagram.com/fitnessreligionng',
+    url: 'https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr',
     bio: 'The official home of the Fitness Religion movement in Nigeria. Fitness events, community challenges & transformation.',
     label: 'Main Brand',
   },
@@ -288,7 +288,7 @@ const AboutFitnessReligion = () => {
                 */}
                 <blockquote
                   className="instagram-media"
-                  data-instgrm-permalink="https://www.instagram.com/fitnessreligionng/"
+                  data-instgrm-permalink="https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr"
                   data-instgrm-version="14"
                   style={{
                     background: 'transparent',
@@ -309,7 +309,7 @@ const AboutFitnessReligion = () => {
                     </div>
                     <p className="text-primary-foreground/60 text-sm">Loading Instagram post…</p>
                     <a
-                      href="https://www.instagram.com/fitnessreligionng/"
+                      href="https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-secondary text-xs mt-2 inline-block hover:underline"
@@ -366,7 +366,7 @@ const AboutFitnessReligion = () => {
 
               {/* Instagram follow link */}
               <a
-                href="https://www.instagram.com/fitnessreligionng/"
+                href="https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-secondary/70 hover:text-secondary transition-colors duration-200 mt-2 w-fit"
