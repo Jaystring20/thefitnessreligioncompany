@@ -305,8 +305,8 @@ const WhatWeDoSection = () => {
 
   const themes = [
     {
-      img: kettlebellImg,
-      imgPosition: 'object-center',
+      img: communityMcKickImg,
+      imgPosition: 'object-top',
       tag: 'Fitness & Nutrition',
       headline: 'Eat Well. Move Well. Live Well.',
       desc: 'When healthy eating habits become a lifestyle, we are healthier and happier. We champion nutrition as a pillar of whole-body wellness.',
