@@ -6,6 +6,9 @@ import infuseLogo from '@/assets/logos/infuse-logo.png';
 import ehaClinicsLogo from '@/assets/logos/eha-clinics-logo.png';
 import novareFitnessLogo from '@/assets/logos/novare-fitness-logo.png';
 import liquidBlackLogo from '@/assets/logos/liquid-black-logo.png';
+import riteFoodsLogo from '@/assets/logos/rite-foods-logo.png';
+import pocariSweatLogo from '@/assets/logos/pocari-sweat-logo.png';
+import iFitnessGymLogo from '@/assets/logos/i-fitness-gym-logo.jpg';
 
 const partners = [
   { name: 'QShelter', logo: qshelterLogo, headline: true },
@@ -16,6 +19,9 @@ const partners = [
   { name: 'EHA Clinics', logo: ehaClinicsLogo },
   { name: 'Novare Fitness Club', logo: novareFitnessLogo },
   { name: 'Liquid Black', logo: liquidBlackLogo },
+  { name: 'Rite Foods', logo: riteFoodsLogo },
+  { name: 'Pocari Sweat', logo: pocariSweatLogo },
+  { name: 'i-Fitness Gym', logo: iFitnessGymLogo },
 ];
 
 const PartnersBar = () => {
