@@ -15,6 +15,7 @@ import {
   InstagramIcon,
 } from '@hugeicons/core-free-icons';
 import CommunitySection from '@/components/sections/CommunitySection';
+import coachGrahamImg from '@/assets/coach-graham.jpg';
 
 const pillars = [
   {
@@ -268,12 +269,12 @@ const AboutFitnessReligion = () => {
                 </div>
               </div>
 
-              {/* One community photo */}
+              {/* Coach Graham portrait */}
               <div className="rounded-2xl overflow-hidden" style={{ minHeight: '400px' }}>
                 <img
-                  src="/src/assets/community/community-mc-jump.jpg"
-                  alt="Fitness Religion community in action"
-                  className="w-full h-full object-cover"
+                  src={coachGrahamImg}
+                  alt="Coach Graham Oluwasanmi Lawal — Founding Partner, Fitness Religion"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
 
