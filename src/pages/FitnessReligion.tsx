@@ -32,8 +32,8 @@ import {
   MusicNote01Icon,
   VirtualRealityVr01Icon,
   StarIcon,
-  CheckmarkCircle02Icon,
-} from '@hugeicons/core-free-icons';
+  CheckmarkCircle02Icon } from
+'@hugeicons/core-free-icons';
 
 // ─── HERO ──────────────────────────────────────────────────────────────────
 const HeroSection = () => {
@@ -42,17 +42,17 @@ const HeroSection = () => {
       {/* Full-bleed background grid of activity images — all real community photos */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 pointer-events-none">
         {[
-          { src: communityConnectImg, pos: 'center 30%' },
-          { src: communityDancerImg,  pos: 'center 20%' },
-          { src: communityMcKickImg,  pos: 'center top' },
-          { src: communityMagentaImg, pos: 'center center' },
-          { src: communityMcJumpImg,  pos: 'center center' },
-          { src: communityCrewImg,    pos: 'center 25%' },
-        ].map(({ src, pos }, i) => (
-          <div key={i} className="overflow-hidden">
+        { src: communityConnectImg, pos: 'center 30%' },
+        { src: communityDancerImg, pos: 'center 20%' },
+        { src: communityMcKickImg, pos: 'center top' },
+        { src: communityMagentaImg, pos: 'center center' },
+        { src: communityMcJumpImg, pos: 'center center' },
+        { src: communityCrewImg, pos: 'center 25%' }].
+        map(({ src, pos }, i) =>
+        <div key={i} className="overflow-hidden">
             <img src={src} alt="" className="w-full h-full object-cover scale-110 transition-transform duration-[8000ms] hover:scale-100" style={{ objectPosition: pos }} />
           </div>
-        ))}
+        )}
       </div>
 
       {/* Layered dark overlay — stronger, more cinematic */}
@@ -83,7 +83,7 @@ const HeroSection = () => {
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              animation: 'shimmer 4s linear infinite',
+              animation: 'shimmer 4s linear infinite'
             }}>Way Of Life.</span>
           </h1>
 
@@ -103,16 +103,16 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in animate-stagger-4">
             <Link
               to="/challenge"
-              className="group inline-flex items-center justify-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent"
-            >
+              className="group inline-flex items-center justify-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent">
+
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
               Explore The 2004 M00VE Challenge
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <Link
               to="/about"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-secondary/50 text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 hover:border-secondary transition-all duration-200 uppercase tracking-wide"
-            >
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-secondary/50 text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 hover:border-secondary transition-all duration-200 uppercase tracking-wide">
+
               About Us
             </Link>
           </div>
@@ -120,15 +120,15 @@ const HeroSection = () => {
           {/* Stats strip */}
           <div className="flex flex-wrap justify-center gap-8 mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in animate-stagger-5">
             {[
-              { value: '2,000+', label: 'Builders Registered' },
-              { value: '5+', label: 'Cities & Communities' },
-              { value: '1', label: 'Movement. Your Way.' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
+            { value: '2,000+', label: 'Builders Registered' },
+            { value: '5+', label: 'Cities & Communities' },
+            { value: '1', label: 'Movement. Your Way.' }].
+            map((stat, i) =>
+            <div key={i} className="text-center">
                 <p className="font-display italic text-2xl md:text-3xl text-secondary">{stat.value}</p>
                 <p className="text-xs text-primary-foreground/50 tracking-widest uppercase mt-1">{stat.label}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </div>
@@ -139,8 +139,8 @@ const HeroSection = () => {
           <div className="w-1.5 h-3 bg-secondary/50 rounded-full animate-pulse-soft" />
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── STATS ─────────────────────────────────────────────────────────────────
@@ -148,10 +148,10 @@ const StatsSection = () => {
   const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
 
   const stats = [
-    { value: '< 5%', label: 'of adults get 30 minutes of physical activity daily', icon: RunningShoesIcon },
-    { value: '1 in 3', label: 'adults receive the recommended weekly physical activity', icon: UserGroupIcon },
-    { value: '$1.2T', label: 'projected annual cost of obesity-related illness from 2025', icon: Target01Icon },
-  ];
+  { value: '< 5%', label: 'of adults get 30 minutes of physical activity daily', icon: RunningShoesIcon },
+  { value: '1 in 3', label: 'adults receive the recommended weekly physical activity', icon: UserGroupIcon },
+  { value: '$1.2T', label: 'projected annual cost of obesity-related illness from 2025', icon: Target01Icon }];
+
 
   return (
     <section className="bg-background py-24 md:py-32">
@@ -166,12 +166,12 @@ const StatsSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-14">
-          {stats.map((stat, i) => (
-            <div
-              key={i}
-              className="group depth-card bg-card border border-border rounded-2xl p-8 text-center cursor-default"
-              style={getDelay(i)}
-            >
+          {stats.map((stat, i) =>
+          <div
+            key={i}
+            className="group depth-card bg-card border border-border rounded-2xl p-8 text-center cursor-default"
+            style={getDelay(i)}>
+
               <div className="w-14 h-14 rounded-2xl bg-primary/5 border border-border flex items-center justify-center mx-auto mb-5 group-hover:bg-secondary/10 group-hover:border-secondary/30 transition-all duration-300">
                 <HugeiconsIcon icon={stat.icon} size={28} className="text-secondary" />
               </div>
@@ -180,14 +180,14 @@ const StatsSection = () => {
               </div>
               <p className="text-muted-foreground text-sm md:text-base leading-relaxed">{stat.label}</p>
             </div>
-          ))}
+          )}
         </div>
 
         {/* Nigeria callout — editorial banner */}
         <div
           className={`mt-10 relative overflow-hidden bg-primary border border-secondary/15 rounded-2xl p-6 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-          style={{ transitionDelay: '450ms' }}
-        >
+          style={{ transitionDelay: '450ms' }}>
+
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-l-2xl" />
           <p className="text-primary-foreground/80 text-sm md:text-base pl-4">
             <span className="font-bold text-primary-foreground">21 million overweight</span> and{' '}
@@ -195,8 +195,8 @@ const StatsSection = () => {
           </p>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── ABOUT TEASER ──────────────────────────────────────────────────────────
@@ -213,8 +213,8 @@ const AboutTeaserSection = () => {
       <div className="section-container relative z-10">
         <div
           ref={ref}
-          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-        >
+          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+
           {/* LEFT — Editorial pull-quote */}
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-secondary font-bold mb-6">Who We Are</p>
@@ -225,14 +225,14 @@ const AboutTeaserSection = () => {
             <div className="w-12 h-0.5 bg-secondary mt-8 mb-6" />
             {/* Fact chips */}
             <div className="flex flex-wrap gap-3">
-              {['Founded 2022', 'For Everyone', 'Nigeria-Wide'].map((chip) => (
-                <span
-                  key={chip}
-                  className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase border border-secondary/30 text-secondary/80 bg-secondary/5"
-                >
+              {['Founded 2022', 'For Everyone', 'Nigeria-Wide'].map((chip) =>
+              <span
+                key={chip}
+                className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase border border-secondary/30 text-secondary/80 bg-secondary/5">
+
                   {chip}
                 </span>
-              ))}
+              )}
             </div>
           </div>
 
@@ -247,8 +247,8 @@ const AboutTeaserSection = () => {
             <div>
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-sm uppercase tracking-wide hover:bg-secondary hover:text-primary transition-all duration-300"
-              >
+                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-sm uppercase tracking-wide hover:bg-secondary hover:text-primary transition-all duration-300">
+
                 Read Our Full Story
                 <HugeiconsIcon icon={ArrowRight02Icon} size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
@@ -256,8 +256,8 @@ const AboutTeaserSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── QUOTE ─────────────────────────────────────────────────────────────────
@@ -273,8 +273,8 @@ const QuoteSection = () => {
       <div className="section-container relative z-10">
         <div
           ref={ref}
-          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-        >
+          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+
           {/* Quote text — left */}
           <div className="text-center lg:text-left">
             <div className="text-7xl font-display text-secondary/15 leading-none mb-2 italic">"</div>
@@ -294,8 +294,8 @@ const QuoteSection = () => {
               <img
                 src={communityLeapImg}
                 alt="Participant leaping with fist raised in triumph"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-              />
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+
             </div>
             {/* Dark cinematic overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
@@ -309,8 +309,8 @@ const QuoteSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── MISSION PILLARS ───────────────────────────────────────────────────────
@@ -318,22 +318,22 @@ const MissionSection = () => {
   const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
 
   const pillars = [
-    {
-      icon: Globe02Icon,
-      title: 'Cultural Diversity & Wellness',
-      desc: 'Celebrating cultural diversity, lifestyle and wellness — building bridges between communities through the universal language of movement.',
-    },
-    {
-      icon: UserGroupIcon,
-      title: 'Partnerships & Innovation',
-      desc: 'An ecosystem for partnerships and innovation in the fitness industry, connecting brands, practitioners, and communities.',
-    },
-    {
-      icon: Building04Icon,
-      title: 'Community Across Cities',
-      desc: 'Promoting diverse fitness and wellness campaigns across cities and inter-cities within Nigeria and beyond.',
-    },
-  ];
+  {
+    icon: Globe02Icon,
+    title: 'Cultural Diversity & Wellness',
+    desc: 'Celebrating cultural diversity, lifestyle and wellness — building bridges between communities through the universal language of movement.'
+  },
+  {
+    icon: UserGroupIcon,
+    title: 'Partnerships & Innovation',
+    desc: 'An ecosystem for partnerships and innovation in the fitness industry, connecting brands, practitioners, and communities.'
+  },
+  {
+    icon: Building04Icon,
+    title: 'Community Across Cities',
+    desc: 'Promoting diverse fitness and wellness campaigns across cities and inter-cities within Nigeria and beyond.'
+  }];
+
 
   return (
     <section className="bg-background py-24 md:py-32">
@@ -348,12 +348,12 @@ const MissionSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-14">
-          {pillars.map((p, i) => (
-            <div
-              key={i}
-              className="group depth-card bg-primary text-primary-foreground rounded-2xl p-8 border border-secondary/10 hover:border-secondary/30 transition-all duration-300 cursor-default"
-              style={getDelay(i)}
-            >
+          {pillars.map((p, i) =>
+          <div
+            key={i}
+            className="group depth-card bg-primary text-primary-foreground rounded-2xl p-8 border border-secondary/10 hover:border-secondary/30 transition-all duration-300 cursor-default"
+            style={getDelay(i)}>
+
               {/* Icon container with accent ring on hover */}
               <div className="w-14 h-14 rounded-2xl bg-secondary/10 border border-secondary/20 flex items-center justify-center mb-6 group-hover:bg-secondary/20 group-hover:scale-110 transition-all duration-300">
                 <HugeiconsIcon icon={p.icon} size={28} className="text-secondary" />
@@ -363,11 +363,11 @@ const MissionSection = () => {
               </h3>
               <p className="text-primary-foreground/60 text-sm md:text-base leading-relaxed">{p.desc}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── WHAT WE DO ────────────────────────────────────────────────────────────
@@ -375,31 +375,31 @@ const WhatWeDoSection = () => {
   const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
 
   const themes = [
-    {
-      img: communityMcKickImg,
-      imgPosition: 'object-top',
-      tag: 'Fitness & Nutrition',
-      headline: 'Eat Well. Move Well. Live Well.',
-      desc: 'When healthy eating habits become a lifestyle, we are healthier and happier. We champion nutrition as a pillar of whole-body wellness.',
-      icon: HeartCheckIcon,
-    },
-    {
-      img: communityKickDuoImg,
-      imgPosition: 'object-top',
-      tag: 'Fitness & Urban Culture & Lifestyle',
-      headline: 'The City Is Your Gym.',
-      desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.',
-      icon: RunningShoesIcon,
-    },
-    {
-      img: communitySmileImg,
-      imgPosition: 'object-top',
-      tag: 'Fitness & Occupational Health',
-      headline: 'Perform Better at Work.',
-      desc: 'A workout or short exercise at work may improve job performance, productivity and the overall workplace environment. Healthy people build better businesses.',
-      icon: Dumbbell01Icon,
-    },
-  ];
+  {
+    img: communityMcKickImg,
+    imgPosition: 'object-top',
+    tag: 'Fitness & Nutrition',
+    headline: 'Eat Well. Move Well. Live Well.',
+    desc: 'When healthy eating habits become a lifestyle, we are healthier and happier. We champion nutrition as a pillar of whole-body wellness.',
+    icon: HeartCheckIcon
+  },
+  {
+    img: communityKickDuoImg,
+    imgPosition: 'object-top',
+    tag: 'Fitness & Urban Culture & Lifestyle',
+    headline: 'The City Is Your Gym.',
+    desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.',
+    icon: RunningShoesIcon
+  },
+  {
+    img: communitySmileImg,
+    imgPosition: 'object-top',
+    tag: 'Fitness & Occupational Health',
+    headline: 'Perform Better at Work.',
+    desc: 'A workout or short exercise at work may improve job performance, productivity and the overall workplace environment. Healthy people build better businesses.',
+    icon: Dumbbell01Icon
+  }];
+
 
   return (
     <section className="bg-muted/20 py-24 md:py-32">
@@ -411,12 +411,12 @@ const WhatWeDoSection = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-14">
-          {themes.map((t, i) => (
-            <div
-              key={i}
-              className="group depth-card bg-card rounded-2xl overflow-hidden border border-border hover:border-secondary/30 transition-all duration-300 cursor-default"
-              style={getDelay(i)}
-            >
+          {themes.map((t, i) =>
+          <div
+            key={i}
+            className="group depth-card bg-card rounded-2xl overflow-hidden border border-border hover:border-secondary/30 transition-all duration-300 cursor-default"
+            style={getDelay(i)}>
+
               {/* Image with overlay on hover */}
               <div className="relative h-52 overflow-hidden">
                 <img src={t.img} alt={t.tag} className={`w-full h-full object-cover ${t.imgPosition} group-hover:scale-105 transition-transform duration-700`} />
@@ -434,11 +434,11 @@ const WhatWeDoSection = () => {
                 <p className="text-muted-foreground text-sm leading-relaxed">{t.desc}</p>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── FLAGSHIP EVENT ────────────────────────────────────────────────────────
@@ -447,35 +447,35 @@ const FlagshipEventSection = () => {
   const { ref: cardsRef, getDelay } = useStaggerAnimation(4, 100);
 
   const pillars = [
-    {
-      letter: 'F',
-      word: 'FITNESS',
-      icon: Dumbbell01Icon,
-      desc: 'The 20K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts.',
-      color: 'secondary',
-    },
-    {
-      letter: 'R',
-      word: 'RECREATION',
-      icon: MusicNote01Icon,
-      desc: 'Vibe Village, Green Carpet Football, Live Music, and Chill Zones.',
-      color: 'accent',
-    },
-    {
-      letter: 'E',
-      word: 'EXPLORATION',
-      icon: VirtualRealityVr01Icon,
-      desc: 'VR Real Estate experiences, Art & Makeup Masterclasses, and Networking.',
-      color: 'secondary',
-    },
-    {
-      letter: 'E',
-      word: 'EXPERIENCE',
-      icon: StarIcon,
-      desc: 'A high-energy fusion of nostalgia, pop culture, and future-proof health.',
-      color: 'accent',
-    },
-  ];
+  {
+    letter: 'F',
+    word: 'FITNESS',
+    icon: Dumbbell01Icon,
+    desc: 'The 20K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts.',
+    color: 'secondary'
+  },
+  {
+    letter: 'R',
+    word: 'RECREATION',
+    icon: MusicNote01Icon,
+    desc: 'Vibe Village, Green Carpet Football, Live Music, and Chill Zones.',
+    color: 'accent'
+  },
+  {
+    letter: 'E',
+    word: 'EXPLORATION',
+    icon: VirtualRealityVr01Icon,
+    desc: 'VR Real Estate experiences, Art & Makeup Masterclasses, and Networking.',
+    color: 'secondary'
+  },
+  {
+    letter: 'E',
+    word: 'EXPERIENCE',
+    icon: StarIcon,
+    desc: 'A high-energy fusion of nostalgia, pop culture, and future-proof health.',
+    color: 'accent'
+  }];
+
 
   return (
     <section className="bg-background py-24 md:py-32 relative overflow-hidden">
@@ -491,25 +491,25 @@ const FlagshipEventSection = () => {
             <p className="text-xs uppercase tracking-[0.3em] text-secondary font-bold mb-4">Flagship Event</p>
             <h2 className="text-foreground">The 2004 M00VE Experience.</h2>
             <div className="w-16 h-0.5 bg-accent mx-auto mt-4 mb-6" />
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto text-base md:text-lg">
-              Fitness Religion's flagship event — a 21-day community challenge culminating in the F.R.E.E. (Fitness Religion Experiential Event), a massive celebration of movement and culture.
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto text-base md:text-lg">Fitness Religion's flagship event — a community 2004 steps challenge culminating into the F.R.E.E. (Fitness Religion Experiential Event), a massive celebration of movement and culture.
+
             </p>
           </div>
 
           {/* Photo proof strip — "Real community. Real results." */}
           <div className="grid grid-cols-2 gap-3 max-w-3xl mx-auto mb-10 mt-8">
             {[
-              { src: communityCrewImg, caption: 'The crew.' },
-              { src: communityConnectImg, caption: 'The connection.' },
-            ].map((photo, i) => (
-              <div key={i} className="relative rounded-xl overflow-hidden h-64 group border border-secondary/10 hover:border-secondary/35 transition-colors duration-300">
+            { src: communityCrewImg, caption: 'The crew.' },
+            { src: communityConnectImg, caption: 'The connection.' }].
+            map((photo, i) =>
+            <div key={i} className="relative rounded-xl overflow-hidden h-64 group border border-secondary/10 hover:border-secondary/35 transition-colors duration-300">
                 <img src={photo.src} alt={photo.caption} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: 'center 30%' }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
                 <div className="absolute bottom-3 left-4">
                   <p className="text-primary-foreground/80 text-xs font-bold tracking-wide uppercase">{photo.caption}</p>
                 </div>
               </div>
-            ))}
+            )}
           </div>
           <div className="text-center mb-8">
             <span className="text-xs font-bold tracking-[0.3em] text-secondary/70 uppercase">Real community. Real results.</span>
@@ -523,48 +523,48 @@ const FlagshipEventSection = () => {
           </div>
 
           <div ref={cardsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
-            {pillars.map((p, i) => (
-              <div
-                key={i}
-                className="group depth-card bg-primary border border-secondary/12 hover:border-secondary/35 rounded-2xl p-6 md:p-8 text-center cursor-default"
-                style={getDelay(i)}
-              >
+            {pillars.map((p, i) =>
+            <div
+              key={i}
+              className="group depth-card bg-primary border border-secondary/12 hover:border-secondary/35 rounded-2xl p-6 md:p-8 text-center cursor-default"
+              style={getDelay(i)}>
+
                 {/* Letter — massive editorial display */}
                 <div className="relative mb-4">
                   <span
-                    className="font-display italic text-6xl md:text-7xl font-bold leading-none select-none"
-                    style={{ color: p.color === 'accent' ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)' }}
-                  >
+                  className="font-display italic text-6xl md:text-7xl font-bold leading-none select-none"
+                  style={{ color: p.color === 'accent' ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)' }}>
+
                     {p.letter}
                   </span>
                 </div>
                 {/* Icon */}
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300"
-                  style={{ background: p.color === 'accent' ? 'hsl(120 100% 50% / 0.12)' : 'hsl(42 70% 55% / 0.12)' }}
-                >
+                className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300"
+                style={{ background: p.color === 'accent' ? 'hsl(120 100% 50% / 0.12)' : 'hsl(42 70% 55% / 0.12)' }}>
+
                   <HugeiconsIcon
-                    icon={p.icon}
-                    size={22}
-                    style={{ color: p.color === 'accent' ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)' }}
-                  />
+                  icon={p.icon}
+                  size={22}
+                  style={{ color: p.color === 'accent' ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)' }} />
+
                 </div>
                 <p
-                  className="text-xs font-bold tracking-[0.2em] uppercase mb-3"
-                  style={{ color: p.color === 'accent' ? 'hsl(120 100% 50% / 0.8)' : 'hsl(42 70% 55% / 0.8)' }}
-                >
+                className="text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                style={{ color: p.color === 'accent' ? 'hsl(120 100% 50% / 0.8)' : 'hsl(42 70% 55% / 0.8)' }}>
+
                   {p.word}
                 </p>
                 <p className="text-primary-foreground/55 text-xs md:text-sm leading-relaxed">{p.desc}</p>
               </div>
-            ))}
+            )}
           </div>
 
           <div className="text-center mt-12">
             <Link
               to="/challenge"
-              className="group inline-flex items-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent"
-            >
+              className="group inline-flex items-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent">
+
               <HugeiconsIcon icon={FlashIcon} size={18} />
               Explore The Challenge
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
@@ -572,8 +572,8 @@ const FlagshipEventSection = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── UN SDG BANNER ─────────────────────────────────────────────────────────
@@ -587,8 +587,8 @@ const SDGBanner = () => {
         <div className="section-container">
           <div
             ref={ref}
-            className={`flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-          >
+            className={`flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+
             <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-accent/15 border-2 border-accent/30 flex items-center justify-center">
               <HugeiconsIcon icon={CheckmarkCircle02Icon} size={32} className="text-accent" />
             </div>
@@ -602,8 +602,8 @@ const SDGBanner = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── CHALLENGE CTA ─────────────────────────────────────────────────────────
@@ -624,8 +624,8 @@ const ChallengeCTASection = () => {
       <div className="section-container text-center relative z-10">
         <div
           ref={ref}
-          className={`max-w-3xl mx-auto transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-        >
+          className={`max-w-3xl mx-auto transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+
           <p className="text-xs uppercase tracking-[0.4em] text-accent font-bold mb-4">Join The Movement</p>
           <h2 className="text-primary-foreground mb-4">
             Ready to Reclaim <span className="text-secondary">Your Vitality?</span>
@@ -638,23 +638,23 @@ const ChallengeCTASection = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/challenge"
-              className="group inline-flex items-center justify-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent"
-            >
+              className="group inline-flex items-center justify-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent">
+
               <HugeiconsIcon icon={FlashIcon} size={18} />
               Register Free — Start Today
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <Link
               to="/sponsors"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-secondary/50 text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 hover:border-secondary transition-all duration-200 uppercase tracking-wide"
-            >
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-secondary/50 text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 hover:border-secondary transition-all duration-200 uppercase tracking-wide">
+
               Become A Sponsor
             </Link>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── PAGE ASSEMBLY ──────────────────────────────────────────────────────────
@@ -672,8 +672,8 @@ const FitnessReligion = () => {
       <CommunitySection />
       <SDGBanner />
       <ChallengeCTASection />
-    </>
-  );
+    </>);
+
 };
 
 export default FitnessReligion;
