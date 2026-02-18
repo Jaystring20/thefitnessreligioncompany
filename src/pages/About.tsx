@@ -1,8 +1,8 @@
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import qshelterLogo from '@/assets/logos/qshelter-logo.png';
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';
-import estatesLogo from '@/assets/logos/2004-estate-logo.jpg';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
+import estatesLogo from '@/assets/logos/2004-estate-logo.png';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -131,7 +131,8 @@ const About = () => {
                       <img
                         src={partner.logo}
                         alt={partner.name}
-                        className="w-16 h-16 rounded-xl object-cover bg-primary-foreground/5 border border-secondary/15 group-hover:border-secondary/40 transition-all duration-300"
+                        className="w-16 h-16 rounded-xl object-contain bg-primary-foreground/5 border border-secondary/15 group-hover:border-secondary/40 transition-all duration-300 p-1"
+                        style={{ mixBlendMode: 'screen' }}
                       />
                       {/* Icon badge overlay */}
                       <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-lg bg-secondary/15 border border-secondary/30 flex items-center justify-center">

@@ -39,6 +39,7 @@ const PartnersBar = () => {
                     ? 'h-20 md:h-24 max-w-[200px] md:max-w-[220px]'
                     : 'h-14 md:h-16 max-w-[130px] md:max-w-[160px]'
                 }`}
+                style={partner.name === 'Fitness Religion' ? { mixBlendMode: 'screen' } : undefined}
               />
             </div>
           ))}

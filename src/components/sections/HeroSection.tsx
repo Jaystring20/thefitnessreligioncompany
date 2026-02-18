@@ -192,8 +192,8 @@ const HeroSection = () => {
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform group-hover:translate-x-2" />
             </a>
           </Button>
-          <Button size="lg" variant="outline" className="border-2 border-secondary text-secondary bg-transparent hover:bg-secondary/10 font-bold text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full w-full sm:w-auto">
-            WATCH THE MANIFESTO VIDEO
+          <Button size="lg" variant="outline" disabled className="border-2 border-secondary/40 text-secondary/50 bg-transparent font-bold text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full w-full sm:w-auto cursor-not-allowed opacity-60">
+            MANIFESTO VIDEO — COMING SOON
           </Button>
         </div>
 
@@ -201,8 +201,8 @@ const HeroSection = () => {
         <div className="flex flex-wrap gap-4 sm:gap-6 justify-center mt-4 hero-el hero-el-stats">
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-secondary" />
-            <span className="font-bold">10,000+</span>
-            <span className="text-primary-foreground/60 text-xs sm:text-sm">Joining</span>
+            <span className="font-bold">2,000+</span>
+            <span className="text-primary-foreground/60 text-xs sm:text-sm">Registered</span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={Calendar01Icon} size={16} className="text-secondary" />

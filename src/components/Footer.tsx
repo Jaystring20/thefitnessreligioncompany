@@ -27,7 +27,7 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="space-y-4">
               <Link to="/">
-                <img src={logoSrc} alt={logoAlt} className="h-12 md:h-14 w-auto mx-auto md:mx-0" />
+                <img src={logoSrc} alt={logoAlt} className="h-12 md:h-14 w-auto mx-auto md:mx-0" style={isHomePage ? { mixBlendMode: 'screen' } : undefined} />
               </Link>
               <p className="text-sm text-primary-foreground/60 leading-relaxed max-w-xs mx-auto md:mx-0">
                 A movement built to inspire thousands. One challenge. One community. One legacy.

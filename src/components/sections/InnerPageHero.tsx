@@ -1,3 +1,5 @@
+import communityMcJumpImg from '@/assets/community/community-mc-jump.jpg';
+
 interface InnerPageHeroProps {
   title: string;
   subtitle?: string;
@@ -7,13 +9,22 @@ interface InnerPageHeroProps {
 const InnerPageHero = ({ title, subtitle, accentWord }: InnerPageHeroProps) => {
   return (
     <section className="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24 min-h-[40vh] flex items-center">
-      {/* Background */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(135deg, hsl(220 18% 5%) 0%, hsl(220 15% 10%) 50%, hsl(220 18% 6%) 100%)',
-        }}
-      />
+      {/* Background photo */}
+      <div className="absolute inset-0">
+        <img
+          src={communityMcJumpImg}
+          alt=""
+          className="w-full h-full object-cover object-top scale-105"
+          aria-hidden="true"
+        />
+        {/* Dark overlay — strong enough to keep text legible */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(135deg, hsl(220 18% 5% / 0.93) 0%, hsl(220 15% 10% / 0.88) 50%, hsl(220 18% 6% / 0.93) 100%)',
+          }}
+        />
+      </div>
 
       {/* Geometric accents */}
       <div className="absolute top-[15%] right-[10%] w-40 h-40 md:w-64 md:h-64 border border-secondary/10 rounded-sm rotate-12 pointer-events-none" />
