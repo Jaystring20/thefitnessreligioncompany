@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import CommunitySection from '@/components/sections/CommunitySection';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import PartnersBar from '@/components/PartnersBar';
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-transparent.png';
 import sprintImg from '@/assets/activities/sprint.jpg';
 import kettlebellImg from '@/assets/activities/kettlebell.jpg';
 import battleRopesImg from '@/assets/activities/battle-ropes.jpg';

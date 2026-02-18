@@ -1,7 +1,7 @@
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import qshelterLogo from '@/assets/logos/qshelter-logo.png';
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-transparent.png';
 import estatesLogo from '@/assets/logos/2004-estate-logo.png';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
