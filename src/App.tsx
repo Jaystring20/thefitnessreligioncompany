@@ -7,6 +7,7 @@ import Layout from "@/components/Layout";
 import Index from "./pages/Index";
 import Challenge from "./pages/Challenge";
 import About from "./pages/About";
+import AboutFitnessReligion from "./pages/AboutFitnessReligion";
 import Sponsors from "./pages/Sponsors";
 import Leaderboard from "./pages/Leaderboard";
 import Contact from "./pages/Contact";
@@ -23,7 +24,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Layout><Index /></Layout>} />
           <Route path="/challenge" element={<Layout><Challenge /></Layout>} />
-          <Route path="/about" element={<Layout><About /></Layout>} />
+          <Route path="/about" element={<Layout><AboutFitnessReligion /></Layout>} />
+          <Route path="/about-moove" element={<Layout><About /></Layout>} />
           <Route path="/sponsors" element={<Layout><Sponsors /></Layout>} />
           <Route path="/leaderboard" element={<Layout><Leaderboard /></Layout>} />
           <Route path="/contact" element={<Layout><Contact /></Layout>} />

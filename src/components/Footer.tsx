@@ -5,7 +5,9 @@ import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-transparen
 
 const quickLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'About Fitness Religion', href: '/about' },
+  { label: 'The Challenge', href: '/challenge' },
+  { label: 'About the M00VE', href: '/about-moove' },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Leaderboard', href: '/leaderboard' },
   { label: 'Contact', href: '/contact' },
