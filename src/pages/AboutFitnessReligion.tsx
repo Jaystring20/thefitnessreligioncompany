@@ -288,7 +288,7 @@ const AboutFitnessReligion = () => {
                 */}
                 <blockquote
                   className="instagram-media"
-                  data-instgrm-permalink="https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr"
+                  data-instgrm-permalink="https://www.instagram.com/reel/DSabSObjMql/?igsh=aHl3OGdkYzV1YXZh"
                   data-instgrm-version="14"
                   style={{
                     background: 'transparent',
@@ -309,7 +309,7 @@ const AboutFitnessReligion = () => {
                     </div>
                     <p className="text-primary-foreground/60 text-sm">Loading Instagram post…</p>
                     <a
-                      href="https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr"
+                       href="https://www.instagram.com/reel/DSabSObjMql/?igsh=aHl3OGdkYzV1YXZh"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-secondary text-xs mt-2 inline-block hover:underline"
