@@ -199,7 +199,69 @@ const StatsSection = () => {
   );
 };
 
+// ─── ABOUT TEASER ──────────────────────────────────────────────────────────
+const AboutTeaserSection = () => {
+  const { ref, isVisible } = useScrollAnimation();
+
+  return (
+    <section className="bg-primary py-20 md:py-28 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
+      {/* Subtle background accents */}
+      <div className="absolute top-1/2 right-0 w-80 h-80 rounded-full bg-secondary/4 blur-3xl -translate-y-1/2 pointer-events-none" />
+
+      <div className="section-container relative z-10">
+        <div
+          ref={ref}
+          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+        >
+          {/* LEFT — Editorial pull-quote */}
+          <div>
+            <p className="text-xs uppercase tracking-[0.4em] text-secondary font-bold mb-6">Who We Are</p>
+            <div className="text-6xl font-display text-secondary/15 leading-none mb-2 italic">"</div>
+            <blockquote className="text-2xl md:text-3xl lg:text-4xl font-display italic text-primary-foreground/90 leading-snug normal-case tracking-normal">
+              When we started the Fitness Religion Company in 2022, the goal was simple: to make fitness feel human again.
+            </blockquote>
+            <div className="w-12 h-0.5 bg-secondary mt-8 mb-6" />
+            {/* Fact chips */}
+            <div className="flex flex-wrap gap-3">
+              {['Founded 2022', 'For Everyone', 'Nigeria-Wide'].map((chip) => (
+                <span
+                  key={chip}
+                  className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase border border-secondary/30 text-secondary/80 bg-secondary/5"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* RIGHT — Mission copy + CTA */}
+          <div className="flex flex-col gap-6">
+            <p className="text-primary-foreground/75 text-lg leading-relaxed">
+              Fitness has always been seen as something for athletes, gym lovers, or the "perfect" people you see online. We exist to change that narrative.
+            </p>
+            <p className="text-primary-foreground/60 leading-relaxed">
+              Through <span className="text-secondary font-semibold">F.R.E.E.</span> — Fitness Religion Experiential Events — we design experiences that elevate healthy living across cities, cultures, and communities. Our purpose is to encourage connection, wellness, and intentional living.
+            </p>
+            <div>
+              <Link
+                to="/about"
+                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-sm uppercase tracking-wide hover:bg-secondary hover:text-primary transition-all duration-300"
+              >
+                Read Our Full Story
+                <HugeiconsIcon icon={ArrowRight02Icon} size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // ─── QUOTE ─────────────────────────────────────────────────────────────────
+
 const QuoteSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
@@ -602,6 +664,7 @@ const FitnessReligion = () => {
       <HeroSection />
       <PartnersBar />
       <StatsSection />
+      <AboutTeaserSection />
       <QuoteSection />
       <MissionSection />
       <WhatWeDoSection />
