@@ -1,29 +1,23 @@
 
-# Update Instagram URLs on the About Page
+# Update the Featured Post Embed to Coach Graham's Reel
 
-## What the User Provided
+## What changes
 
-The user shared the Instagram share link for Fitness Religion:
-`https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr`
+**File:** `src/pages/AboutFitnessReligion.tsx`
 
-The same URL appears for both entries — this is a copy-paste duplication. The Novare community account (`@novarefitnesscommunity`) has a different handle so we keep its URL as `https://www.instagram.com/novarefitnesscommunity` (we can add its share link if provided later).
-
-## What Changes
-
-Only **one file** needs a small update: `src/pages/AboutFitnessReligion.tsx`
-
-### 3 URL values to update
+Two values in the Founding Partner section need to be updated:
 
 | Location | Current value | New value |
 |---|---|---|
-| `instagramAccounts[0].url` (Fitness Religion card) | `https://www.instagram.com/fitnessreligionng` | `https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr` |
-| Instagram embed `data-instgrm-permalink` (Founding Partner section) | `https://www.instagram.com/fitnessreligionng/` | `https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr` |
-| Founding Partner "follow" anchor `href` | `https://www.instagram.com/fitnessreligionng/` | `https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr` |
+| `data-instgrm-permalink` on the `<blockquote>` (line 291) | `https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr` | `https://www.instagram.com/reel/DSabSObjMql/?igsh=aHl3OGdkYzV1YXZh` |
+| Fallback `<a href>` shown while the embed loads (line 312) | `https://www.instagram.com/fitnessreligionng?igsh=OHNlZWpyMG1iYTNr` | `https://www.instagram.com/reel/DSabSObjMql/?igsh=aHl3OGdkYzV1YXZh` |
 
-The Novare community card URL remains `https://www.instagram.com/novarefitnesscommunity` since the user only shared one unique link.
+## How the embed works after this change
 
-## No structural changes needed
-This is purely a URL swap — the layout, styling, and all other content stays exactly the same.
+Instagram's `embed.js` script reads the `data-instgrm-permalink` attribute and renders a full interactive Reel card (thumbnail, play button, caption, profile link) inside the `<blockquote>`. Using a `/reel/` URL instead of a profile URL means it will display the specific video Coach Graham posted — exactly what was intended from the start.
 
-## Note on the Instagram embed
-The `data-instgrm-permalink` currently points to the Fitness Religion profile page. Once the user shares a specific Coach Graham **post** URL (e.g. `https://www.instagram.com/p/XXXXXXXXX/`), that one line can be updated to show the actual video post embed instead of the profile.
+The fallback link (shown for the split-second before the script loads) will also point to the correct Reel, so clicking it during load goes directly to the video.
+
+## No other changes needed
+
+All other URLs on the page — the Instagram card CTA buttons for `@fitnessreligionng` and `@novarefitnesscommunity`, and the Founding Partner "follow" link — remain correct and are not touched.
