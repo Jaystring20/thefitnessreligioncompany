@@ -1,56 +1,67 @@
 
-# Verification Report: Two-Row Infinite Scroll Gallery
+# Add Community Gallery to Home Page
 
-## Status: FULLY WORKING ✓
+## What's Changing
 
-All three parts of the approved plan are confirmed live and correct.
+The "THIS IS YOUR COMMUNITY" section — with the two-row infinite scroll gallery — currently only appears on the `/challenge` page. The request is to also show it on the main home page (`/`).
 
----
+Since `CommunitySection` is already a fully self-contained component in `src/components/sections/CommunitySection.tsx`, this is a one-file change: import it into `FitnessReligion.tsx` and insert it at the right point in the page.
 
-## 1. CultureStatementSection — Confirmed Working
+## Where It Goes
 
-The "Culture of Fitness" break section appears between SolutionSection and ActivitiesSection on the Challenge page exactly as designed:
+The best position on the home page is **between `FlagshipEventSection` and `SDGBanner`** — after showcasing the flagship event and the community photos already in that section, the full gallery naturally extends that momentum before the SDG alignment banner and the final CTA.
 
-- Real community photo visible through the 55% dark overlay — faces and motion are clearly readable
-- "We are building a" in small italic secondary/gold
-- "CULTURE OF FITNESS." in massive display font (gold), full-bleed edge to edge
-- "#2004MOOVE" in accent green with wide letter-spacing below the divider line
-- Top and bottom horizontal rules with secondary/30 gradient fade create clean section boundaries
-
----
-
-## 2. Two-Row Infinite Scroll Gallery — Confirmed Working
-
-### Desktop (1920px wide):
-- Row 1 scrolls LEFT continuously — 7 photos × 3 duplicates = 21 tiles total for seamless loop
-- Row 2 scrolls RIGHT at a different speed (50s vs 40s) — creates natural parallax depth
-- Edge fade masks (mask-image linear-gradient) cleanly dissolve tiles at 7% / 93% of viewport width
-- The "CULTURE OF FITNESS" branded photo appears in both rows as a tile
-- 12px gap between tiles, 3px gap between rows
-- All 9 community photos load correctly
-
-### Mobile (390px iPhone viewport):
-- Both rows render and scroll correctly — the 280px fixed tile width means ~1.4 tiles visible at once, creating natural horizontal movement feel
-- Edge fades still work on mobile viewport
-- The pull quote ("Strength is not given. It's built — together.") renders cleanly below both rows
-
----
-
-## One Small Issue Found During Audit
-
-While auditing all "30 day" references, one was missed in a previous pass:
-
-**`src/components/sections/TestimonialsSection.tsx` line 98:**
+```text
+[FlagshipEventSection]   ← "The 2004 M00VE Experience" — F.R.E.E. framework cards
+        ↓
+[CommunitySection]       ← "THIS IS YOUR COMMUNITY" — two-row infinite scroll  ← NEW
+        ↓
+[SDGBanner]              ← UN SDG alignment strip
+        ↓
+[ChallengeCTASection]    ← "Ready to Reclaim Your Vitality?" — final CTA
 ```
-{ end: 30, suffix: '', label: 'Day Challenge' },
-```
-This renders the stat counter as "30 DAY CHALLENGE" in the testimonials section stat strip. It should be `21`.
 
-This is a quick one-line fix — the plan is to change `end: 30` to `end: 21` in that file.
+This flow reads: _here's the event → here's the real community who shows up → here's why it matters globally → here's how to join._
 
----
+## Files to Modify
 
-## What Will Be Fixed
+### `src/pages/FitnessReligion.tsx` — 2 small changes
 
-**File:** `src/components/sections/TestimonialsSection.tsx`
-**Change:** `{ end: 30, suffix: '', label: 'Day Challenge' }` → `{ end: 21, suffix: '', label: 'Day Challenge' }`
+1. **Add import** at the top of the file (alongside existing imports):
+   ```tsx
+   import CommunitySection from '@/components/sections/CommunitySection';
+   ```
+
+2. **Insert component** in the page assembly block (lines 597–612), between `<FlagshipEventSection />` and `<SDGBanner />`:
+   ```tsx
+   const FitnessReligion = () => {
+     return (
+       <>
+         <HeroSection />
+         <PartnersBar />
+         <StatsSection />
+         <QuoteSection />
+         <MissionSection />
+         <WhatWeDoSection />
+         <FlagshipEventSection />
+         <CommunitySection />   {/* ← NEW */}
+         <SDGBanner />
+         <ChallengeCTASection />
+       </>
+     );
+   };
+   ```
+
+No CSS changes needed — all the gallery animation classes (`community-gallery-slider`, `community-gallery-track-left`, `community-gallery-track-right`, `community-gallery-tile`, `galleryScrollLeft`, `galleryScrollRight` keyframes) are already in `src/index.css` from the earlier implementation.
+
+No new assets needed — the 10 community photos are already imported and used inside `CommunitySection.tsx`.
+
+## Result
+
+The home page gets the exact same cinematic two-row infinite scroll gallery with:
+- Row 1 scrolling left at 40s, Row 2 scrolling right at 50s
+- Edge fades dissolving tiles at both ends
+- Hover pausing animation + caption sliding up
+- The "Culture of Fitness" branded event photo included as a tile
+- The "Strength is not given. It's built — together." pull quote below
+- The section header: "REAL PEOPLE. REAL STREETS." / "THIS IS YOUR COMMUNITY."
