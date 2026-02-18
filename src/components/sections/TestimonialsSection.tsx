@@ -65,10 +65,11 @@ const TestimonialsSection = () => {
             statsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="grid grid-cols-3 h-52 md:h-64">
+          <div className="grid grid-cols-4 h-52 md:h-64">
             {[
               { src: communityConnectImg, position: 'object-top' },
-              { src: communitySmileImg, position: 'object-top' },
+              { src: '/images/fr-coaching-2.jpg', position: 'object-center' },
+              { src: '/images/fr-coaching-4.jpg', position: 'object-center' },
               { src: communityCrewImg, position: 'object-center' },
             ].map((photo, i) => (
               <div key={i} className="relative overflow-hidden">

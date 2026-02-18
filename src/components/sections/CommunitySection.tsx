@@ -17,23 +17,27 @@ interface GalleryPhoto {
 }
 
 const row1: GalleryPhoto[] = [
-  { src: communityLeapImg,       caption: 'Pure liberation',    position: 'object-top' },
-  { src: communityKickDuoImg,    caption: 'The city is your gym', position: 'object-center' },
-  { src: communityMagentaImg,    caption: 'Bold. Fearless. You.', position: 'object-top' },
-  { src: communityMcJumpImg,     caption: 'Elevation',           position: 'object-top' },
-  { src: communityConnectImg,    caption: 'Stronger together',   position: 'object-top' },
-  { src: cultureOfFitnessImg,    caption: 'Culture of Fitness',  position: 'object-center' },
-  { src: communityDancerImg,     caption: 'Every step counts',   position: 'object-top' },
+  { src: communityLeapImg,       caption: 'Pure liberation',       position: 'object-top' },
+  { src: communityKickDuoImg,    caption: 'The city is your gym',  position: 'object-center' },
+  { src: '/images/fr-coaching-3.jpg', caption: 'Arms wide open',  position: 'object-center' },
+  { src: communityMagentaImg,    caption: 'Bold. Fearless. You.',  position: 'object-top' },
+  { src: communityMcJumpImg,     caption: 'Elevation',             position: 'object-top' },
+  { src: '/images/fr-coaching-1.jpg', caption: 'Coach in motion', position: 'object-center' },
+  { src: communityConnectImg,    caption: 'Stronger together',     position: 'object-top' },
+  { src: cultureOfFitnessImg,    caption: 'Culture of Fitness',    position: 'object-center' },
+  { src: communityDancerImg,     caption: 'Every step counts',     position: 'object-top' },
 ];
 
 const row2: GalleryPhoto[] = [
-  { src: communitySmileImg,      caption: 'Joy is the goal',     position: 'object-top' },
-  { src: communityCrewImg,       caption: 'Your crew awaits',    position: 'object-center' },
-  { src: communityMcKickImg,     caption: 'Move with power',     position: 'object-center' },
-  { src: cultureOfFitnessImg,    caption: 'Culture of Fitness',  position: 'object-top' },
-  { src: communityDancerImg,     caption: 'Every step counts',   position: 'object-top' },
-  { src: communityLeapImg,       caption: 'Pure liberation',     position: 'object-top' },
-  { src: communityMagentaImg,    caption: 'Bold. Fearless. You.', position: 'object-top' },
+  { src: communitySmileImg,      caption: 'Joy is the goal',       position: 'object-top' },
+  { src: '/images/fr-coaching-2.jpg', caption: 'Everyone moves',  position: 'object-center' },
+  { src: communityCrewImg,       caption: 'Your crew awaits',      position: 'object-center' },
+  { src: communityMcKickImg,     caption: 'Move with power',       position: 'object-center' },
+  { src: '/images/fr-coaching-4.jpg', caption: 'Lead the stretch', position: 'object-center' },
+  { src: cultureOfFitnessImg,    caption: 'Culture of Fitness',    position: 'object-top' },
+  { src: communityDancerImg,     caption: 'Every step counts',     position: 'object-top' },
+  { src: communityLeapImg,       caption: 'Pure liberation',       position: 'object-top' },
+  { src: communityMagentaImg,    caption: 'Bold. Fearless. You.',  position: 'object-top' },
 ];
 
 const GalleryTile = ({ photo }: { photo: GalleryPhoto }) => (
