@@ -403,6 +403,72 @@
     100% { background-position: 200% center; }
   }
 
+  /* ===== COMMUNITY GALLERY — INFINITE SCROLL ===== */
+
+  @keyframes galleryScrollLeft {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-33.333%); }
+  }
+
+  @keyframes galleryScrollRight {
+    0%   { transform: translateX(-33.333%); }
+    100% { transform: translateX(0); }
+  }
+
+  .community-gallery-slider {
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+  }
+
+  .community-gallery-track-left {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: galleryScrollLeft 40s linear infinite;
+  }
+
+  .community-gallery-track-right {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: galleryScrollRight 50s linear infinite;
+  }
+
+  .community-gallery-slider:hover .community-gallery-track-left,
+  .community-gallery-slider:hover .community-gallery-track-right {
+    animation-play-state: paused;
+  }
+
+  .community-gallery-tile {
+    flex-shrink: 0;
+    width: 280px;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid hsl(42 70% 55% / 0.12);
+    cursor: default;
+    transition: border-color 0.3s ease;
+  }
+
+  .community-gallery-tile:hover {
+    border-color: hsl(42 70% 55% / 0.4);
+  }
+
   /* ===== CINEMATIC HERO KEYFRAMES ===== */
 
   /* Dramatic rise — element ascends with weight, like a theater curtain */
