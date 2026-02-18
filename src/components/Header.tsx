@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-transparent.png';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-new.png';
 import {
   Sheet,
   SheetContent,
@@ -81,7 +81,7 @@ const Header = () => {
               src={logoSrc}
               alt={logoAlt}
               className={`w-auto ${isFitnessReligionPage ? 'h-16 md:h-24' : 'h-10 md:h-14'}`}
-              style={isFitnessReligionPage ? { mixBlendMode: 'screen' } : undefined}
+              style={isFitnessReligionPage ? { mixBlendMode: 'multiply' } : undefined}
             />
           </Link>
 

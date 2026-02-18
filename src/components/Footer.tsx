@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import PartnersBar from './PartnersBar';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-transparent.png';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-new.png';
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -33,7 +33,7 @@ const Footer = () => {
                   src={logoSrc}
                   alt={logoAlt}
                   className="h-12 md:h-14 w-auto mx-auto md:mx-0"
-                  style={isFitnessReligionPage ? { mixBlendMode: 'screen' } : undefined}
+                  style={isFitnessReligionPage ? { mixBlendMode: 'multiply' } : undefined}
                 />
               </Link>
               <p className="text-sm text-primary-foreground/60 leading-relaxed max-w-xs mx-auto md:mx-0">
