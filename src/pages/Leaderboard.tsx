@@ -55,12 +55,12 @@ const Leaderboard = () => {
           }}
         />
         <div className="section-container relative z-10 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 rounded-full px-4 py-2">
+          <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-4 py-2">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary" />
             </span>
-            <span className="text-accent font-bold text-sm tracking-widest">LIVE CAMPAIGN TRACKER</span>
+            <span className="text-secondary font-bold text-sm tracking-widest">PREVIEW MODE — LIVE DATA LAUNCHES MARCH 1, 2026</span>
           </div>
           <h1 className="headline-massive text-primary-foreground">
             WHO'S LEADING THE <span className="text-accent">M00VE</span>?

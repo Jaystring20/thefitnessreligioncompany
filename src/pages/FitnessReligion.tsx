@@ -569,7 +569,7 @@ const ChallengeCTASection = () => {
           </h2>
           <div className="w-16 h-0.5 bg-secondary mx-auto mb-8" />
           <p className="text-lg text-primary-foreground/70 leading-relaxed mb-10">
-            The 2004 M00VE Experience is more than a fitness challenge. It's a cultural reset. 10,000+ builders are waiting for you.
+            The 2004 M00VE Experience is more than a fitness challenge. It's a cultural reset. 2,000+ builders are already in — with a target of 10,000+.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

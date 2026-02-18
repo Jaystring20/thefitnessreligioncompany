@@ -144,11 +144,13 @@ const Sponsors = () => {
           <div className="max-w-2xl mx-auto text-center space-y-6">
             <h2 className="text-foreground">Download The Full <span className="text-secondary">Sponsorship Brochure</span></h2>
             <p className="text-muted-foreground text-lg">Get complete details on all sponsorship tiers, audience demographics, event timeline, and partnership opportunities.</p>
-            <Button size="lg" className="bg-secondary hover:bg-secondary-dark text-secondary-foreground font-bold px-8 py-6 rounded-full">
-              <HugeiconsIcon icon={Download04Icon} size={20} />
-              Download Brochure (PDF)
+            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold px-8 py-6 rounded-full" asChild>
+              <Link to="/contact">
+                <HugeiconsIcon icon={Download04Icon} size={20} />
+                Email Us for the Brochure
+              </Link>
             </Button>
-            <p className="text-muted-foreground/60 text-sm">Brochure coming soon — contact us for early access</p>
+            <p className="text-muted-foreground/60 text-sm">Full sponsorship brochure coming soon — contact us for early access</p>
           </div>
         </div>
       </section>
