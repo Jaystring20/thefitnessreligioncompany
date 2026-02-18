@@ -19,7 +19,7 @@ const Challenge = () => {
       <section id="home">
         <HeroSection />
       </section>
-      <div className="flex justify-center py-6 relative z-10 bg-primary">
+      <div className="flex justify-center py-8 mt-2 relative z-10 bg-primary">
         <div className="w-6 h-10 rounded-full border-2 border-secondary flex items-start justify-center p-2 animate-bounce">
           <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
         </div>

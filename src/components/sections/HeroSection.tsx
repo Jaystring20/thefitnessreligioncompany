@@ -88,7 +88,7 @@ const HeroSection = () => {
 
 
       {/* Main Content */}
-      <div className="section-container relative z-10 py-4 sm:py-8">
+      <div className="section-container relative z-10 py-4 sm:py-8 pb-16 sm:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-center min-h-[60vh] md:min-h-[70vh]">
           
           {/* LEFT COLUMN */}
@@ -198,7 +198,7 @@ const HeroSection = () => {
         </div>
 
         {/* Stats Bar */}
-        <div className="flex flex-wrap gap-4 sm:gap-6 justify-center mt-4 hero-el hero-el-stats">
+        <div className="flex flex-wrap gap-4 sm:gap-6 justify-center mt-6 md:mt-8 hero-el hero-el-stats">
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-secondary" />
             <span className="font-bold">2,000+</span>
