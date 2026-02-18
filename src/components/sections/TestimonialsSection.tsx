@@ -95,7 +95,7 @@ const TestimonialsSection = () => {
         >
           {[
             { end: 2000, suffix: '+', label: 'Builders Registered' },
-            { end: 30, suffix: '', label: 'Day Challenge' },
+            { end: 21, suffix: '', label: 'Day Challenge' },
             { end: 47, suffix: '', label: 'Longest Streak' },
           ].map((s, i) => (
             <div key={i} className="text-center py-6 border border-secondary/10 rounded-2xl bg-primary/30 hover:border-secondary/25 transition-all duration-300 cursor-default group">
