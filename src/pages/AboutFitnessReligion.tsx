@@ -282,13 +282,18 @@ const AboutFitnessReligion = () => {
 
             {/* RIGHT — Bio */}
             <div className="flex flex-col justify-center gap-6 lg:pt-4">
-              {/* Compact GOL avatar badge above name */}
+              {/* Coach Graham avatar photo */}
               <div className="flex items-center gap-3">
                 <div
-                  className="relative w-12 h-12 rounded-full border-2 border-secondary/40 bg-gradient-to-br from-secondary/20 via-primary to-accent/10 flex items-center justify-center flex-shrink-0"
-                  style={{ boxShadow: '0 0 16px hsl(var(--secondary) / 0.2)' }}
+                  className="relative w-14 h-14 rounded-full border-2 border-secondary/60 flex-shrink-0 overflow-hidden"
+                  style={{ boxShadow: '0 0 16px hsl(var(--secondary) / 0.3)' }}
                 >
-                  <span className="font-display text-xs font-black text-secondary tracking-tight">GOL</span>
+                  <img
+                    src="/images/coach-graham.jpg"
+                    alt="Coach Graham"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: 'center 10%' }}
+                  />
                 </div>
                 <p className="text-primary-foreground/40 text-[10px] tracking-widest uppercase">Founding Partner</p>
               </div>
