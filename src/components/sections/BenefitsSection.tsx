@@ -4,8 +4,8 @@ import {
   Target01Icon,
   GiftIcon,
   CheckmarkCircle02Icon,
-  ArrowRight02Icon,
-} from '@hugeicons/core-free-icons';
+  ArrowRight02Icon } from
+'@hugeicons/core-free-icons';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const BenefitsSection = () => {
@@ -14,22 +14,22 @@ const BenefitsSection = () => {
   const { ref: reqRef, isVisible: reqVisible } = useScrollAnimation();
 
   const perks = [
-    'Official 2004 Ambassador digital certificate',
-    'Physical event lanyard at April 4th Experience',
-    'FREE VIP access to the grand finale event',
-    'Exclusive prizes: gym memberships, wearable tech, cash',
-    'Leaderboard recognition across all channels',
-    'Lifetime access to the 2004 Ambassador community',
-  ];
+  'Official 2004 Ambassador digital certificate',
+  'Physical event lanyard at April 4th Experience',
+  'FREE VIP access to the grand finale event',
+  'Exclusive prizes: gym memberships, wearable tech, cash',
+  'Leaderboard recognition across all channels',
+  'Lifetime access to the 2004 Ambassador community'];
+
 
   const requirements = [
-    'Commit to all 21 days of the 2004 challenge',
-    'Complete your daily 2004 (steps, seconds, or reps)',
-    'Post your proof with #2004M00VE',
-    'Tag @fitnessreligion on Instagram/TikTok',
-    'Nominate two friends to join the movement',
-    'Stay consistent — Streak Insurance available',
-  ];
+  'Commit to all 21 days of the 2004 challenge',
+  'Complete your daily 2004 (steps, seconds, or reps)',
+  'Post your proof with #2004M00VE',
+  'Tag @fitnessreligion on Instagram/TikTok',
+  'Nominate two friends to join the movement',
+  'Stay consistent — Streak Insurance available'];
+
 
   return (
     <section id="rewards" className="relative bg-background overflow-hidden py-24 md:py-32">
@@ -43,14 +43,14 @@ const BenefitsSection = () => {
         <div
           ref={headerRef}
           className={`section-header max-w-3xl mx-auto transition-all duration-500 ${
-            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+          headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`
+          }>
+
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground font-semibold text-xs tracking-widest uppercase mb-6">
             <HugeiconsIcon icon={GiftIcon} size={16} />
             <span>Become A 2004 Ambassador</span>
           </div>
-          <h2 className="mb-4 text-primary">
+          <h2 className="mb-4 text-accent">
             Complete All 21 Days.{' '}
             <span className="text-secondary">Become An Ambassador.</span>
           </h2>
@@ -66,9 +66,9 @@ const BenefitsSection = () => {
           <div
             ref={perksRef}
             className={`group depth-card bg-card rounded-2xl p-8 border border-border transition-all duration-500 ${
-              perksVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
-            }`}
-          >
+            perksVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`
+            }>
+
             <div className="flex items-center gap-3 mb-8">
               <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center flex-shrink-0">
                 <HugeiconsIcon icon={GiftIcon} size={24} className="text-secondary-foreground" />
@@ -83,20 +83,20 @@ const BenefitsSection = () => {
             <div className="w-full h-px bg-gradient-to-r from-secondary/40 to-transparent mb-6" />
 
             <ul className="space-y-4">
-              {perks.map((perk, index) => (
-                <li
-                  key={index}
-                  className={`flex items-center gap-3 transition-all duration-500 ${
-                    perksVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
-                  }`}
-                  style={{ transitionDelay: `${index * 80}ms` }}
-                >
+              {perks.map((perk, index) =>
+              <li
+                key={index}
+                className={`flex items-center gap-3 transition-all duration-500 ${
+                perksVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`
+                }
+                style={{ transitionDelay: `${index * 80}ms` }}>
+
                   <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0">
                     <HugeiconsIcon icon={Tick02Icon} size={13} className="text-accent-foreground" />
                   </div>
                   <span className="text-foreground/90 text-sm md:text-base">{perk}</span>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
@@ -104,9 +104,9 @@ const BenefitsSection = () => {
           <div
             ref={reqRef}
             className={`group depth-card bg-primary rounded-2xl p-8 border border-secondary/10 hover:border-secondary/25 transition-all duration-500 ${
-              reqVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'
-            }`}
-          >
+            reqVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`
+            }>
+
             <div className="flex items-center gap-3 mb-8">
               <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center flex-shrink-0">
                 <HugeiconsIcon icon={Target01Icon} size={24} className="text-secondary-foreground" />
@@ -120,20 +120,20 @@ const BenefitsSection = () => {
             <div className="w-full h-px bg-gradient-to-r from-secondary/40 to-transparent mb-6" />
 
             <ul className="space-y-4">
-              {requirements.map((req, index) => (
-                <li
-                  key={index}
-                  className={`flex items-center gap-3 transition-all duration-500 ${
-                    reqVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
-                  }`}
-                  style={{ transitionDelay: `${index * 80}ms` }}
-                >
+              {requirements.map((req, index) =>
+              <li
+                key={index}
+                className={`flex items-center gap-3 transition-all duration-500 ${
+                reqVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`
+                }
+                style={{ transitionDelay: `${index * 80}ms` }}>
+
                   <div className="w-6 h-6 rounded-full border-2 border-secondary/50 flex items-center justify-center shrink-0">
                     <div className="w-2 h-2 rounded-full bg-secondary" />
                   </div>
                   <span className="text-primary-foreground/80 text-sm md:text-base">{req}</span>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
         </div>
@@ -141,9 +141,9 @@ const BenefitsSection = () => {
         {/* Bottom CTA hint */}
         <div
           className={`text-center mt-12 transition-all duration-500 delay-700 ${
-            reqVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
+          reqVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`
+          }>
+
           <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <HugeiconsIcon icon={CheckmarkCircle02Icon} size={16} className="text-accent" />
             <span className="italic">"Ọmọ tí a kò bá kọ́, ilẹ̀ á kọ́ ọ́" — The child not corrected by people will be corrected by the earth</span>
@@ -151,8 +151,8 @@ const BenefitsSection = () => {
           <p className="text-xs text-muted-foreground/50 mt-1">Yoruba Proverb</p>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default BenefitsSection;
