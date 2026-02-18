@@ -386,7 +386,7 @@ const WhatWeDoSection = () => {
     {
       img: communityKickDuoImg,
       imgPosition: 'object-top',
-      tag: 'Fitness & Urban Culture',
+      tag: 'Fitness & Urban Culture & Lifestyle',
       headline: 'The City Is Your Gym.',
       desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.',
       icon: RunningShoesIcon,
