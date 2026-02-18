@@ -37,45 +37,56 @@ import {
 
 // ─── HERO ──────────────────────────────────────────────────────────────────
 const HeroSection = () => {
+  const bgImages = [
+    { src: communityConnectImg, pos: 'center 30%', loading: 'eager' as const },
+    { src: communityDancerImg,  pos: 'center 20%', loading: 'eager' as const },
+    { src: communityMcKickImg,  pos: 'center top',  loading: 'eager' as const },
+    { src: communityMagentaImg, pos: 'center center', loading: 'lazy' as const },
+    { src: communityMcJumpImg,  pos: 'center center', loading: 'lazy' as const },
+    { src: communityCrewImg,    pos: 'center 25%',  loading: 'lazy' as const },
+  ];
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20 w-full">
-      {/* Full-bleed background grid of activity images — all real community photos */}
+      {/* Full-bleed background grid — Ken Burns per cell */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 pointer-events-none">
-        {[
-        { src: communityConnectImg, pos: 'center 30%' },
-        { src: communityDancerImg, pos: 'center 20%' },
-        { src: communityMcKickImg, pos: 'center top' },
-        { src: communityMagentaImg, pos: 'center center' },
-        { src: communityMcJumpImg, pos: 'center center' },
-        { src: communityCrewImg, pos: 'center 25%' }].
-        map(({ src, pos }, i) =>
-        <div key={i} className="overflow-hidden">
-            <img src={src} alt="" className="w-full h-full object-cover scale-110 transition-transform duration-[8000ms] hover:scale-100" style={{ objectPosition: pos }} />
+        {bgImages.map(({ src, pos, loading }, i) => (
+          <div key={i} className="overflow-hidden">
+            <img
+              src={src}
+              alt=""
+              loading={loading}
+              decoding="async"
+              className={`w-full h-full object-cover fr-hero-bg-img-${i}`}
+              style={{ objectPosition: pos }}
+            />
           </div>
-        )}
+        ))}
       </div>
 
-      {/* Layered dark overlay — stronger, more cinematic */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/85 to-primary pointer-events-none" />
-      {/* Diagonal accent overlay */}
+      {/* Cinematic overlay — reduced so photos are visible in center */}
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/92 via-primary/72 to-primary/95 pointer-events-none" />
+      {/* Vignette edges — keep corners dark, center breathes */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(220_15%_8%/0.55)_100%)] pointer-events-none" />
+      {/* Diagonal accent */}
       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-secondary/5 pointer-events-none" />
 
       {/* Geometric accents */}
       <div className="absolute top-[15%] right-[6%] w-64 h-64 md:w-96 md:h-96 border border-secondary/10 rounded-sm rotate-12 animate-float-slow pointer-events-none" />
       <div className="absolute bottom-[10%] left-[3%] w-48 h-48 border border-accent/8 rounded-full animate-float-delayed pointer-events-none" />
-      {/* Vertical accent line */}
       <div className="absolute top-0 left-[20%] w-px h-full bg-gradient-to-b from-transparent via-secondary/10 to-transparent pointer-events-none" />
 
       <div className="section-container relative z-10 !py-0">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 border border-secondary/30 bg-secondary/5 backdrop-blur-sm rounded-full px-5 py-2.5 mb-8 animate-fade-in animate-stagger-1">
+
+          {/* Badge — drops from top */}
+          <div className="inline-flex items-center gap-2 border border-secondary/30 bg-secondary/5 backdrop-blur-sm rounded-full px-5 py-2.5 mb-8 fr-hero-badge">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
             <span className="text-xs font-bold tracking-[0.3em] text-secondary uppercase">Powered by Fitness Religion Company</span>
           </div>
 
-          {/* Main Headline — massive, cinematic */}
-          <h1 className="headline-massive text-primary-foreground mb-4 animate-slide-up animate-stagger-2 break-words">
+          {/* Main Headline — slides from left */}
+          <h1 className="headline-massive text-primary-foreground mb-4 fr-hero-headline break-words">
             Fitness Is A{' '}
             <span style={{
               backgroundImage: 'linear-gradient(90deg, hsl(42 70% 55%), hsl(50 100% 75%), hsl(42 70% 55%))',
@@ -83,28 +94,27 @@ const HeroSection = () => {
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              animation: 'shimmer 4s linear infinite'
+              animation: 'shimmer 4s linear infinite',
             }}>Way Of Life.</span>
           </h1>
 
-          {/* Rule line — editorial */}
-          <div className="flex items-center gap-4 justify-center mb-6 animate-fade-in animate-stagger-2">
+          {/* Rule line — scales from center */}
+          <div className="flex items-center gap-4 justify-center mb-6 fr-hero-rule">
             <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-transparent to-secondary/40" />
             <div className="w-1.5 h-1.5 rounded-full bg-accent" />
             <div className="h-px flex-1 max-w-[80px] bg-gradient-to-l from-transparent to-secondary/40" />
           </div>
 
-          {/* Sub-headline */}
-          <p className="text-lg md:text-xl text-primary-foreground/75 max-w-2xl mx-auto leading-relaxed font-light mb-10 animate-fade-in animate-stagger-3">
+          {/* Sub-headline — slides from right */}
+          <p className="text-lg md:text-xl text-primary-foreground/75 max-w-2xl mx-auto leading-relaxed font-light mb-10 fr-hero-sub">
             "We perceive fitness to be a way of life, and not just an activity to be forced into."
           </p>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in animate-stagger-4">
+          {/* CTAs — rise from bottom */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center fr-hero-cta">
             <Link
               to="/challenge"
               className="group inline-flex items-center justify-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent">
-
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
               Explore The 2004 M00VE Challenge
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
@@ -112,35 +122,34 @@ const HeroSection = () => {
             <Link
               to="/about"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-secondary/50 text-secondary font-bold text-sm md:text-base hover:bg-secondary/10 hover:border-secondary transition-all duration-200 uppercase tracking-wide">
-
               About Us
             </Link>
           </div>
 
-          {/* Stats strip */}
-          <div className="flex flex-wrap justify-center gap-8 mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in animate-stagger-5">
+          {/* Stats strip — rise from bottom, delayed */}
+          <div className="flex flex-wrap justify-center gap-8 mt-12 pt-8 border-t border-primary-foreground/10 fr-hero-stats">
             {[
-            { value: '2,000+', label: 'Builders Registered' },
-            { value: '5+', label: 'Cities & Communities' },
-            { value: '1', label: 'Movement. Your Way.' }].
-            map((stat, i) =>
-            <div key={i} className="text-center">
+              { value: '2,000+', label: 'Builders Registered' },
+              { value: '5+',     label: 'Cities & Communities' },
+              { value: '1',      label: 'Movement. Your Way.' },
+            ].map((stat, i) => (
+              <div key={i} className="text-center">
                 <p className="font-display italic text-2xl md:text-3xl text-secondary">{stat.value}</p>
                 <p className="text-xs text-primary-foreground/50 tracking-widest uppercase mt-1">{stat.label}</p>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      {/* Scroll indicator — smooth pulse, no bounce */}
+      <div className="fr-scroll-pill flex flex-col items-center gap-2">
         <div className="w-6 h-10 rounded-full border-2 border-secondary/40 flex items-start justify-center p-2">
           <div className="w-1.5 h-3 bg-secondary/50 rounded-full animate-pulse-soft" />
         </div>
       </div>
-    </section>);
-
+    </section>
+  );
 };
 
 // ─── STATS ─────────────────────────────────────────────────────────────────

@@ -1242,4 +1242,89 @@
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
+
+  /* ===== FR HOMEPAGE HERO — CINEMATIC DIRECTIONAL ENTRANCES ===== */
+
+  @keyframes frDropIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes frSlideFromLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes frSlideFromRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes frScaleRule {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+  }
+
+  @keyframes frRiseUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes frScrollPulse {
+    0%, 100% { transform: translateX(-50%) translateY(0px); opacity: 0.6; }
+    50%       { transform: translateX(-50%) translateY(6px); opacity: 1; }
+  }
+
+  /* Ken Burns — two pan variants for alternating grid cells */
+  @keyframes kenBurns {
+    0%   { transform: scale(1.10) translate(0px, 0px); }
+    100% { transform: scale(1.02) translate(-6px, -5px); }
+  }
+
+  @keyframes kenBurnsAlt {
+    0%   { transform: scale(1.10) translate(0px, 0px); }
+    100% { transform: scale(1.02) translate(5px, -4px); }
+  }
+
+  /* Applied entrance classes */
+  .fr-hero-badge {
+    animation: frDropIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .fr-hero-headline {
+    animation: frSlideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+
+  .fr-hero-rule {
+    animation: frScaleRule 0.5s ease-out 0.55s both;
+    transform-origin: center;
+  }
+
+  .fr-hero-sub {
+    animation: frSlideFromRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+  }
+
+  .fr-hero-cta {
+    animation: frRiseUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.88s both;
+  }
+
+  .fr-hero-stats {
+    animation: frRiseUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+  }
+
+  /* Smooth scroll indicator pulse — replaces animate-bounce */
+  .fr-scroll-pill {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    animation: frScrollPulse 2s ease-in-out infinite;
+  }
+
+  /* Ken Burns per-cell classes */
+  .fr-hero-bg-img-0 { animation: kenBurns    14s ease-out forwards; animation-delay: 0s;    will-change: transform; }
+  .fr-hero-bg-img-1 { animation: kenBurnsAlt 16s ease-out forwards; animation-delay: 0.3s;  will-change: transform; }
+  .fr-hero-bg-img-2 { animation: kenBurns    12s ease-out forwards; animation-delay: 0.6s;  will-change: transform; }
+  .fr-hero-bg-img-3 { animation: kenBurnsAlt 18s ease-out forwards; animation-delay: 0.2s;  will-change: transform; }
+  .fr-hero-bg-img-4 { animation: kenBurns    15s ease-out forwards; animation-delay: 0.5s;  will-change: transform; }
+  .fr-hero-bg-img-5 { animation: kenBurnsAlt 13s ease-out forwards; animation-delay: 0.1s;  will-change: transform; }
 }
