@@ -75,7 +75,7 @@ const Sponsors = () => {
             {[
               { stat: '10,000+', label: 'Expected Participants' },
               { stat: '500K+', label: 'Social Media Reach' },
-              { stat: '30 Days', label: 'Campaign Duration' },
+              { stat: '21 Days', label: 'Campaign Duration' },
             ].map((item) => {
               const ref = useScrollAnimation();
               return (

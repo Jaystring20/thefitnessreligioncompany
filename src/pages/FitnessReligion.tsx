@@ -429,7 +429,7 @@ const FlagshipEventSection = () => {
             <h2 className="text-foreground">The 2004 M00VE Experience.</h2>
             <div className="w-16 h-0.5 bg-accent mx-auto mt-4 mb-6" />
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto text-base md:text-lg">
-              Fitness Religion's flagship event — a 30-day community challenge culminating in the F.R.E.E. (Fitness Religion Experiential Event), a massive celebration of movement and culture.
+              Fitness Religion's flagship event — a 21-day community challenge culminating in the F.R.E.E. (Fitness Religion Experiential Event), a massive celebration of movement and culture.
             </p>
           </div>
 

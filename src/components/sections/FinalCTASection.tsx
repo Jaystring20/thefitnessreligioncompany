@@ -15,7 +15,7 @@ import InlineRegistrationForm from '@/components/InlineRegistrationForm';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const perks = [
-  '30-day challenge access',
+  '21-day challenge access',
   'Digital certificate of evolution',
   'Entry to FREE event (Apr 4th)',
   'Leaderboard & community access',
