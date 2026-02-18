@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-transparent.png';
+import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.png';
 import {
   Sheet,
   SheetContent,
@@ -90,7 +90,7 @@ const Header = () => {
         <div className="flex h-16 md:h-20 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src={logoSrc} alt={logoAlt} className={isHomePage ? "h-14 md:h-20 w-auto" : "h-10 md:h-14 w-auto"} />
+            <img src={logoSrc} alt={logoAlt} className={isHomePage ? "h-16 md:h-24 w-auto" : "h-10 md:h-14 w-auto"} style={isHomePage ? { mixBlendMode: 'screen' } : undefined} />
           </Link>
 
           {/* Desktop Navigation */}
