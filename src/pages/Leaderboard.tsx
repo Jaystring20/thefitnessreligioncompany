@@ -60,7 +60,7 @@ const Leaderboard = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary" />
             </span>
-            <span className="text-secondary font-bold text-sm tracking-widest">PREVIEW MODE — LIVE DATA LAUNCHES MARCH 1, 2026</span>
+            <span className="text-secondary font-bold text-sm tracking-widest">PREVIEW MODE — LIVE DATA LAUNCHES MARCH 14, 2026</span>
           </div>
           <h1 className="headline-massive text-primary-foreground">
             WHO'S LEADING THE <span className="text-accent">M00VE</span>?

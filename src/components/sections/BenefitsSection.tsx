@@ -23,7 +23,7 @@ const BenefitsSection = () => {
   ];
 
   const requirements = [
-    'Commit to 30 days of the 2004 challenge',
+    'Commit to all 21 days of the 2004 challenge',
     'Complete your daily 2004 (steps, seconds, or reps)',
     'Post your proof with #2004M00VE',
     'Tag @fitnessreligion on Instagram/TikTok',
@@ -51,7 +51,7 @@ const BenefitsSection = () => {
             <span>Become A 2004 Ambassador</span>
           </div>
           <h2 className="mb-4 text-primary">
-            Complete 20 of 30 Days.{' '}
+            Complete All 21 Days.{' '}
             <span className="text-secondary">Become An Ambassador.</span>
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto my-6" />
