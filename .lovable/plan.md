@@ -1,143 +1,62 @@
 
-# Site Refinement Audit — Full Review
+# Update: 21-Day Challenge — Dates, Countdown & Ambassador Copy
 
-After reviewing every page and every section of the site, here are the areas that still need attention, organized by priority.
+## What's Changing
+
+The challenge duration is being shortened from 30 days to 21 days, running **March 14 → April 3, 2026**. The Ambassador goal also changes from "complete 20 of 30 days" to "complete all 21 days — maintain the streak."
 
 ---
 
-## 1. Data Consistency Issues (High Priority)
+## Files & Exact Changes
 
-There are conflicting numbers across multiple pages that need to be unified into one set of canonical figures:
+### 1. `src/components/sections/HeroSection.tsx`
+- **Countdown date**: `"2026-03-01T00:00:00"` → `"2026-03-14T00:00:00"`
+- **Stats bar**: `"30"` Day Challenge → `"21"` Day Challenge
 
-| Page / Section | What it says | Issue |
+### 2. `src/components/sections/BenefitsSection.tsx`
+- **Section heading**: `"Complete 20 of 30 Days. Become An Ambassador."` → `"Complete All 21 Days. Become An Ambassador."`
+- **Requirements list item 1**: `"Commit to 30 days of the 2004 challenge"` → `"Commit to all 21 days of the 2004 challenge"`
+
+### 3. `src/components/sections/FinalCTASection.tsx`
+- **Perks strip item**: `"30-day challenge access"` → `"21-day challenge access"`
+
+### 4. `src/components/sections/FAQSection.tsx`
+- **"What do I get for registering?" answer**: `"full 30-day challenge"` → `"full 21-day challenge"`
+- **"Is this really free?" answer**: `"The 30-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete 20+ days)."` → `"The 21-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete all 21 days)."` 
+
+### 5. `src/components/sections/PortfolioSection.tsx`
+- **Body copy**: `"At the end of the 30 days"` → `"At the end of the 21 days"`
+
+### 6. `src/components/InlineRegistrationForm.tsx`
+- **Terms label**: `"registration includes both the 30-Day Challenge"` → `"registration includes both the 21-Day Challenge"`
+
+### 7. `src/pages/Register.tsx`
+- **Perks list**: `"30-Day Challenge Access"` → `"21-Day Challenge Access"`
+- **Subtitle in InnerPageHero call**: `"Register for the 30-Day Challenge"` → `"Register for the 21-Day Challenge"`
+- **Terms label**: `"30-Day Challenge"` → `"21-Day Challenge"`
+
+### 8. `src/pages/Sponsors.tsx`
+- **Campaign duration stat**: `"30 Days"` → `"21 Days"`
+
+### 9. `src/pages/FitnessReligion.tsx`
+- **Event description**: `"a 30-day community challenge"` → `"a 21-day community challenge"`
+
+### 10. `src/pages/About.tsx`
+- **Body copy**: `"Over 30 days, participants commit"` → `"Over 21 days, participants commit"`
+
+### 11. `src/pages/Leaderboard.tsx`
+- **Preview banner**: `"LIVE DATA LAUNCHES MARCH 1, 2026"` → `"LIVE DATA LAUNCHES MARCH 14, 2026"`
+
+---
+
+## Summary of Key Date/Number Changes
+
+| Item | Before | After |
 |---|---|---|
-| Homepage (`FitnessReligion.tsx`) hero stats | "2,000+ Builders Registered" | Correct |
-| Challenge (`HeroSection.tsx`) stats bar | "10,000+ Joining" | Conflicts with above |
-| About page (`About.tsx`) key facts strip | "10,000+ Target Participants" | Challenge goal, not current count — needs a label fix |
-| About page | "100% Free Entry" + "Apr 4 Grand Finale" | Correct |
-| Sponsors page | "10,000+ Expected Participants" | Fine as aspirational target but should say "Target" not just a raw number |
-| CommunitySection | "2,000+ builders already inside" | Correct |
-| `FitnessReligion.tsx` CTA section | "10,000+ builders are waiting for you" | Should reflect current 2,000+ registered and 10,000+ target |
-| Leaderboard page | Mock data only — no "Coming Soon" signal | Visitors don't know it's placeholder data |
+| Challenge start | March 1, 2026 | March 14, 2026 |
+| Challenge end | March 30, 2026 | April 3, 2026 |
+| Challenge duration | 30 days | 21 days |
+| Ambassador threshold | Complete 20 of 30 days | Complete all 21 days (full streak) |
+| Grand Finale | April 4, 2026 | April 4, 2026 (unchanged) |
 
-**Fix:** Standardize language across the site. Current registered = 2,000+. Target = 10,000+. Challenge starts March 1 2026. Grand finale = April 4 2026.
-
----
-
-## 2. "Watch The Manifesto Video" Button — Dead Link (High Priority)
-
-In `HeroSection.tsx` (the Challenge page hero), there is a **"WATCH THE MANIFESTO VIDEO"** secondary CTA button. It has no `href`, no `onClick` handler, and no video attached. Clicking it does nothing. This is a broken call-to-action on the most important section of the site.
-
-**Fix options:**
-- Option A: Remove the button entirely until the video exists
-- Option B: Replace with a link to the About page or the community section
-- Option C: Add an "In Production" state (dimmed, tooltip: "Coming soon")
-
----
-
-## 3. About Page — Logo Still Uses `.jpg` (Medium Priority)
-
-In `About.tsx` line 4:
-```
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';
-```
-
-The rest of the site (Header, Footer, PartnersBar, FitnessReligion.tsx) all import `fitness-religion-logo.png`. The About page partner card for "Fitness Religion" is still using the `.jpg` version which has a white background and will look inconsistent — especially on the dark partner card background (`bg-primary`).
-
-**Fix:** Update the import in `About.tsx` to use `fitness-religion-logo.png` (and apply `mix-blend-mode: screen` in the `<img>` style like the header does).
-
----
-
-## 4. Inner Page Heroes — Purely Typographic, No Photos (Medium Priority)
-
-The `InnerPageHero` component used on About, Sponsors, and Contact pages is a solid dark gradient with no photography. Every other section of the site uses community photos as visual anchors. The inner page heroes feel flat and disconnected from the brand.
-
-**Fix:** Add a subtle community photo as the background of `InnerPageHero`, with a strong `bg-primary/90` overlay so the text remains fully legible. A single choice like `community-mc-jump.jpg` or `community-dancer.jpg` would provide the kinetic energy the inner pages currently lack.
-
----
-
-## 5. Footer — Fitness Religion Logo Still Has White Box (Medium Priority)
-
-The footer's `Footer.tsx` imports `fitness-religion-logo.png` and renders it, but does **not** apply `mixBlendMode: 'screen'`. On the `bg-primary` (deep charcoal) footer background, the logo will show as a white rectangle — the same bug that was just fixed in the header.
-
-**Fix:** Apply `style={{ mixBlendMode: 'screen' }}` to the footer logo `<img>` when `isHomePage` is true (same conditional as the header).
-
----
-
-## 6. PartnersBar — Fitness Religion Logo Has White Box in Scroll Strip (Medium Priority)
-
-In `PartnersBar.tsx`, the `fitnessReligionLogo` is rendered inside a `bg-primary` dark band. Like the footer, it doesn't apply `mix-blend-mode: screen`. The white background of the logo will show as a white box in the partners marquee.
-
-**Fix:** Apply `style={{ mixBlendMode: 'screen' }}` to the Fitness Religion logo specifically (it's already identified as `partner.name === 'Fitness Religion'`).
-
----
-
-## 7. Leaderboard — No "Mock Data" Disclaimer (Medium Priority)
-
-The Leaderboard page shows a full podium and rankings table using `mockParticipants` from `mockLeaderboardData.ts`. The page header says "LIVE CAMPAIGN TRACKER" with a live pulsing badge — but the data is entirely fictional. There is no signal to visitors that this is a preview/placeholder state.
-
-**Fix:** Add a small "Preview Mode" or "Launching [date]" banner below the LIVE badge so visitors understand this is a preview. Change the pulsing dot colour to amber (secondary) instead of accent green when in mock mode.
-
----
-
-## 8. Sponsors Page — "Download Brochure" Button Is a Dead Link (Lower Priority)
-
-In `Sponsors.tsx`, the "Download Brochure (PDF)" button has no `href` or `onClick`. Clicking it does nothing. The fine print below it says "Brochure coming soon — contact us for early access" but the button itself appears fully active with no disabled state.
-
-**Fix:** Either disable the button with `disabled` prop (and a tooltip "Coming soon") or change it to an "Email Us for Brochure" link pointing to the contact page.
-
----
-
-## 9. About Page — QShelter and 2004 Estate Logos Use `.jpg` With White Boxes (Lower Priority)
-
-In `About.tsx`:
-```
-import qshelterLogo from '@/assets/logos/qshelter-logo.png';      ← .png ✓
-import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo.jpg';  ← .jpg ✗
-import estatesLogo from '@/assets/logos/2004-estate-logo.jpg';    ← .jpg ✗
-```
-
-The partner cards have `bg-primary` dark backgrounds. The `.jpg` logos may render with white backgrounds.
-
-**Fix:** Swap to `.png` equivalents which exist in the assets folder: `fitness-religion-logo.png` and `2004-estate-logo.png`. The `qshelter-logo.png` is already correct.
-
----
-
-## 10. Mobile Header Height vs Logo Size (Lower Priority)
-
-After the recent logo enlargement to `h-16 md:h-24`, the header container is still `h-16 md:h-20`. On mobile, the `h-16` logo fills `h-16` header exactly — there's zero vertical padding, and the logo may clip against the header top/bottom edges.
-
-**Fix:** Increase the header height on mobile from `h-16` to `h-20` when on the homepage, so the enlarged logo has breathing room.
-
----
-
-## Summary — What to Fix and In What Order
-
-```text
-Priority 1 — Data & Broken Buttons (Credibility Damage)
-  ├─ Fix "Watch Manifesto Video" dead button (HeroSection.tsx)
-  ├─ Fix "Download Brochure" dead button (Sponsors.tsx)
-  └─ Standardize participant numbers site-wide
-
-Priority 2 — Logo Rendering (Visual Consistency)
-  ├─ Footer: add mix-blend-mode: screen to FR logo
-  ├─ PartnersBar: add mix-blend-mode: screen to FR logo
-  ├─ About.tsx: switch from fitness-religion-logo.jpg → .png
-  └─ About.tsx: switch from 2004-estate-logo.jpg → .png
-
-Priority 3 — UX Polish
-  ├─ InnerPageHero: add community photo background
-  ├─ Leaderboard: add "Preview / Coming Soon" mode indicator
-  └─ Header: increase mobile height for larger logo
-```
-
-**Files to modify:**
-- `src/components/sections/HeroSection.tsx` — dead video button
-- `src/pages/Sponsors.tsx` — dead brochure button
-- `src/pages/FitnessReligion.tsx` — participant number consistency in CTA section
-- `src/components/Footer.tsx` — mix-blend-mode on FR logo
-- `src/components/PartnersBar.tsx` — mix-blend-mode on FR logo
-- `src/pages/About.tsx` — logo file references + mix-blend-mode
-- `src/components/sections/InnerPageHero.tsx` — add photo background
-- `src/pages/Leaderboard.tsx` — preview mode indicator
-- `src/components/Header.tsx` — mobile header height adjustment
+The April 4th grand finale date and the `FinalCTASection` countdown to April 4th remain untouched — the event day is the same, just the challenge window shifts.
