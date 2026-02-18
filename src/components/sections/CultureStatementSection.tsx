@@ -15,10 +15,10 @@ const CultureStatementSection = () => {
           src={cultureOfFitnessImg}
           alt="Fitness Religion community — culture of fitness"
           className="w-full h-full object-cover"
-          style={{ objectPosition: 'center 25%' }}
+          style={{ objectPosition: 'center top' }}
         />
-        {/* Dark overlay — 55% opacity keeps real faces visible */}
-        <div className="absolute inset-0 bg-primary/55" />
+        {/* Dark overlay — 75% opacity hides baked-in photo text while keeping faces visible */}
+        <div className="absolute inset-0 bg-primary/85" />
         {/* Subtle side vignette for focus */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/40 via-transparent to-primary/40" />
       </div>
