@@ -235,110 +235,39 @@ const AboutFitnessReligion = () => {
           {/* Two-column grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
-            {/* LEFT — Reel showcase panel */}
-            <div className="flex flex-col gap-4">
-              {/* Reel showcase: phone frame + decorative sidebar on desktop */}
-              <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-4 items-start">
+            {/* LEFT — Reel + one community photo, side by side on desktop */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
 
-                {/* Phone frame + reel */}
-                <div className="flex flex-col items-center lg:items-start gap-3">
-                  <p className="text-xs font-bold tracking-[0.3em] text-secondary/60 uppercase self-start">Featured Reel</p>
-                  {/* Phone mockup frame */}
-                  <div
-                    className="relative rounded-[2rem] overflow-hidden border-2 border-secondary/30 bg-black group transition-all duration-300"
-                    style={{
-                      width: '220px',
-                      boxShadow: '0 8px 40px -8px hsl(var(--secondary) / 0.25), 0 0 0 1px hsl(var(--secondary) / 0.08)',
-                    }}
-                  >
-                    {/* Phone notch bar */}
-                    <div className="flex items-center justify-center py-2 bg-black/80">
-                      <div className="w-16 h-1 rounded-full bg-white/10" />
-                    </div>
-                    {/* Clipped iframe */}
-                    <div className="overflow-hidden" style={{ height: '380px' }}>
-                      <div style={{ marginTop: '-55px', marginBottom: '-75px' }}>
-                        <iframe
-                          src="https://www.instagram.com/reel/DSabSObjMql/embed/"
-                          allowFullScreen
-                          scrolling="no"
-                          style={{
-                            width: '220px',
-                            height: '510px',
-                            border: 'none',
-                            display: 'block',
-                          }}
-                          title="Coach Graham — Featured Reel"
-                        />
-                      </div>
-                    </div>
-                    {/* Phone bottom bar */}
-                    <div className="flex items-center justify-center py-2 bg-black/80">
-                      <div className="w-24 h-1 rounded-full bg-white/10" />
-                    </div>
-                    {/* Neon glow on hover */}
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-[2rem]"
-                      style={{ boxShadow: 'inset 0 0 0 2px hsl(var(--secondary) / 0.4)' }}
+              {/* Reel — chrome hidden via clipping, no phone frame */}
+              <div className="flex flex-col gap-2">
+                <p className="text-xs font-bold tracking-[0.3em] text-secondary/60 uppercase">Featured Reel</p>
+                <div className="rounded-2xl overflow-hidden bg-black flex-1" style={{ minHeight: '400px' }}>
+                  <div style={{ marginTop: '-60px', marginBottom: '-80px' }}>
+                    <iframe
+                      src="https://www.instagram.com/reel/DSabSObjMql/embed/"
+                      allowFullScreen
+                      scrolling="no"
+                      style={{
+                        width: '100%',
+                        height: '560px',
+                        border: 'none',
+                        display: 'block',
+                      }}
+                      title="Coach Graham — Featured Reel"
                     />
                   </div>
                 </div>
-
-                {/* Decorative sidebar — shown beside reel on desktop, below on mobile */}
-                <div className="flex flex-col gap-4 justify-between h-full">
-                  {/* Instagram account pill */}
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                      style={{ background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}
-                    >
-                      <HugeiconsIcon icon={InstagramIcon} size={14} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="text-primary-foreground text-xs font-bold leading-none">Fitness Religion</p>
-                      <p className="text-secondary/70 text-[10px] tracking-wide">@fitnessreligionng</p>
-                    </div>
-                  </div>
-
-                  {/* Pull-quote */}
-                  <div className="py-3 border-l-2 border-secondary/50 pl-3">
-                    <p className="font-display text-primary-foreground text-lg not-italic font-black leading-tight tracking-tight">
-                      "Movement is our culture."
-                    </p>
-                    <p className="text-secondary/60 text-[10px] tracking-widest uppercase mt-1">— Coach Graham</p>
-                  </div>
-
-                  {/* 2×2 community photo collage */}
-                  <div className="grid grid-cols-2 gap-1.5 flex-1">
-                    {[
-                      '/src/assets/community/community-smile.jpg',
-                      '/src/assets/community/community-leap.jpg',
-                      '/src/assets/community/community-mc-jump.jpg',
-                      '/src/assets/community/community-crew.jpg',
-                    ].map((src, i) => (
-                      <div key={i} className="aspect-square rounded-lg overflow-hidden border border-secondary/10">
-                        <img
-                          src={src}
-                          alt={`Community moment ${i + 1}`}
-                          className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-200"
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Stats strip */}
-                  <div className="flex flex-col gap-1 pt-1">
-                    <div className="flex items-center gap-1.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-secondary" />
-                      <p className="text-primary-foreground/60 text-[10px] tracking-wide uppercase font-bold">Community First</p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-accent" />
-                      <p className="text-primary-foreground/60 text-[10px] tracking-wide uppercase font-bold">Lagos-Born · Nigeria-Rooted</p>
-                    </div>
-                  </div>
-                </div>
               </div>
+
+              {/* One community photo */}
+              <div className="rounded-2xl overflow-hidden" style={{ minHeight: '400px' }}>
+                <img
+                  src="/src/assets/community/community-mc-jump.jpg"
+                  alt="Fitness Religion community in action"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
             </div>
 
             {/* RIGHT — Bio */}
