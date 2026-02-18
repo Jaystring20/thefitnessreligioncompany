@@ -26,7 +26,7 @@ const partners = [
 
 const PartnersBar = () => {
   return (
-    <div className="w-full bg-primary py-6">
+    <div id="partners-bar" className="w-full bg-primary py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-xs uppercase tracking-[0.3em] text-primary-foreground/60 font-medium text-center mb-6">
           Our Partners &amp; Sponsors
