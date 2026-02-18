@@ -119,9 +119,9 @@ const HeroSection = () => {
           {/* Stats strip */}
           <div className="flex flex-wrap justify-center gap-8 mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in animate-stagger-5">
             {[
-              { value: '10K+', label: 'Participants' },
-              { value: '30', label: 'Day Challenge' },
-              { value: '100%', label: 'Free Entry' },
+              { value: '2,000+', label: 'Builders Registered' },
+              { value: '5+', label: 'Cities & Communities' },
+              { value: '1', label: 'Movement. Your Way.' },
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <p className="font-display italic text-2xl md:text-3xl text-secondary">{stat.value}</p>
