@@ -1,39 +1,89 @@
 
-# Fix: FinalCTASection — Softer Background Overlay Balance
+# Integrate "Culture of Fitness" Photo — Two Touchpoints
 
-## The Problem
+## What the Image Is
 
-The current background setup in `FinalCTASection.tsx` has two issues causing the high-contrast clash:
+A real Fitness Religion event photo showing participants in motion (group dance/exercise in the street), branded with "We are building a CULTURE OF FITNESS." and #2004MOOVE. This is authentic community documentation — the strongest kind of social proof.
 
-1. **Overlay is too opaque**: `bg-primary/88` means the deep charcoal layer is at 88% opacity — nearly fully blocking the community photo. This creates a stark, flat dark surface that fights with the foreground text instead of complementing it.
+## Where It Goes
 
-2. **Radial glow accents**: The two radial gradients (neon green at top, gold at bottom) add additional contrast layers on top of the already heavy overlay, creating a busy, high-tension background.
+Two placements, one asset:
 
-## The Fix
+### Placement 1 — Full-Bleed "Culture Statement" Break Section (Challenge page, between SolutionSection and ActivitiesSection)
 
-Reduce the overlay from `bg-primary/88` → `bg-primary/75`, letting the community photo breathe through subtly. This creates a **cinematic depth** — the photo provides atmospheric texture, while the overlay still keeps all text fully legible.
+A cinematic interlude panel — full viewport width, ~60–70vh tall — with the photo as background and an overlay that lets the real people show through. The section renders the "CULTURE OF FITNESS" headline in the site's own display font (not relying on the text baked into the photo) so it's crisp and on-brand. This acts as a momentum-building visual break between the "why" (SolutionSection) and the "what" (ActivitiesSection).
 
-Also soften the radial accents slightly so they blend more gently:
-- Top green glow: `0.05` opacity → `0.04`
-- Bottom gold glow: `0.07` opacity → `0.05`
+```text
+[SolutionSection]
+        ↓
+[CultureStatement — full-bleed photo, 65vh]   ← NEW
+        ↓
+[ActivitiesSection]
+```
 
-## Also Fixed
+The panel will have:
+- The uploaded photo as full-bleed background with `object-center` crop showing the lead dancer
+- Overlay: `bg-primary/55` — enough to read, enough to see real faces
+- Top line: "We are building a" (small, secondary color, italic)
+- Main headline: "CULTURE OF FITNESS." (massive, display font, secondary/gold color)
+- Bottom: `#2004MOOVE` in small caps tracking (accent green)
+- A thin horizontal rule above and below the section for separation
 
-The selected element's text shows **"30-Day Challenge"** still appearing in the `InlineRegistrationForm` terms checkbox label. Even though `InlineRegistrationForm.tsx` was updated in the last pass, the form rendered in this section is still showing the old text — this will be corrected as part of this fix.
+### Placement 2 — Community Gallery Tile
 
-## File to Modify
+The photo is also added to both `row1` and `row2` arrays in the new `CommunitySection` infinite scroll gallery (the gallery plan was approved in the previous conversation). It becomes one of the scrolling tiles with caption: "Culture of Fitness."
 
-- **`src/components/sections/FinalCTASection.tsx`** — line 94:
-  - `bg-primary/88` → `bg-primary/75`
-  - Soften the two radial gradient opacities
+---
+
+## Files to Modify
+
+### New: `src/assets/community/culture-of-fitness.jpg`
+Copy from user-uploads to the community assets folder.
+
+### New: `src/components/sections/CultureStatementSection.tsx`
+A new section component:
+- Full-bleed photo background using the uploaded image
+- `bg-primary/55` overlay (keeps faces visible — cinematic not flat)
+- Top accent line: `via-secondary/30` horizontal rule
+- Headline structure matching the site's `font-display italic` style:
+  - Small: `"We are building a"` — `text-secondary italic text-xl md:text-2xl`
+  - Large: `"CULTURE OF FITNESS."` — display heading, `text-secondary`, clamp-scaled, bold italic
+- Hashtag: `#2004MOOVE` — `text-accent text-xs tracking-[0.4em] uppercase font-bold`
+- Edge-to-edge — no `section-container` wrapper constraining the photo
+- Uses `useScrollAnimation` for the text fade-in
+
+### Modified: `src/pages/Challenge.tsx`
+Import and insert `<CultureStatementSection />` between `<SolutionSection />` and `<ActivitiesSection />`.
+
+### Modified: `src/components/sections/CommunitySection.tsx`
+(As part of the already-approved gallery conversion)
+- Import `cultureOfFitnessImg` from `@/assets/community/culture-of-fitness.jpg`
+- Add as a tile in both `row1` and `row2` with caption `"Culture of Fitness"`
+
+---
+
+## Technical Notes
+
+- The photo is portrait format (9:16 social media ratio). When used as a landscape background at 65vh, `objectPosition: 'center 25%'` keeps the lead dancer's face and upper body visible through the overlay.
+- The section has no padding-container — the image bleeds edge to edge. Only the text block is centered.
+- On mobile, height drops to `50vh` minimum, text scales down via clamp.
+- `mix-blend-mode` is NOT needed here since we're using a dark overlay, not a white-background logo issue.
+
+---
 
 ## Visual Result
 
 ```text
-Before: Near-black wall (88% charcoal) fighting the text
-After:  Deep atmospheric charcoal (75%) with the community photo 
-        visible as a soft cinematic texture underneath — text 
-        remains fully legible, background feels alive not flat
+┌─────────────────────────────────────────────┐
+│  [real people dancing — visible through 55% │
+│   dark overlay — faces showing]              │
+│                                              │
+│    We are building a                         │
+│    CULTURE OF                                │
+│    FITNESS.                                  │
+│                                              │
+│    #2004MOOVE                                │
+└─────────────────────────────────────────────┘
 ```
 
-The 13% reduction in overlay opacity is enough to reveal the photo's movement and energy without compromising any text contrast ratios.
+The section works as a visual breath between dense copy sections — no form, no CTA, just pure brand conviction backed by real people.
