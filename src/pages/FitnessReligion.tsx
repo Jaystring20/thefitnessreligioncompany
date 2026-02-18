@@ -64,9 +64,11 @@ const HeroSection = () => {
         ))}
       </div>
 
-      {/* Cinematic overlay — reduced so photos are visible in center */}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/92 via-primary/72 to-primary/95 pointer-events-none" />
-      {/* Vignette edges — keep corners dark, center breathes */}
+      {/* Layer 1 — Radial: heaviest at centre where text lives, lighter at outer photo edges */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,_hsl(220_15%_8%/0.88)_0%,_hsl(220_15%_8%/0.70)_100%)] pointer-events-none" />
+      {/* Layer 2 — Vertical: seal top (nav) and bottom (stats) fully */}
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-transparent to-primary/95 pointer-events-none" />
+      {/* Layer 3 — Corner vignette: keep existing */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(220_15%_8%/0.55)_100%)] pointer-events-none" />
       {/* Diagonal accent */}
       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-secondary/5 pointer-events-none" />
