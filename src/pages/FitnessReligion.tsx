@@ -431,8 +431,8 @@ const FlagshipEventSection = () => {
               { src: communityCrewImg, caption: 'The crew.' },
               { src: communityConnectImg, caption: 'The connection.' },
             ].map((photo, i) => (
-              <div key={i} className="relative rounded-xl overflow-hidden h-44 group border border-secondary/10 hover:border-secondary/35 transition-colors duration-300">
-                <img src={photo.src} alt={photo.caption} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+              <div key={i} className="relative rounded-xl overflow-hidden h-64 group border border-secondary/10 hover:border-secondary/35 transition-colors duration-300">
+                <img src={photo.src} alt={photo.caption} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" style={{ objectPosition: 'center 30%' }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
                 <div className="absolute bottom-3 left-4">
                   <p className="text-primary-foreground/80 text-xs font-bold tracking-wide uppercase">{photo.caption}</p>
