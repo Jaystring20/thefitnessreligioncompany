@@ -1,4 +1,5 @@
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import communityLeapImg from '@/assets/community/community-leap.jpg';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowRight02Icon, FlashIcon, UserGroupIcon, Calendar01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
@@ -173,9 +174,10 @@ const HeroSection = () => {
               ))}
 
               <img 
-                alt="Athlete in motion" 
+                alt="Community member leaping with fist raised in triumph" 
                 className="relative z-10 w-full max-w-xs md:max-w-sm lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image" 
-                src="/lovable-uploads/258a8174-25d3-4db3-bcd6-318b4c9a54bb.jpg" 
+                src={communityLeapImg}
+                style={{ objectPosition: 'center top' }}
               />
             </div>
           </div>

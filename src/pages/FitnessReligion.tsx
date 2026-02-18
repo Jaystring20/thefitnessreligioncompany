@@ -16,6 +16,7 @@ import communityKickDuoImg from '@/assets/community/community-kick-duo.jpg';
 import communitySmileImg from '@/assets/community/community-smile.jpg';
 import communityCrewImg from '@/assets/community/community-crew.jpg';
 import communityConnectImg from '@/assets/community/community-connect.jpg';
+import communityDancerImg from '@/assets/community/community-dancer.jpg';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   FlashIcon,
@@ -37,11 +38,18 @@ import {
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20 w-full">
-      {/* Full-bleed background grid of activity images */}
+      {/* Full-bleed background grid of activity images — all real community photos */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 pointer-events-none">
-        {[sprintImg, kettlebellImg, communityMcKickImg, communityMagentaImg, communityMcJumpImg, parkourImg].map((src, i) => (
+        {[
+          { src: communityConnectImg, pos: 'center 30%' },
+          { src: communityDancerImg,  pos: 'center 20%' },
+          { src: communityMcKickImg,  pos: 'center top' },
+          { src: communityMagentaImg, pos: 'center center' },
+          { src: communityMcJumpImg,  pos: 'center center' },
+          { src: communityCrewImg,    pos: 'center 25%' },
+        ].map(({ src, pos }, i) => (
           <div key={i} className="overflow-hidden">
-            <img src={src} alt="" className="w-full h-full object-cover object-center scale-110 transition-transform duration-[8000ms] hover:scale-100" />
+            <img src={src} alt="" className="w-full h-full object-cover scale-110 transition-transform duration-[8000ms] hover:scale-100" style={{ objectPosition: pos }} />
           </div>
         ))}
       </div>
