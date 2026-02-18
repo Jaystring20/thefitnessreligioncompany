@@ -1,84 +1,73 @@
 
-# Hide Instagram UI Chrome — Show Video Only
+# Enrich the Featured Reel Section — Desktop Layout Upgrade
 
-## The Core Problem
+## The Problem
 
-Instagram's `embed.js` blockquote renders an **cross-origin iframe**. CSS cannot target elements *inside* a cross-origin iframe — so we cannot directly hide the header, footer, or like/comment/share buttons through CSS selectors.
+Currently on desktop, the Founding Partner left column stacks two elements vertically:
+1. A large "GOL" initials placeholder (aspect-ratio 4/5)
+2. The Instagram Reel iframe below it
 
-## The Solution — Direct Iframe + CSS Clipping
+The reel sits alone at the bottom with lots of empty space around it and no visual context — it looks bare and unfinished.
 
-Instagram provides an undocumented but widely-used direct iframe embed URL:
+## The Solution — Phone Mockup Frame + Decorative Surround
 
-```
-https://www.instagram.com/reel/DSabSObjMql/embed/
-```
+We redesign the left column to make the reel the **visual centrepiece**, surrounded by decorative content that gives it context and energy. The approach:
 
-When loaded as a raw `<iframe>`, this gives us a self-contained player we can clip precisely using a **wrapper div with `overflow: hidden`** and **negative margins** on the iframe itself to push the UI chrome out of the visible area.
+### Layout Restructure
 
-### How the clipping works
-
-The Instagram Reel iframe renders approximately:
+On **desktop (lg+)**, instead of vertical stacking, the left column becomes a single rich "reel showcase" panel:
 
 ```text
-┌─────────────────────────┐  ← top ~60px: profile header (name, avatar, follow)
-│  @fitnessreligionng  ⋯  │
-├─────────────────────────┤
-│                         │
-│   VIDEO CONTENT AREA    │  ← this is what we want to show
-│                         │
-├─────────────────────────┤  ← bottom ~80px: caption + like/comment/share + "View on IG"
-│  ❤️  💬  ↗   View on IG │
-└─────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│  ┌──────────┐   Fitness Religion ·  @fitnessreligionng   │
+│  │          │                                            │
+│  │  REEL    │   ❝ Movement is our                        │
+│  │  VIDEO   │     culture. ❞                             │
+│  │          │                                            │
+│  │          │   [community photo collage]                │
+│  └──────────┘                                            │
+│   Featured Reel                                          │
+└─────────────────────────────────────────────────────────┘
 ```
 
-We wrap the iframe in a `div` with `overflow: hidden`, then use `margin-top: -60px` and `margin-bottom: -80px` (with complementary negative height adjustment) to clip those regions out of view. The wrapper's `height` is set to exactly the cropped video area height.
+Specifically:
+- The iframe is wrapped in a styled **phone/portrait-frame** div (rounded corners, subtle border/shadow, neon glow on hover — matching the site's depth-card style)
+- On desktop, a **second mini-column** sits to the right of the reel frame inside the left grid column, containing:
+  - An Instagram-style account pill (@fitnessreligionng + gradient avatar)
+  - A short bold pull-quote in the site's display font
+  - A 2×2 photo collage using existing community images (`community-smile.jpg`, `community-leap.jpg`, `community-mc-jump.jpg`, `community-crew.jpg`)
+  - A small stats strip (e.g. "10K+ followers · Community first")
 
-### Aspect ratio
+On **mobile**, the collage and pull-quote stack below the reel naturally.
 
-Instagram Reels are 9:16 portrait video. The iframe renders at ~400px wide × ~711px tall (default). We use `aspect-ratio` CSS to maintain proportions responsively.
+### The GOL Placeholder
+
+The GOL initials box is **kept** but made more compact — it moves to the right column bio section as a small circular avatar badge (60px) above Coach Graham's name. This cleans up the left column and stops the placeholder from overwhelming the layout.
 
 ## What Changes
 
 **File:** `src/pages/AboutFitnessReligion.tsx`
 
-The `<blockquote className="instagram-media">` block and its surrounding container (lines 280–321) are **replaced** with a direct `<iframe>` wrapped in a clipping container:
+### Specific Changes
 
-```tsx
-{/* Instagram Reel embed — video only, chrome clipped */}
-<div className="w-full max-w-sm mx-auto lg:mx-0 overflow-hidden rounded-2xl"
-  style={{ height: 'calc(100% - 140px)' }}>  {/* clip top+bottom chrome */}
-  <div style={{ marginTop: '-60px', marginBottom: '-80px' }}>
-    <iframe
-      src="https://www.instagram.com/reel/DSabSObjMql/embed/"
-      allowFullScreen
-      scrolling="no"
-      style={{
-        width: '100%',
-        height: '560px',   /* enough height to fill after crop */
-        border: 'none',
-        display: 'block',
-      }}
-      title="Coach Graham — Featured Reel"
-    />
-  </div>
-</div>
-```
+1. **Left column (`lines 239–280`)** — Replace the stacked `flex flex-col` layout:
+   - Remove the standalone large GOL placeholder block (lines 241–255)
+   - Wrap the iframe in a phone-frame styled container with a branded top bar (Instagram gradient strip + handle text)
+   - Add a side-decorative panel on `lg:` breakpoints: pull-quote, 2×2 photo grid from community assets, and account pill
+   - The overall container becomes `grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-4 items-start`
 
-The exact pixel values (60px top, 80px bottom) may need fine-tuning in the live preview — but these are the standard values that hide the Instagram profile header row and the action bar + "View on Instagram" footer reliably.
+2. **Right column bio section (`lines 282–341`)** — Add a compact GOL initials avatar circle (48px) above the name heading so the founder still has a visual anchor.
 
-## The `useEffect` Script Loader
+3. **No new imports needed** — all community photos are already accessible via relative paths (`src/assets/community/...`) and the existing icon imports cover the Instagram icon.
 
-Since we're no longer using the `<blockquote>` + `embed.js` approach, the `useEffect` that injects the Instagram `embed.js` script is **no longer needed**. It will be removed to keep the page clean and avoid an unnecessary external script load.
+## Visual Result
+
+- Desktop: The reel sits in a sleek phone-frame on the left, with a branded sidebar of photo tiles + a pull-quote giving it editorial weight
+- Mobile: Stacks cleanly — reel frame full-width, then the photo collage below it
+- The GOL placeholder is repurposed as a small stylised avatar badge rather than a dominant 4:5 block
 
 ## Files to Modify
 
 | File | Change |
 |---|---|
-| `src/pages/AboutFitnessReligion.tsx` | Replace blockquote embed with direct iframe + clipping wrapper; remove `embed.js` useEffect |
-
-## Important Notes
-
-- The direct `/embed/` URL is used by Instagram themselves (it's the URL inside the iframe that `embed.js` generates) — it is stable and does not require any API key
-- The clip amounts (top/bottom offsets) are approximate; exact values depend on Instagram's current render. If the header or footer is still partially visible after deploying, we can adjust the margin values by 5–10px
-- The iframe will respect the user's Instagram session — if they are logged in to Instagram, the video plays directly; if not, Instagram shows a "Watch on Instagram" overlay on some Reels (this is an Instagram restriction, not something we can bypass)
-- The `declare global { interface Window { instgrm? } }` block at the top of the file is also removed since it's no longer needed
+| `src/pages/AboutFitnessReligion.tsx` | Redesign Founding Partner left column; add phone frame + community photo collage surround; reposition GOL avatar |
