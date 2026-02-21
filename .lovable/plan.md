@@ -1,19 +1,42 @@
 
-# Fix Fitness & Lifestyle Card Image
+
+# Add Meta Pixel and Google Tag Manager Integration
 
 ## What's Changing
 
-Replace the current `communityDancerImg` (community-dancer.jpg) on the Fitness & Lifestyle card with `communityCrewImg` (community-crew.jpg) -- a group/crew shot that shows faces clearly. The image position will be set to `object-top` so the upper portion with faces is prioritized in the crop.
+Adding tracking scripts to the site for ad retargeting and analytics:
+1. **Meta Pixel** -- adding now (you have the ID ready)
+2. **Google Tag Manager** -- placeholder ready, will activate once you have your GTM container ID
+
+## How It Works
+
+Both Meta Pixel and GTM are client-side tracking scripts that go into the HTML head of your site. They fire on every page load and track user behavior for retargeting ads and measuring conversions.
 
 ## Implementation
 
-**File:** `src/pages/FitnessReligion.tsx`
+### Step 1: Meta Pixel
 
-1. Change the `img` property on the Fitness & Lifestyle theme from `communityDancerImg` to `communityCrewImg` (already imported on line 18)
-2. Change `imgPosition` from `'object-center'` to `'object-top'` so faces in the upper portion of the photo are visible
+Add the standard Meta Pixel base code to `index.html` inside the `<head>` tag. This includes:
+- The Facebook SDK initialization script
+- The `fbq('init', 'YOUR_PIXEL_ID')` call
+- The `fbq('track', 'PageView')` default event
+- A `<noscript>` fallback image tag in the `<body>`
+
+You'll need to provide your Pixel ID so I can insert it into the code.
+
+### Step 2: Google Tag Manager (when ready)
+
+When you have your GTM container ID (format: `GTM-XXXXXXX`), we'll add:
+- The GTM script tag in `<head>`
+- The GTM `<noscript>` iframe fallback in `<body>`
 
 ## Files Changed
 
 | File | Change |
 |---|---|
-| `src/pages/FitnessReligion.tsx` | Swap Lifestyle card image to `communityCrewImg` with `object-top` positioning |
+| `index.html` | Add Meta Pixel script in head + noscript in body; prepare for GTM later |
+
+## Next Step
+
+After you approve this plan, I'll need your **Meta Pixel ID** (a number like `1234567890`) to insert into the tracking code.
+
