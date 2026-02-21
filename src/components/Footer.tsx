@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { Instagram, Facebook } from 'lucide-react';
 import PartnersBar from './PartnersBar';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-new.png';
@@ -89,6 +90,19 @@ const Footer = () => {
                   <p className="text-sm text-primary-foreground/40">
                     Novare Lekki Mall, Lagos, Nigeria
                   </p>
+                  <div className="flex gap-4 justify-center md:justify-start mt-3">
+                    <a href="https://www.instagram.com/fitnessreligionng?igsh=dzZreW0zN2U4cW92&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-accent transition-colors">
+                      <Instagram size={20} />
+                    </a>
+                    <a href="https://web.facebook.com/profile.php?id=61588534437957" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-accent transition-colors">
+                      <Facebook size={20} />
+                    </a>
+                    <a href="https://www.tiktok.com/@fitnessreligionng?_r=1&_t=ZS-946uSfK2a1p" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-accent transition-colors">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
