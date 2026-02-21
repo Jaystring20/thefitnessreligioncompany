@@ -100,7 +100,7 @@ const TestimonialsSection = () => {
             { end: 47, suffix: '', label: 'Longest Streak' },
           ].map((s, i) => (
             <div key={i} className="text-center py-6 border border-secondary/10 rounded-2xl bg-primary/30 hover:border-secondary/25 transition-all duration-300 cursor-default group">
-              <div className="font-display text-4xl md:text-5xl text-secondary italic group-hover:scale-105 transition-transform duration-300">
+              <div className="font-display text-4xl md:text-5xl text-accent dark:text-secondary italic group-hover:scale-105 transition-transform duration-300">
                 <StatCounter end={s.end} suffix={s.suffix} />
               </div>
               <p className="text-muted-foreground mt-2 text-xs tracking-wider uppercase">{s.label}</p>
