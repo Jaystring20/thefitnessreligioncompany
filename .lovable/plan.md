@@ -1,83 +1,85 @@
 
-# Hero Overlay — Text-First Legibility Fix
 
-## What the Screenshot Shows
+# Brand Overhaul: Neon Green to Energetic Orange + New Logo
 
-The current overlay is `from-primary/92 via-primary/72 to-primary/95` — a top-to-bottom gradient. This creates a problem because:
+## What's Changing
 
-- The **left and right columns** of the photo grid are almost fully visible (busy, distracting)
-- The **centre column** has the least overlay, placing the quote text and CTA buttons directly on top of high-contrast photos (MC jumping, magenta outfit lady)
-- Text legibility is compromised in the middle of the page, which is where all the important content lives
-
-The user is right: the overlay must stay. The photos can be present but they need to be atmospheric, not distracting.
+Based on the Fitness Religion Brand Guide and Color Comparison documents, this overhaul replaces the Neon Green (#00FF00) accent color with Energetic Orange (#FF5E00) across the entire design system, and swaps in the new orange-accented logo.
 
 ---
 
-## The Fix: Layered Smart Overlay Strategy
+## 1. New Logo
 
-Instead of a single top-to-bottom gradient, use **three stacked overlay layers**:
+Copy the uploaded `Fitness_Religion_Logo.png` to `src/assets/logos/fitness-religion-logo-new.png` (overwriting the old one). This logo is already used in the Header and Footer via that import path, so no import changes are needed in those files.
 
-**Layer 1 — Centre-weighted solid overlay (strongest protection where text lives)**
-Replace the current single gradient with a radial gradient that is darkest in the centre (where the text is) and slightly lighter at the extreme left/right edges:
-```
-bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,_hsl(220_15%_8%/0.88)_0%,_hsl(220_15%_8%/0.72)_100%)]
-```
-This means:
-- Dead centre (headline, quote, CTAs, stats) = 88% dark overlay → text is always crisp
-- Outer edges = 72% dark overlay → photos show at about 28% intensity → atmospheric, not raw
+Also copy to `src/assets/logos/fitness-religion-logo-transparent.png` (used in PartnersBar, FitnessReligion.tsx, and About.tsx).
 
-**Layer 2 — Vertical gradient (top and bottom protection)**
-Keep a vertical `from-primary/95 via-transparent to-primary/95` to ensure the very top (where nav lives) and very bottom (where stats live) are fully protected.
-
-**Layer 3 — Vignette (keep existing)**
-The existing `radial-gradient(ellipse at center, transparent 30%, hsl(220 15% 8% / 0.55) 100%)` already darkens the four corners. Keep this unchanged.
+**Files affected:** 0 code files — just asset replacement.
 
 ---
 
-## Result
+## 2. CSS Variables — The Core Color Swap
 
-| Zone | Before | After |
+In `src/index.css`, change the accent color from Neon Green to Energetic Orange:
+
+| Variable | Current (Neon Green) | New (Energetic Orange) |
 |---|---|---|
-| Top strip (badge area) | 92% dark | 95% dark via vertical gradient ✓ |
-| Headline "Fitness Is A Way Of Life" | 72% dark (centre via) | 88% dark via radial ✓ |
-| Quote + CTA buttons | 72% dark, photos bleeding through | 88% dark → fully readable ✓ |
-| Stats strip | Transitioning to 95% | 95% via bottom vertical gradient ✓ |
-| Left/right outer columns | Only vignette | 72% from radial → photos show softly ✓ |
+| `--accent` (light) | `120 100% 50%` | `22 100% 50%` |
+| `--accent` (dark) | `120 100% 50%` | `22 100% 50%` |
+| `--ring` (light) | `120 100% 50%` | `22 100% 50%` |
+| `--ring` (dark) | `120 100% 50%` | `22 100% 50%` |
+| `--gradient-accent` | `hsl(120 100% 50%) → hsl(120 90% 40%)` | `hsl(22 100% 50%) → hsl(22 90% 40%)` |
+
+Update the design system comment from "Neon Green (Voltage)" to "Energetic Orange (Action)".
 
 ---
 
-## Files Changed
+## 3. Hardcoded HSL References in index.css
 
-**`src/pages/FitnessReligion.tsx`** — lines 67-72, the overlay div block:
+Every hardcoded `hsl(120 100% 50%)` in index.css needs to become `hsl(22 100% 50%)`. There are approximately 20 instances across:
 
-Replace:
-```jsx
-{/* Cinematic overlay — reduced so photos are visible in center */}
-<div className="absolute inset-0 bg-gradient-to-b from-primary/92 via-primary/72 to-primary/95 pointer-events-none" />
-{/* Vignette edges — keep corners dark, center breathes */}
-<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(220_15%_8%/0.55)_100%)] pointer-events-none" />
-```
+- `.btn-hero` box-shadow (lines 183, 189)
+- Bouncing ball gradient (line 745-749)
+- `.hover-glow` box-shadow (line 964)
+- `.geo-accent-green` border (line 980)
+- `.countdown-unit:hover` border (line 1015)
+- Partner value color (line 1044)
+- `.text-neon` color (line 1131)
+- `.bg-neon` background (line 1135)
+- `.gradient-neon-cta` gradient (lines 1158-1159)
+- Energy orb gradient (lines 1191, 1209)
 
-With:
-```jsx
-{/* Layer 1 — Radial: heaviest at centre where text lives, lighter at outer photo edges */}
-<div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,_hsl(220_15%_8%/0.88)_0%,_hsl(220_15%_8%/0.70)_100%)] pointer-events-none" />
-{/* Layer 2 — Vertical: seal top (nav) and bottom (stats) fully */}
-<div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-transparent to-primary/95 pointer-events-none" />
-{/* Layer 3 — Corner vignette: keep existing */}
-<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_hsl(220_15%_8%/0.55)_100%)] pointer-events-none" />
-```
-
-No changes to `src/index.css`. No changes to any other file.
+All `hsl(120 ...)` values become `hsl(22 ...)` with matching lightness/saturation adjustments:
+- `120 100% 50%` → `22 100% 50%`
+- `120 100% 70%` → `22 100% 70%`
+- `120 90% 40%` → `22 90% 40%`
+- `120 80% 35%` → `22 80% 35%`
+- `120 90% 42%` → `22 90% 42%`
 
 ---
 
-## Why This Works
+## 4. No Component File Changes Needed
 
-The three-layer approach is the industry standard for hero overlays on photography-heavy sites (Netflix, Equinox, Peloton all do this):
+Because the component files (HeroSection, HowItWorksSection, ActivitiesSection, Footer, etc.) all reference `text-accent`, `bg-accent`, `border-accent` via Tailwind — which reads from the CSS variable — they will automatically pick up the orange color. No TSX files need color changes.
 
-1. **Radial layer** — protects the centre text zone most aggressively (88%), lets the photo edges breathe (70%)
-2. **Vertical gradient** — anchors the top and bottom of the page so nav and stats are never on raw photos
-3. **Corner vignette** — existing, ensures the four corners don't draw attention away from centre content
+---
 
-The photos will be visible as a mood/atmosphere layer at the edges, exactly like a professional athletic brand, while every piece of text remains crisp and readable.
+## Summary of Files Changed
+
+| File | Change |
+|---|---|
+| `src/assets/logos/fitness-religion-logo-new.png` | Replace with uploaded orange logo |
+| `src/assets/logos/fitness-religion-logo-transparent.png` | Replace with uploaded orange logo |
+| `src/index.css` | Swap all `120 100% 50%` → `22 100% 50%`, update comments, update ~20 hardcoded HSL values |
+
+Total: 1 code file + 2 asset replacements. Every `text-accent`, `bg-accent`, `border-accent` usage across 36+ component files automatically inherits the new orange.
+
+---
+
+## What This Achieves
+
+- All CTAs, badges, highlights, glows, and accent borders shift from neon green to energetic orange
+- The logo in the header, footer, partners bar, and about pages shows the new orange-accented mark
+- The brand guide's "Do's and Don'ts" rule — "Don't use neon green" — is fully satisfied
+- The design system comments are updated to reflect the new palette terminology
+
