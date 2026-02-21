@@ -383,7 +383,7 @@ const MissionSection = () => {
 
 // ─── WHAT WE DO ────────────────────────────────────────────────────────────
 const WhatWeDoSection = () => {
-  const { ref, isVisible, getDelay } = useStaggerAnimation(3, 150);
+  const { ref, isVisible, getDelay } = useStaggerAnimation(4, 150);
 
   const themes = [
   {
@@ -397,10 +397,18 @@ const WhatWeDoSection = () => {
   {
     img: communityKickDuoImg,
     imgPosition: 'object-top',
-    tag: 'Fitness & Urban Culture & Lifestyle',
+    tag: 'Fitness & Urban Culture',
     headline: 'The City Is Your Gym.',
     desc: 'Many urban communities are starting to embrace fitness as a lifestyle. We build programming that meets people where they are — in the streets, parks, and plazas.',
     icon: RunningShoesIcon
+  },
+  {
+    img: communityDancerImg,
+    imgPosition: 'object-center',
+    tag: 'Fitness & Lifestyle',
+    headline: 'Wear It. Track It. Live It.',
+    desc: 'From wearable tech and smart trackers to athleisure fashion and recovery routines — fitness is no longer just what you do at the gym. It\'s how you dress, how you recover, and how you move through every day.',
+    icon: StarIcon
   },
   {
     img: communitySmileImg,
@@ -421,7 +429,7 @@ const WhatWeDoSection = () => {
           <div className="w-16 h-0.5 bg-accent mx-auto mt-4" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mt-14">
           {themes.map((t, i) =>
           <div
             key={i}
