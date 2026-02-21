@@ -79,6 +79,11 @@ const InlineRegistrationForm = () => {
       });
       if (error) throw error;
 
+      // Track registration conversion with Meta Pixel
+      if (typeof window !== 'undefined' && (window as any).fbq) {
+        (window as any).fbq('track', 'CompleteRegistration');
+      }
+
       toast({
         title: "🎉 You're In!",
         description: "Welcome to the 2004 M00VE Experience. Check your email for confirmation.",
