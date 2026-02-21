@@ -1,85 +1,29 @@
 
 
-# Brand Overhaul: Neon Green to Energetic Orange + New Logo
+# Add Social Media Icons to Footer
 
 ## What's Changing
 
-Based on the Fitness Religion Brand Guide and Color Comparison documents, this overhaul replaces the Neon Green (#00FF00) accent color with Energetic Orange (#FF5E00) across the entire design system, and swaps in the new orange-accented logo.
+Add Instagram, Facebook, and TikTok icon links to the "Connect" section of the footer, right below the email and address.
 
----
+## Implementation
 
-## 1. New Logo
+**File:** `src/components/Footer.tsx`
 
-Copy the uploaded `Fitness_Religion_Logo.png` to `src/assets/logos/fitness-religion-logo-new.png` (overwriting the old one). This logo is already used in the Header and Footer via that import path, so no import changes are needed in those files.
+1. Import `Instagram, Facebook` from `lucide-react` (TikTok is not in Lucide, so we'll use a small inline SVG for it)
+2. Add a row of three icon buttons after the address line (line 91), inside the existing "Connect" section
+3. Each icon links to the respective social page, opening in a new tab
 
-Also copy to `src/assets/logos/fitness-religion-logo-transparent.png` (used in PartnersBar, FitnessReligion.tsx, and About.tsx).
+**Links:**
+- Instagram: `https://www.instagram.com/fitnessreligionng?igsh=dzZreW0zN2U4cW92&utm_source=qr`
+- TikTok: `https://www.tiktok.com/@fitnessreligionng?_r=1&_t=ZS-946uSfK2a1p`
+- Facebook: `https://web.facebook.com/profile.php?id=61588534437957`
 
-**Files affected:** 0 code files — just asset replacement.
+**Styling:** Icons will be rendered at 20px, styled `text-primary-foreground/60 hover:text-accent` to match the existing footer link style, displayed in a horizontal row with spacing, centered on mobile and left-aligned on desktop.
 
----
-
-## 2. CSS Variables — The Core Color Swap
-
-In `src/index.css`, change the accent color from Neon Green to Energetic Orange:
-
-| Variable | Current (Neon Green) | New (Energetic Orange) |
-|---|---|---|
-| `--accent` (light) | `120 100% 50%` | `22 100% 50%` |
-| `--accent` (dark) | `120 100% 50%` | `22 100% 50%` |
-| `--ring` (light) | `120 100% 50%` | `22 100% 50%` |
-| `--ring` (dark) | `120 100% 50%` | `22 100% 50%` |
-| `--gradient-accent` | `hsl(120 100% 50%) → hsl(120 90% 40%)` | `hsl(22 100% 50%) → hsl(22 90% 40%)` |
-
-Update the design system comment from "Neon Green (Voltage)" to "Energetic Orange (Action)".
-
----
-
-## 3. Hardcoded HSL References in index.css
-
-Every hardcoded `hsl(120 100% 50%)` in index.css needs to become `hsl(22 100% 50%)`. There are approximately 20 instances across:
-
-- `.btn-hero` box-shadow (lines 183, 189)
-- Bouncing ball gradient (line 745-749)
-- `.hover-glow` box-shadow (line 964)
-- `.geo-accent-green` border (line 980)
-- `.countdown-unit:hover` border (line 1015)
-- Partner value color (line 1044)
-- `.text-neon` color (line 1131)
-- `.bg-neon` background (line 1135)
-- `.gradient-neon-cta` gradient (lines 1158-1159)
-- Energy orb gradient (lines 1191, 1209)
-
-All `hsl(120 ...)` values become `hsl(22 ...)` with matching lightness/saturation adjustments:
-- `120 100% 50%` → `22 100% 50%`
-- `120 100% 70%` → `22 100% 70%`
-- `120 90% 40%` → `22 90% 40%`
-- `120 80% 35%` → `22 80% 35%`
-- `120 90% 42%` → `22 90% 42%`
-
----
-
-## 4. No Component File Changes Needed
-
-Because the component files (HeroSection, HowItWorksSection, ActivitiesSection, Footer, etc.) all reference `text-accent`, `bg-accent`, `border-accent` via Tailwind — which reads from the CSS variable — they will automatically pick up the orange color. No TSX files need color changes.
-
----
-
-## Summary of Files Changed
+## Files Changed
 
 | File | Change |
 |---|---|
-| `src/assets/logos/fitness-religion-logo-new.png` | Replace with uploaded orange logo |
-| `src/assets/logos/fitness-religion-logo-transparent.png` | Replace with uploaded orange logo |
-| `src/index.css` | Swap all `120 100% 50%` → `22 100% 50%`, update comments, update ~20 hardcoded HSL values |
-
-Total: 1 code file + 2 asset replacements. Every `text-accent`, `bg-accent`, `border-accent` usage across 36+ component files automatically inherits the new orange.
-
----
-
-## What This Achieves
-
-- All CTAs, badges, highlights, glows, and accent borders shift from neon green to energetic orange
-- The logo in the header, footer, partners bar, and about pages shows the new orange-accented mark
-- The brand guide's "Do's and Don'ts" rule — "Don't use neon green" — is fully satisfied
-- The design system comments are updated to reflect the new palette terminology
+| `src/components/Footer.tsx` | Add Lucide imports, add social icon row in Connect section |
 
