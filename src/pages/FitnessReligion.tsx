@@ -403,8 +403,8 @@ const WhatWeDoSection = () => {
     icon: RunningShoesIcon
   },
   {
-    img: communityDancerImg,
-    imgPosition: 'object-center',
+    img: communityCrewImg,
+    imgPosition: 'object-top',
     tag: 'Fitness & Lifestyle',
     headline: 'Wear It. Track It. Live It.',
     desc: 'From wearable tech and smart trackers to athleisure fashion and recovery routines — fitness is no longer just what you do at the gym. It\'s how you dress, how you recover, and how you move through every day.',
