@@ -75,7 +75,7 @@ const HeroSection = () => {
 
       {/* Geometric accents */}
       <div className="absolute top-[15%] right-[6%] w-64 h-64 md:w-96 md:h-96 border border-secondary/10 rounded-sm rotate-12 animate-float-slow pointer-events-none" />
-      <div className="absolute bottom-[10%] left-[3%] w-48 h-48 border border-accent/8 rounded-full animate-float-delayed pointer-events-none" />
+      
       <div className="absolute top-0 left-[20%] w-px h-full bg-gradient-to-b from-transparent via-secondary/10 to-transparent pointer-events-none" />
 
       <div className="section-container relative z-10 !py-0">
