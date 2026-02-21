@@ -544,7 +544,7 @@ const FlagshipEventSection = () => {
                 <div className="relative mb-4">
                   <span
                   className="font-display italic text-6xl md:text-7xl font-bold leading-none select-none"
-                  style={{ color: p.color === 'accent' ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)' }}>
+                  style={{ color: p.color === 'accent' ? 'hsl(22 100% 50%)' : 'hsl(42 70% 55%)' }}>
 
                     {p.letter}
                   </span>
@@ -552,17 +552,17 @@ const FlagshipEventSection = () => {
                 {/* Icon */}
                 <div
                 className="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300"
-                style={{ background: p.color === 'accent' ? 'hsl(120 100% 50% / 0.12)' : 'hsl(42 70% 55% / 0.12)' }}>
+                style={{ background: p.color === 'accent' ? 'hsl(22 100% 50% / 0.12)' : 'hsl(42 70% 55% / 0.12)' }}>
 
                   <HugeiconsIcon
                   icon={p.icon}
                   size={22}
-                  style={{ color: p.color === 'accent' ? 'hsl(120 100% 50%)' : 'hsl(42 70% 55%)' }} />
+                  style={{ color: p.color === 'accent' ? 'hsl(22 100% 50%)' : 'hsl(42 70% 55%)' }} />
 
                 </div>
                 <p
                 className="text-xs font-bold tracking-[0.2em] uppercase mb-3"
-                style={{ color: p.color === 'accent' ? 'hsl(120 100% 50% / 0.8)' : 'hsl(42 70% 55% / 0.8)' }}>
+                style={{ color: p.color === 'accent' ? 'hsl(22 100% 50% / 0.8)' : 'hsl(42 70% 55% / 0.8)' }}>
 
                   {p.word}
                 </p>
