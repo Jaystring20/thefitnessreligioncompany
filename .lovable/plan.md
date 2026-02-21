@@ -1,29 +1,25 @@
 
 
-# Add Social Media Icons to Footer
+# Remove Circle Shape from Fitness Religion Homepage Hero
 
 ## What's Changing
 
-Add Instagram, Facebook, and TikTok icon links to the "Connect" section of the footer, right below the email and address.
+Remove the decorative circle border shape visible in the bottom-left area of the Fitness Religion homepage hero section. This is a purely decorative geometric accent with no functionality.
 
 ## Implementation
 
-**File:** `src/components/Footer.tsx`
+**File:** `src/pages/FitnessReligion.tsx`
 
-1. Import `Instagram, Facebook` from `lucide-react` (TikTok is not in Lucide, so we'll use a small inline SVG for it)
-2. Add a row of three icon buttons after the address line (line 91), inside the existing "Connect" section
-3. Each icon links to the respective social page, opening in a new tab
+Remove line 78 which renders the circle:
+```
+<div className="absolute bottom-[10%] left-[3%] w-48 h-48 border border-accent/8 rounded-full animate-float-delayed pointer-events-none" />
+```
 
-**Links:**
-- Instagram: `https://www.instagram.com/fitnessreligionng?igsh=dzZreW0zN2U4cW92&utm_source=qr`
-- TikTok: `https://www.tiktok.com/@fitnessreligionng?_r=1&_t=ZS-946uSfK2a1p`
-- Facebook: `https://web.facebook.com/profile.php?id=61588534437957`
-
-**Styling:** Icons will be rendered at 20px, styled `text-primary-foreground/60 hover:text-accent` to match the existing footer link style, displayed in a horizontal row with spacing, centered on mobile and left-aligned on desktop.
+The rectangular geometric accent (top-right) and the vertical line accent will remain as they are more subtle and don't overlap with content.
 
 ## Files Changed
 
 | File | Change |
 |---|---|
-| `src/components/Footer.tsx` | Add Lucide imports, add social icon row in Connect section |
+| `src/pages/FitnessReligion.tsx` | Remove the `rounded-full` geometric circle accent (1 line) |
 
