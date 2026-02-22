@@ -1,70 +1,30 @@
 
 
-# Gallery Page — Curated Visual Storytelling
+# Add New Gallery Content — Batch 2
 
-## Overview
+## New Media Files
 
-A dedicated `/gallery` page that showcases the Fitness Religion and M00VE story through a cinematic, curated layout mixing **photos and videos**. Designed to grow — you'll upload content in batches and the page will accommodate new media seamlessly.
+### Images (4 unique photos, copied to `src/assets/gallery/`)
+| Upload | Destination | Caption | Aspect | Category |
+|--------|------------|---------|--------|----------|
+| `WhatsApp_Image_2026-02-21_at_17.58.49_1.jpeg` | `src/assets/gallery/plank-challenge.jpg` | Plank Challenge | wide | events |
+| `WhatsApp_Image_2026-02-21_at_17.58.49.jpeg` | `src/assets/gallery/coach-address.jpg` | Coach Addresses the Crew | wide | events |
+| `WhatsApp_Image_2026-02-21_at_17.17.47_2.jpeg` | `src/assets/gallery/skate-crew-flag.jpg` | Skate Crew Represent | tall | community |
+| `WhatsApp_Image_2026-02-21_at_17.17.47.jpeg` | `src/assets/gallery/skate-session.jpg` | Skate Session | wide | community |
 
-## Page Structure
+Note: Two of the uploaded images are duplicates (`_1-2` and `-2` variants) so only the unique 4 will be added.
 
-### 1. Hero Banner
-- Reuses the `InnerPageHero` component with title "THE GALLERY" and accent word "GALLERY"
-- Subtitle: "Every frame tells a story."
+### Videos (2 new clips, copied to `public/gallery/`)
+| Upload | Destination | Caption | Aspect | Category |
+|--------|------------|---------|--------|----------|
+| `WhatsApp_Video_2026-02-21_at_17.55.28-2.mp4` | `public/gallery/video-5.mp4` | Community in Motion | square | community |
+| `lv_0_20250529212046.mp4` | `public/gallery/video-6.mp4` | Never Stop Moving | tall | events |
 
-### 2. Gallery Grid
-A masonry-style responsive grid that supports both **images and videos**:
-- Mixed aspect ratios for editorial feel (tall, wide, square tiles)
-- Each item gets a hover overlay with caption text (reusing the `GalleryTile` hover pattern from the CommunitySection)
-- Videos play inline on hover/tap with muted autoplay, showing a poster frame when idle
-- Scroll-triggered fade-in animations using `useScrollAnimation`
+## Changes
 
-### 3. Category Filter (optional, future-ready)
-- Simple pill-based filter bar at the top (e.g., "All", "Events", "Training", "Community")
-- Defaults to "All" — no filtering logic needed initially, just the UI scaffold so categories can be added as content grows
+### File: `src/pages/Gallery.tsx`
+- Import the 4 new images from `src/assets/gallery/`
+- Append 4 new image entries and 2 new video entries to the `mediaItems` array
 
-### 4. Bottom CTA
-- Pull quote + link back to `/challenge#register`
-
-## Content Handling
-
-### Initial Batch (this upload)
-- 4 videos copied to `public/gallery/` (videos are too large for src/assets bundling)
-- All existing community photos from `src/assets/community/` and `public/images/` will be included as the photo foundation
-- Each media item defined in a data array with: `src`, `type` (image/video), `caption`, `aspect` (tall/wide/square)
-
-### Future Batches
-- You simply upload more files, I add them to the data array — the grid auto-accommodates
-
-## Technical Details
-
-### New Files
-| File | Purpose |
-|------|---------|
-| `src/pages/Gallery.tsx` | Gallery page component with masonry grid, video support, and scroll animations |
-
-### Modified Files
-| File | Change |
-|------|--------|
-| `src/App.tsx` | Add `/gallery` route |
-| `src/components/Header.tsx` | Add "Gallery" nav link (between "About" and "Leaderboard") |
-
-### Video Handling
-- Videos copied to `public/gallery/` directory (not bundled via Vite)
-- `<video>` elements with `muted`, `loop`, `playsInline` attributes
-- Play on hover (desktop) / play on tap (mobile) via `onMouseEnter`/`onMouseLeave` events
-- Poster frame shows first frame when paused
-
-### Asset Copies
-- `WhatsApp_Video_2026-02-21_at_17.50.58_1.mp4` to `public/gallery/video-1.mp4`
-- `WhatsApp_Video_2026-02-21_at_17.50.58.mp4` to `public/gallery/video-2.mp4`
-- `WhatsApp_Video_2026-02-21_at_17.55.10.mp4` to `public/gallery/video-3.mp4`
-- `WhatsApp_Video_2026-02-21_at_17.55.28.mp4` to `public/gallery/video-4.mp4`
-
-### Styling
-- Follows the existing "High-Octane Urban Performance" visual direction
-- Dark background (`bg-primary`), secondary/accent color accents
-- Masonry grid using CSS `columns` (2 cols mobile, 3 cols tablet, 4 cols desktop)
-- Gallery tiles with the same gradient overlay + hover caption pattern from CommunitySection
-- Video tiles get a small play icon badge in the corner
+No other files need to change -- the masonry grid and filters handle new content automatically.
 
