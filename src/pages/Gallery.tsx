@@ -33,12 +33,20 @@ import coachingImg4 from '@/assets/activities/deadlift.jpg';
 import sprintImg from '@/assets/activities/sprint.jpg';
 import femaleSprint from '@/assets/activities/female-sprint.jpg';
 
+// Batch 2 gallery photos
+import plankChallenge from '@/assets/gallery/plank-challenge.jpg';
+import coachAddress from '@/assets/gallery/coach-address.jpg';
+import skateCrewFlag from '@/assets/gallery/skate-crew-flag.jpg';
+import skateSession from '@/assets/gallery/skate-session.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
   { src: '/gallery/video-2.mp4', type: 'video', caption: 'Moving as One', aspect: 'square', category: 'events' },
   { src: '/gallery/video-3.mp4', type: 'video', caption: 'Push Beyond Limits', aspect: 'tall', category: 'training' },
   { src: '/gallery/video-4.mp4', type: 'video', caption: 'Strength in Numbers', aspect: 'square', category: 'community' },
+  { src: '/gallery/video-5.mp4', type: 'video', caption: 'Community in Motion', aspect: 'square', category: 'community' },
+  { src: '/gallery/video-6.mp4', type: 'video', caption: 'Never Stop Moving', aspect: 'tall', category: 'events' },
   // Photos
   { src: communityMcJump, type: 'image', caption: 'Air Time', aspect: 'tall', category: 'events' },
   { src: communityKickDuo, type: 'image', caption: 'Kick Duo', aspect: 'wide', category: 'training' },
@@ -56,6 +64,11 @@ const mediaItems: MediaItem[] = [
   { src: coachingImg4, type: 'image', caption: 'Deadlift Form', aspect: 'wide', category: 'training' },
   { src: sprintImg, type: 'image', caption: 'Full Speed', aspect: 'wide', category: 'training' },
   { src: femaleSprint, type: 'image', caption: 'Blazing the Track', aspect: 'tall', category: 'training' },
+  // Batch 2 photos
+  { src: plankChallenge, type: 'image', caption: 'Plank Challenge', aspect: 'wide', category: 'events' },
+  { src: coachAddress, type: 'image', caption: 'Coach Addresses the Crew', aspect: 'wide', category: 'events' },
+  { src: skateCrewFlag, type: 'image', caption: 'Skate Crew Represent', aspect: 'tall', category: 'community' },
+  { src: skateSession, type: 'image', caption: 'Skate Session', aspect: 'wide', category: 'community' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
