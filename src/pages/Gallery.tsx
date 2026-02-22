@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { useScrollAnimation, useStaggerAnimation, animationVariants } from '@/hooks/useScrollAnimation';
-import { Play } from '@phosphor-icons/react';
+import { Play, SpeakerSimpleSlash, SpeakerSimpleHigh } from '@phosphor-icons/react';
 
 // --- Media data -----------------------------------------------------------
 
@@ -39,6 +39,17 @@ import coachAddress from '@/assets/gallery/coach-address.jpg';
 import skateCrewFlag from '@/assets/gallery/skate-crew-flag.jpg';
 import skateSession from '@/assets/gallery/skate-session.jpg';
 
+// Batch 3 gallery photos
+import plankRedcarpet from '@/assets/gallery/plank-redcarpet.jpg';
+import skateFlagPose from '@/assets/gallery/skate-flag-pose.jpg';
+import skateChase from '@/assets/gallery/skate-chase.jpg';
+import skateLeader from '@/assets/gallery/skate-leader.jpg';
+import skateSquadPose from '@/assets/gallery/skate-squad-pose.jpg';
+import skateTrio from '@/assets/gallery/skate-trio.jpg';
+import skateGirlSolo from '@/assets/gallery/skate-girl-solo.jpg';
+import skateFamily from '@/assets/gallery/skate-family.jpg';
+import skateKidFocus from '@/assets/gallery/skate-kid-focus.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
@@ -69,6 +80,16 @@ const mediaItems: MediaItem[] = [
   { src: coachAddress, type: 'image', caption: 'Coach Addresses the Crew', aspect: 'wide', category: 'events' },
   { src: skateCrewFlag, type: 'image', caption: 'Skate Crew Represent', aspect: 'tall', category: 'community' },
   { src: skateSession, type: 'image', caption: 'Skate Session', aspect: 'wide', category: 'community' },
+  // Batch 3 photos
+  { src: plankRedcarpet, type: 'image', caption: 'Red Carpet Planks', aspect: 'wide', category: 'events' },
+  { src: skateFlagPose, type: 'image', caption: 'Flag Bearers', aspect: 'wide', category: 'community' },
+  { src: skateChase, type: 'image', caption: 'The Chase Is On', aspect: 'wide', category: 'community' },
+  { src: skateLeader, type: 'image', caption: 'Leading the Pack', aspect: 'wide', category: 'community' },
+  { src: skateSquadPose, type: 'image', caption: 'Squad Goals', aspect: 'wide', category: 'community' },
+  { src: skateTrio, type: 'image', caption: 'The Trio', aspect: 'tall', category: 'community' },
+  { src: skateGirlSolo, type: 'image', caption: 'Young & Fearless', aspect: 'tall', category: 'community' },
+  { src: skateFamily, type: 'image', caption: 'Family on Wheels', aspect: 'tall', category: 'community' },
+  { src: skateKidFocus, type: 'image', caption: 'Locked In', aspect: 'square', category: 'community' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
@@ -80,6 +101,7 @@ const categories = ['All', 'Events', 'Training', 'Community'] as const;
 const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
 
   const handlePlay = () => {
     videoRef.current?.play();
@@ -88,6 +110,14 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
   const handlePause = () => {
     videoRef.current?.pause();
     setPlaying(false);
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !muted;
+      setMuted(!muted);
+    }
   };
 
   const aspectClass =
@@ -103,7 +133,7 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
       <video
         ref={videoRef}
         src={item.src}
-        muted
+        muted={muted}
         loop
         playsInline
         preload="metadata"
@@ -116,6 +146,20 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
             <Play size={28} weight="fill" className="text-accent-foreground ml-0.5" />
           </div>
         </div>
+      )}
+      {/* Mute/Unmute toggle */}
+      {playing && (
+        <button
+          onClick={toggleMute}
+          className="absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full bg-primary/70 backdrop-blur-sm flex items-center justify-center hover:bg-primary/90 transition-colors"
+          aria-label={muted ? 'Unmute' : 'Mute'}
+        >
+          {muted ? (
+            <SpeakerSimpleSlash size={18} weight="fill" className="text-primary-foreground" />
+          ) : (
+            <SpeakerSimpleHigh size={18} weight="fill" className="text-accent" />
+          )}
+        </button>
       )}
       {/* Caption overlay */}
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-primary/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
