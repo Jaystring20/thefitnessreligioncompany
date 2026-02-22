@@ -51,6 +51,13 @@ import girlsTrioAlt from '@/assets/gallery/girls-trio-alt.jpg';
 import bikeStance from '@/assets/gallery/bike-stance.jpg';
 import fullSquad from '@/assets/gallery/full-squad.jpg';
 
+// Batch 5 gallery photos
+import duoStance from '@/assets/gallery/duo-stance.jpg';
+import bikeFlex from '@/assets/gallery/bike-flex.jpg';
+import soloQueen from '@/assets/gallery/solo-queen.jpg';
+import crewGolden from '@/assets/gallery/crew-golden.jpg';
+import blueBoss from '@/assets/gallery/blue-boss.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
@@ -94,6 +101,12 @@ const mediaItems: MediaItem[] = [
   { src: girlsTrioAlt, type: 'image', caption: 'Ready for Action', aspect: 'tall', category: 'community' },
   { src: bikeStance, type: 'image', caption: 'Ride or Die', aspect: 'tall', category: 'community' },
   { src: fullSquad, type: 'image', caption: 'Movement Family', aspect: 'wide', category: 'community' },
+  // Batch 5
+  { src: duoStance, type: 'image', caption: 'Built Different', aspect: 'tall', category: 'community' },
+  { src: bikeFlex, type: 'image', caption: 'Flex Zone', aspect: 'tall', category: 'community' },
+  { src: soloQueen, type: 'image', caption: 'Own the Moment', aspect: 'tall', category: 'community' },
+  { src: crewGolden, type: 'image', caption: 'Golden Hour Crew', aspect: 'wide', category: 'community' },
+  { src: blueBoss, type: 'image', caption: 'Boss Energy', aspect: 'square', category: 'community' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
