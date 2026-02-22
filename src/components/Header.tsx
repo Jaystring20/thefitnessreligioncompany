@@ -36,6 +36,7 @@ const navItems: NavItem[] = [
     ],
   },
   { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Leaderboard', href: '/leaderboard', live: true },
   { label: 'Contact', href: '/contact' },
 ];
