@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { Play, SpeakerSimpleSlash, SpeakerSimpleHigh } from '@phosphor-icons/react';
 
@@ -12,7 +12,7 @@ type MediaItem = {
   category: 'all' | 'events' | 'training' | 'community';
 };
 
-// Community photos (imported via src/assets so Vite hashes them)
+// Community photos
 import communityConnect from '@/assets/community/community-connect.jpg';
 import communityCrew from '@/assets/community/community-crew.jpg';
 import communityDancer from '@/assets/community/community-dancer.jpg';
@@ -23,14 +23,6 @@ import communityMcJump from '@/assets/community/community-mc-jump.jpg';
 import communityMcKick from '@/assets/community/community-mc-kick.jpg';
 import communitySmile from '@/assets/community/community-smile.jpg';
 import cultureOfFitness from '@/assets/community/culture-of-fitness.jpg';
-
-// Coaching & event photos from public/images
-import coachingImg1 from '@/assets/activities/battle-ropes.jpg';
-import coachingImg2 from '@/assets/activities/kettlebell.jpg';
-import coachingImg3 from '@/assets/activities/box-jump.jpg';
-import coachingImg4 from '@/assets/activities/deadlift.jpg';
-import sprintImg from '@/assets/activities/sprint.jpg';
-import femaleSprint from '@/assets/activities/female-sprint.jpg';
 
 // Batch 2 gallery photos
 import plankChallenge from '@/assets/gallery/plank-challenge.jpg';
@@ -68,18 +60,12 @@ const mediaItems: MediaItem[] = [
   { src: communityMagenta, type: 'image', caption: 'Bold & Fearless', aspect: 'square', category: 'community' },
   { src: communityMcKick, type: 'image', caption: 'High Kick', aspect: 'tall', category: 'events' },
   { src: communitySmile, type: 'image', caption: 'Joy in Motion', aspect: 'square', category: 'community' },
-  { src: coachingImg1, type: 'image', caption: 'Battle Ropes Burn', aspect: 'wide', category: 'training' },
-  { src: coachingImg2, type: 'image', caption: 'Kettlebell Power', aspect: 'square', category: 'training' },
-  { src: coachingImg3, type: 'image', caption: 'Box Jump Explosiveness', aspect: 'tall', category: 'training' },
-  { src: coachingImg4, type: 'image', caption: 'Deadlift Form', aspect: 'wide', category: 'training' },
-  { src: sprintImg, type: 'image', caption: 'Full Speed', aspect: 'wide', category: 'training' },
-  { src: femaleSprint, type: 'image', caption: 'Blazing the Track', aspect: 'tall', category: 'training' },
-  // Batch 2 photos
+  // Batch 2
   { src: plankChallenge, type: 'image', caption: 'Plank Challenge', aspect: 'wide', category: 'events' },
   { src: coachAddress, type: 'image', caption: 'Coach Addresses the Crew', aspect: 'wide', category: 'events' },
   { src: skateCrewFlag, type: 'image', caption: 'Skate Crew Represent', aspect: 'tall', category: 'community' },
   { src: skateSession, type: 'image', caption: 'Skate Session', aspect: 'wide', category: 'community' },
-  // Batch 3 photos
+  // Batch 3
   { src: plankRedcarpet, type: 'image', caption: 'Red Carpet Planks', aspect: 'wide', category: 'events' },
   { src: skateFlagPose, type: 'image', caption: 'Flag Bearers', aspect: 'wide', category: 'community' },
   { src: skateChase, type: 'image', caption: 'The Chase Is On', aspect: 'wide', category: 'community' },
@@ -95,49 +81,68 @@ const mediaItems: MediaItem[] = [
 
 const categories = ['All', 'Events', 'Training', 'Community'] as const;
 
+// --- Intersection Observer hook for lazy loading ---------------------------
+
+const useInView = (rootMargin = '200px') => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.disconnect(); } },
+      { rootMargin }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [rootMargin]);
+
+  return { ref, inView };
+};
+
+// --- Height helper ---------------------------------------------------------
+
+const heightClass = (aspect: MediaItem['aspect']) =>
+  aspect === 'tall' ? 'h-[400px] sm:h-[450px]' : aspect === 'wide' ? 'h-[220px] sm:h-[250px]' : 'h-[280px] sm:h-[300px]';
+
 // --- Video tile ------------------------------------------------------------
 
-const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
+const VideoTile = ({ item }: { item: MediaItem }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const { ref: wrapRef, inView } = useInView('300px');
 
-  const handlePlay = () => {
-    videoRef.current?.play();
-    setPlaying(true);
-  };
-  const handlePause = () => {
-    videoRef.current?.pause();
-    setPlaying(false);
-  };
+  const handlePlay = useCallback(() => { videoRef.current?.play(); setPlaying(true); }, []);
+  const handlePause = useCallback(() => { videoRef.current?.pause(); setPlaying(false); }, []);
 
-  const toggleMute = (e: React.MouseEvent) => {
+  const toggleMute = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
-    if (videoRef.current) {
-      videoRef.current.muted = !muted;
-      setMuted(!muted);
-    }
-  };
-
-  const heightClass =
-    item.aspect === 'tall' ? 'h-[400px] sm:h-[450px]' : item.aspect === 'wide' ? 'h-[220px] sm:h-[250px]' : 'h-[280px] sm:h-[300px]';
+    if (videoRef.current) { videoRef.current.muted = !muted; setMuted(!muted); }
+  }, [muted]);
 
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl break-inside-avoid mb-4 cursor-pointer ${heightClass}`}
+      ref={wrapRef}
+      className={`group relative overflow-hidden rounded-xl break-inside-avoid inline-block w-full mb-4 cursor-pointer gallery-tile ${heightClass(item.aspect)}`}
       onMouseEnter={handlePlay}
       onMouseLeave={handlePause}
       onClick={playing ? handlePause : handlePlay}
     >
-      <video
-        ref={videoRef}
-        src={item.src}
-        muted={muted}
-        loop
-        playsInline
-        preload="metadata"
-        className="w-full h-full object-cover"
-      />
+      {inView ? (
+        <video
+          ref={videoRef}
+          src={item.src}
+          muted={muted}
+          loop
+          playsInline
+          preload="none"
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <div className="w-full h-full bg-secondary/20 animate-pulse" />
+      )}
       {/* Play badge */}
       {!playing && (
         <div className="absolute inset-0 flex items-center justify-center bg-primary/30 transition-opacity">
@@ -146,7 +151,7 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
           </div>
         </div>
       )}
-      {/* Mute/Unmute toggle */}
+      {/* Mute toggle */}
       {playing && (
         <button
           onClick={toggleMute}
@@ -160,7 +165,7 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
           )}
         </button>
       )}
-      {/* Caption overlay */}
+      {/* Caption */}
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-primary/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
         <p className="text-sm font-semibold text-primary-foreground">{item.caption}</p>
       </div>
@@ -171,16 +176,18 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
 // --- Image tile ------------------------------------------------------------
 
 const ImageTile = ({ item }: { item: MediaItem }) => {
-  const heightClass =
-    item.aspect === 'tall' ? 'h-[400px] sm:h-[450px]' : item.aspect === 'wide' ? 'h-[220px] sm:h-[250px]' : 'h-[280px] sm:h-[300px]';
+  const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className={`group relative overflow-hidden rounded-xl break-inside-avoid mb-4 ${heightClass}`}>
+    <div className={`group relative overflow-hidden rounded-xl break-inside-avoid inline-block w-full mb-4 gallery-tile ${heightClass(item.aspect)}`}>
+      {/* Skeleton */}
+      {!loaded && <div className="absolute inset-0 bg-secondary/20 animate-pulse rounded-xl" />}
       <img
         src={item.src}
         alt={item.caption}
         loading="lazy"
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />
       {/* Gradient + caption */}
       <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -197,6 +204,12 @@ const ImageTile = ({ item }: { item: MediaItem }) => {
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [fadeKey, setFadeKey] = useState(0);
+
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat);
+    setFadeKey((k) => k + 1);
+  };
 
   const filtered =
     activeCategory === 'All'
@@ -214,7 +227,7 @@ const Gallery = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => handleCategoryChange(cat)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold border-2 transition-all duration-200 ${
                   activeCategory === cat
                     ? 'bg-accent text-accent-foreground border-accent'
@@ -226,14 +239,14 @@ const Gallery = () => {
             ))}
           </div>
 
-          {/* Masonry grid */}
+          {/* Masonry grid with fade transition */}
           <div
-            className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4"
-            style={{ columnFill: 'balance' }}
+            key={fadeKey}
+            className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 animate-gallery-fade"
           >
-            {filtered.map((item, i) =>
+            {filtered.map((item) =>
               item.type === 'video' ? (
-                <VideoTile key={item.src} item={item} index={i} />
+                <VideoTile key={item.src} item={item} />
               ) : (
                 <ImageTile key={item.src} item={item} />
               ),
