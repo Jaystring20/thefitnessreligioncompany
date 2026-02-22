@@ -231,9 +231,7 @@ const Gallery = () => {
           {/* Masonry grid */}
           <div
             ref={gridRef}
-            className={`columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 transition-all duration-700 ${
-              gridVisible ? animationVariants.fadeUpVisible : animationVariants.fadeUp
-            }`}
+            className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4"
           >
             {filtered.map((item, i) =>
               item.type === 'video' ? (
