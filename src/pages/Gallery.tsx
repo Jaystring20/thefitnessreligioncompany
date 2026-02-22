@@ -41,6 +41,16 @@ import skateGirlSolo from '@/assets/gallery/skate-girl-solo.jpg';
 import skateFamily from '@/assets/gallery/skate-family.jpg';
 import skateKidFocus from '@/assets/gallery/skate-kid-focus.jpg';
 
+// Batch 4 gallery photos
+import djVibes from '@/assets/gallery/dj-vibes.jpg';
+import girlsTrio from '@/assets/gallery/girls-trio.jpg';
+import crewPose from '@/assets/gallery/crew-pose.jpg';
+import confidentQueen from '@/assets/gallery/confident-queen.jpg';
+import strikerPose from '@/assets/gallery/striker-pose.jpg';
+import girlsTrioAlt from '@/assets/gallery/girls-trio-alt.jpg';
+import bikeStance from '@/assets/gallery/bike-stance.jpg';
+import fullSquad from '@/assets/gallery/full-squad.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
@@ -75,6 +85,15 @@ const mediaItems: MediaItem[] = [
   { src: skateGirlSolo, type: 'image', caption: 'Young & Fearless', aspect: 'tall', category: 'community' },
   { src: skateFamily, type: 'image', caption: 'Family on Wheels', aspect: 'tall', category: 'community' },
   { src: skateKidFocus, type: 'image', caption: 'Locked In', aspect: 'square', category: 'community' },
+  // Batch 4
+  { src: djVibes, type: 'image', caption: 'DJ Vibes', aspect: 'tall', category: 'community' },
+  { src: girlsTrio, type: 'image', caption: 'Squad Energy', aspect: 'tall', category: 'community' },
+  { src: crewPose, type: 'image', caption: 'The Full Lineup', aspect: 'wide', category: 'community' },
+  { src: confidentQueen, type: 'image', caption: 'Confident & Ready', aspect: 'tall', category: 'community' },
+  { src: strikerPose, type: 'image', caption: 'Strike a Pose', aspect: 'tall', category: 'community' },
+  { src: girlsTrioAlt, type: 'image', caption: 'Ready for Action', aspect: 'tall', category: 'community' },
+  { src: bikeStance, type: 'image', caption: 'Ride or Die', aspect: 'tall', category: 'community' },
+  { src: fullSquad, type: 'image', caption: 'Movement Family', aspect: 'wide', category: 'community' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
