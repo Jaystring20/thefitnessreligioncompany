@@ -1,42 +1,55 @@
 
 
-# Gallery Batch 3 + Video Audio Unmute
+# Gallery Cleanup and Performance Optimization
 
-## 1. New Images (Batch 3)
+## 1. Remove Stock/AI-Looking Images
 
-9 new photos added to `src/assets/gallery/`, all in the "community" category -- they tell a beautiful story of the skating community, from kids to adults:
+Remove the 6 activity images that look artificial and don't match the authentic event photography:
 
-| Upload | Destination | Caption | Aspect |
-|--------|------------|---------|--------|
-| `WhatsApp_Image_2026-02-21_at_17.58.49_1-3.jpeg` | `src/assets/gallery/plank-redcarpet.jpg` | Red Carpet Planks | wide |
-| `WhatsApp_Image_2026-02-21_at_17.17.47_2-2.jpeg` | `src/assets/gallery/skate-flag-pose.jpg` | Flag Bearers | wide |
-| `WhatsApp_Image_2026-02-21_at_17.17.47_1.jpeg` | `src/assets/gallery/skate-chase.jpg` | The Chase Is On | wide |
-| `WhatsApp_Image_2026-02-21_at_17.17.47-2.jpeg` | `src/assets/gallery/skate-leader.jpg` | Leading the Pack | wide |
-| `WhatsApp_Image_2026-02-21_at_17.17.46.jpeg` | `src/assets/gallery/skate-squad-pose.jpg` | Squad Goals | wide |
-| `WhatsApp_Image_2026-02-21_at_17.17.45_4.jpeg` | `src/assets/gallery/skate-trio.jpg` | The Trio | tall |
-| `WhatsApp_Image_2026-02-21_at_17.17.45_3.jpeg` | `src/assets/gallery/skate-girl-solo.jpg` | Young & Fearless | tall |
-| `WhatsApp_Image_2026-02-21_at_17.17.45_2.jpeg` | `src/assets/gallery/skate-family.jpg` | Family on Wheels | tall |
-| `WhatsApp_Image_2026-02-21_at_17.17.45.jpeg` | `src/assets/gallery/skate-kid-focus.jpg` | Locked In | square |
+| Image | Caption | Why Remove |
+|-------|---------|------------|
+| `battle-ropes.jpg` | Battle Ropes Burn | Stock photo, not real event |
+| `kettlebell.jpg` | Kettlebell Power | Stock photo, not real event |
+| `box-jump.jpg` | Box Jump Explosiveness | Stock photo, not real event |
+| `deadlift.jpg` | Deadlift Form | Stock photo, not real event |
+| `sprint.jpg` | Full Speed | Stock photo, not real event |
+| `female-sprint.jpg` | Blazing the Track | Stock photo, not real event |
 
-The images are intentionally ordered to tell a narrative arc: group events and energy first, then personal portraits and family moments -- blending naturally with the existing community and events content.
+This brings the gallery down from 35 items to 29 (6 videos + 23 authentic photos).
 
-## 2. Video Audio Unmute Feature
+## 2. Performance Optimizations
 
-Currently all videos are permanently `muted`. The update adds an unmute/mute toggle button so visitors can hear the audio:
+### Lazy-load videos with Intersection Observer
+- Videos currently all load `preload="metadata"` on page load -- 6 video files hitting the network at once
+- Switch to loading video `src` only when the tile scrolls into view using IntersectionObserver
+- Show a lightweight placeholder/skeleton until the video is near the viewport
 
-- A small speaker icon button appears in the bottom-right corner of each video tile
-- Videos still start muted (best practice for autoplay)
-- Tapping the speaker icon toggles audio on/off
-- The icon switches between a "speaker with X" (muted) and "speaker with waves" (unmuted) state
-- Uses the `SpeakerSimpleSlash` and `SpeakerSimpleHigh` icons from `@phosphor-icons/react`
+### Staggered image reveal animation
+- Images fade in smoothly as they enter the viewport using a lightweight CSS-only approach (no heavy JS animation library)
+- Each tile gets a subtle `opacity 0 -> 1` and slight `translateY` entrance with CSS `animation` triggered by an IntersectionObserver adding a class
+
+### Skeleton loading states
+- Show subtle pulse placeholders in each tile until the image/video is loaded
+- Use the `onLoad` event on images to swap skeleton for content
+
+### Video poster frames
+- Add `poster` attribute to videos so a frame shows immediately without loading the full video file
+- Use `preload="none"` instead of `preload="metadata"` for off-screen videos
+
+### Smoother filter transitions
+- Add `transition-opacity` when switching categories so items fade rather than pop in/out
 
 ## Technical Changes
 
 ### File: `src/pages/Gallery.tsx`
-- Import 9 new images from `src/assets/gallery/`
-- Add 9 new entries to the `mediaItems` array with categories "community" and "events"
-- Update the `VideoTile` component:
-  - Add `muted` as a state variable (default `true`) instead of a static attribute
-  - Add a mute/unmute toggle button overlaid on the video
-  - Use Phosphor `SpeakerSimpleSlash` / `SpeakerSimpleHigh` icons
+- Remove 6 activity image imports and their `mediaItems` entries
+- Add IntersectionObserver-based lazy loading for `VideoTile` (only set `src` when near viewport)
+- Add `onLoad` state to `ImageTile` for skeleton-to-image transition
+- Add staggered fade-in entrance animation using a lightweight observer
+- Add smooth category filter transitions
+- Change video `preload` from `"metadata"` to `"none"` for better initial load
 
+### File: `src/index.css` (minor)
+- Add a `@keyframes gallery-fade-in` animation for the staggered tile entrance
+
+No other files change.
