@@ -113,7 +113,7 @@ const Footer = () => {
         <div className="border-t border-primary-foreground/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-2">
             <p className="text-xs text-primary-foreground/50">
-              © {new Date().getFullYear()} 2004 M00VE Experience by Fitness Religion.
+              © {new Date().getFullYear()} {isFitnessReligionPage ? 'Fitness Religion Company. All rights reserved.' : '2004 M00VE Experience by Fitness Religion.'}
             </p>
             <p className="text-xs text-primary-foreground/40">
               Strategy & Creative by <span className="text-accent">Digital Creatives Hub</span>
