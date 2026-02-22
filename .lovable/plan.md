@@ -1,38 +1,70 @@
 
 
-# Add Google Tag Manager (GTM) to Centralize Tracking
+# Gallery Page — Curated Visual Storytelling
 
-## Why GTM
+## Overview
 
-You're already running Meta Pixel and plan to add TikTok Pixel. GTM acts as a single container where you can manage both (and any future scripts) from a web dashboard — no code changes needed after this one-time setup.
+A dedicated `/gallery` page that showcases the Fitness Religion and M00VE story through a cinematic, curated layout mixing **photos and videos**. Designed to grow — you'll upload content in batches and the page will accommodate new media seamlessly.
 
-## What You Need First
+## Page Structure
 
-Before I can implement this, you'll need to:
-1. Go to [tagmanager.google.com](https://tagmanager.google.com) and sign in with any Google account
-2. Create a new container for your site (select "Web" as the platform)
-3. Copy your Container ID — it looks like `GTM-XXXXXXX`
+### 1. Hero Banner
+- Reuses the `InnerPageHero` component with title "THE GALLERY" and accent word "GALLERY"
+- Subtitle: "Every frame tells a story."
 
-Once GTM is installed, you can move your Meta Pixel and TikTok Pixel into GTM tags via the dashboard, keeping your codebase clean.
+### 2. Gallery Grid
+A masonry-style responsive grid that supports both **images and videos**:
+- Mixed aspect ratios for editorial feel (tall, wide, square tiles)
+- Each item gets a hover overlay with caption text (reusing the `GalleryTile` hover pattern from the CommunitySection)
+- Videos play inline on hover/tap with muted autoplay, showing a poster frame when idle
+- Scroll-triggered fade-in animations using `useScrollAnimation`
 
-## Implementation
+### 3. Category Filter (optional, future-ready)
+- Simple pill-based filter bar at the top (e.g., "All", "Events", "Training", "Community")
+- Defaults to "All" — no filtering logic needed initially, just the UI scaffold so categories can be added as content grows
 
-### File: `index.html`
+### 4. Bottom CTA
+- Pull quote + link back to `/challenge#register`
 
-1. Add the GTM `<script>` snippet inside `<head>` (before the existing Meta Pixel script)
-2. Add the GTM `<noscript>` iframe immediately after the opening `<body>` tag (before the existing Meta noscript)
+## Content Handling
 
-The GTM code follows the same pattern as the Meta Pixel you already have — a script tag in the head and a noscript fallback in the body.
+### Initial Batch (this upload)
+- 4 videos copied to `public/gallery/` (videos are too large for src/assets bundling)
+- All existing community photos from `src/assets/community/` and `public/images/` will be included as the photo foundation
+- Each media item defined in a data array with: `src`, `type` (image/video), `caption`, `aspect` (tall/wide/square)
 
-## After Installation
+### Future Batches
+- You simply upload more files, I add them to the data array — the grid auto-accommodates
 
-From the GTM dashboard you can:
-- Move Meta Pixel into a GTM tag (and remove it from the HTML)
-- Add TikTok Pixel as a GTM tag
-- Add Google Analytics, Google Ads, or any other tracker
-- Set up triggers (e.g., fire CompleteRegistration on form submit) without code changes
+## Technical Details
 
-## What I Need From You
+### New Files
+| File | Purpose |
+|------|---------|
+| `src/pages/Gallery.tsx` | Gallery page component with masonry grid, video support, and scroll animations |
 
-Please share your GTM Container ID (e.g., `GTM-XXXXXXX`) so I can add it to the site.
+### Modified Files
+| File | Change |
+|------|--------|
+| `src/App.tsx` | Add `/gallery` route |
+| `src/components/Header.tsx` | Add "Gallery" nav link (between "About" and "Leaderboard") |
+
+### Video Handling
+- Videos copied to `public/gallery/` directory (not bundled via Vite)
+- `<video>` elements with `muted`, `loop`, `playsInline` attributes
+- Play on hover (desktop) / play on tap (mobile) via `onMouseEnter`/`onMouseLeave` events
+- Poster frame shows first frame when paused
+
+### Asset Copies
+- `WhatsApp_Video_2026-02-21_at_17.50.58_1.mp4` to `public/gallery/video-1.mp4`
+- `WhatsApp_Video_2026-02-21_at_17.50.58.mp4` to `public/gallery/video-2.mp4`
+- `WhatsApp_Video_2026-02-21_at_17.55.10.mp4` to `public/gallery/video-3.mp4`
+- `WhatsApp_Video_2026-02-21_at_17.55.28.mp4` to `public/gallery/video-4.mp4`
+
+### Styling
+- Follows the existing "High-Octane Urban Performance" visual direction
+- Dark background (`bg-primary`), secondary/accent color accents
+- Masonry grid using CSS `columns` (2 cols mobile, 3 cols tablet, 4 cols desktop)
+- Gallery tiles with the same gradient overlay + hover caption pattern from CommunitySection
+- Video tiles get a small play icon badge in the corner
 
