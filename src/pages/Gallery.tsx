@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import InnerPageHero from '@/components/sections/InnerPageHero';
-import { useScrollAnimation, useStaggerAnimation, animationVariants } from '@/hooks/useScrollAnimation';
 import { Play, SpeakerSimpleSlash, SpeakerSimpleHigh } from '@phosphor-icons/react';
 
 // --- Media data -----------------------------------------------------------
@@ -120,12 +119,12 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
     }
   };
 
-  const aspectClass =
-    item.aspect === 'tall' ? 'aspect-[3/4]' : item.aspect === 'wide' ? 'aspect-video' : 'aspect-square';
+  const heightClass =
+    item.aspect === 'tall' ? 'h-[400px] sm:h-[450px]' : item.aspect === 'wide' ? 'h-[220px] sm:h-[250px]' : 'h-[280px] sm:h-[300px]';
 
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl break-inside-avoid mb-4 cursor-pointer ${aspectClass}`}
+      className={`group relative overflow-hidden rounded-xl break-inside-avoid mb-4 cursor-pointer ${heightClass}`}
       onMouseEnter={handlePlay}
       onMouseLeave={handlePause}
       onClick={playing ? handlePause : handlePlay}
@@ -172,11 +171,11 @@ const VideoTile = ({ item, index }: { item: MediaItem; index: number }) => {
 // --- Image tile ------------------------------------------------------------
 
 const ImageTile = ({ item }: { item: MediaItem }) => {
-  const aspectClass =
-    item.aspect === 'tall' ? 'aspect-[3/4]' : item.aspect === 'wide' ? 'aspect-video' : 'aspect-square';
+  const heightClass =
+    item.aspect === 'tall' ? 'h-[400px] sm:h-[450px]' : item.aspect === 'wide' ? 'h-[220px] sm:h-[250px]' : 'h-[280px] sm:h-[300px]';
 
   return (
-    <div className={`group relative overflow-hidden rounded-xl break-inside-avoid mb-4 ${aspectClass}`}>
+    <div className={`group relative overflow-hidden rounded-xl break-inside-avoid mb-4 ${heightClass}`}>
       <img
         src={item.src}
         alt={item.caption}
@@ -198,7 +197,6 @@ const ImageTile = ({ item }: { item: MediaItem }) => {
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
-  const { ref: gridRef, isVisible: gridVisible } = useScrollAnimation();
 
   const filtered =
     activeCategory === 'All'
@@ -230,8 +228,8 @@ const Gallery = () => {
 
           {/* Masonry grid */}
           <div
-            ref={gridRef}
             className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4"
+            style={{ columnFill: 'balance' }}
           >
             {filtered.map((item, i) =>
               item.type === 'video' ? (
