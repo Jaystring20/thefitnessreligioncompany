@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import communityKickDuoImg from '@/assets/community/community-kick-duo.jpg';
 import communityLeapImg from '@/assets/community/community-leap.jpg';
 import communityMagentaImg from '@/assets/community/community-magenta.jpg';
@@ -8,6 +9,19 @@ import communityCrewImg from '@/assets/community/community-crew.jpg';
 import communityMcJumpImg from '@/assets/community/community-mc-jump.jpg';
 import communityMcKickImg from '@/assets/community/community-mc-kick.jpg';
 import cultureOfFitnessImg from '@/assets/community/culture-of-fitness.jpg';
+
+// Extra gallery images for the slider
+import trioStanding from '@/assets/gallery/trio-standing.jpg';
+import trioSquat from '@/assets/gallery/trio-squat.jpg';
+import jumpEnergy from '@/assets/gallery/jump-energy.jpg';
+import glamPose from '@/assets/gallery/glam-pose.jpg';
+import muscleFlex from '@/assets/gallery/muscle-flex.jpg';
+import speakerChill from '@/assets/gallery/speaker-chill.jpg';
+import djVibes from '@/assets/gallery/dj-vibes.jpg';
+import confidentQueen from '@/assets/gallery/confident-queen.jpg';
+import strikerPose from '@/assets/gallery/striker-pose.jpg';
+import duoStance from '@/assets/gallery/duo-stance.jpg';
+
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 interface GalleryPhoto {
@@ -19,25 +33,29 @@ interface GalleryPhoto {
 const row1: GalleryPhoto[] = [
   { src: communityLeapImg,       caption: 'Pure liberation',       position: 'object-top' },
   { src: communityKickDuoImg,    caption: 'The city is your gym',  position: 'object-center' },
-  { src: '/images/fr-coaching-3.jpg', caption: 'Arms wide open',  position: 'object-center' },
+  { src: trioStanding,           caption: 'Fit & Fierce',          position: 'object-center' },
   { src: communityMagentaImg,    caption: 'Bold. Fearless. You.',  position: 'object-top' },
   { src: communityMcJumpImg,     caption: 'Elevation',             position: 'object-top' },
-  { src: '/images/fr-coaching-1.jpg', caption: 'Coach in motion', position: 'object-center' },
+  { src: jumpEnergy,             caption: 'Full Send',             position: 'object-center' },
   { src: communityConnectImg,    caption: 'Stronger together',     position: 'object-top' },
   { src: cultureOfFitnessImg,    caption: 'Culture of Fitness',    position: 'object-center' },
+  { src: confidentQueen,         caption: 'Confident & Ready',     position: 'object-top' },
   { src: communityDancerImg,     caption: 'Every step counts',     position: 'object-top' },
+  { src: muscleFlex,             caption: 'Raw Power',             position: 'object-center' },
 ];
 
 const row2: GalleryPhoto[] = [
   { src: communitySmileImg,      caption: 'Joy is the goal',       position: 'object-top' },
-  { src: '/images/fr-coaching-2.jpg', caption: 'Everyone moves',  position: 'object-center' },
+  { src: glamPose,               caption: 'Style Meets Strength',  position: 'object-center' },
   { src: communityCrewImg,       caption: 'Your crew awaits',      position: 'object-center' },
   { src: communityMcKickImg,     caption: 'Move with power',       position: 'object-center' },
-  { src: '/images/fr-coaching-4.jpg', caption: 'Lead the stretch', position: 'object-center' },
-  { src: cultureOfFitnessImg,    caption: 'Culture of Fitness',    position: 'object-top' },
+  { src: djVibes,                caption: 'DJ Vibes',              position: 'object-center' },
+  { src: trioSquat,              caption: 'Squad Low',             position: 'object-center' },
+  { src: duoStance,              caption: 'Built Different',       position: 'object-center' },
+  { src: speakerChill,           caption: 'Sound Check',           position: 'object-center' },
   { src: communityDancerImg,     caption: 'Every step counts',     position: 'object-top' },
   { src: communityLeapImg,       caption: 'Pure liberation',       position: 'object-top' },
-  { src: communityMagentaImg,    caption: 'Bold. Fearless. You.',  position: 'object-top' },
+  { src: strikerPose,            caption: 'Strike a Pose',         position: 'object-top' },
 ];
 
 const GalleryTile = ({ photo }: { photo: GalleryPhoto }) => (
@@ -47,16 +65,12 @@ const GalleryTile = ({ photo }: { photo: GalleryPhoto }) => (
       alt={photo.caption}
       className={`w-full h-full object-cover ${photo.position} group-hover:scale-105 transition-transform duration-700`}
     />
-    {/* Base gradient overlay */}
     <div className="absolute inset-0 bg-gradient-to-t from-primary/75 via-primary/20 to-transparent" />
-    {/* Hover overlay */}
     <div className="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-    {/* Caption — slides up on hover */}
     <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
       <div className="w-6 h-0.5 bg-secondary mb-2" />
       <p className="text-primary-foreground text-sm font-bold tracking-wide uppercase">{photo.caption}</p>
     </div>
-    {/* Corner accent on hover */}
     <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-secondary/0 group-hover:border-secondary/60 transition-all duration-300 rounded-tr-sm" />
   </div>
 );
@@ -66,12 +80,10 @@ const CommunitySection = () => {
 
   return (
     <section className="relative bg-primary overflow-hidden py-24 md:py-32">
-      {/* Top/bottom rules */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/25 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/25 to-transparent" />
 
       <div className="relative z-10">
-        {/* Header */}
         <div
           ref={headerRef}
           className={`section-header max-w-3xl mx-auto px-4 transition-all duration-700 ${
@@ -111,9 +123,23 @@ const CommunitySection = () => {
           </div>
         </div>
 
+        {/* View Gallery CTA */}
+        <div
+          className={`mt-12 text-center transition-all duration-700 delay-300 ${
+            headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
+        >
+          <Link
+            to="/gallery"
+            className="inline-block bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 py-3 rounded-lg border-2 border-accent transition-colors"
+          >
+            View Full Gallery →
+          </Link>
+        </div>
+
         {/* Bottom pull quote */}
         <div
-          className={`mt-14 text-center px-4 transition-all duration-700 delay-500 ${
+          className={`mt-10 text-center px-4 transition-all duration-700 delay-500 ${
             headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
