@@ -48,7 +48,7 @@ const Header = () => {
   const [eventsOpen, setEventsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery', '/community'].includes(location.pathname) || location.pathname.startsWith('/community/');
+  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery', '/community', '/auth'].includes(location.pathname) || location.pathname.startsWith('/community/');
   const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
   const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 
