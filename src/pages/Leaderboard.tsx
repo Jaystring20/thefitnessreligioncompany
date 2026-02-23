@@ -209,6 +209,28 @@ const Leaderboard = () => {
         </div>
       </section>
 
+      {/* Prize Banner */}
+      <section className="bg-primary border-y border-secondary/10">
+        <div className="section-container py-10">
+          <p className="text-center text-xs uppercase tracking-[0.2em] text-primary-foreground/40 font-bold mb-6">Prizes At Stake</p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 max-w-3xl mx-auto">
+            {[
+              { emoji: '🥇', amount: '₦1,000,000', label: '1st Place' },
+              { emoji: '🥈', amount: '₦500,000', label: '2nd Place' },
+              { emoji: '🥉', amount: '₦300,000', label: '3rd Place' },
+            ].map((p) => (
+              <div key={p.label} className="flex items-center gap-3 bg-primary-light border border-secondary/10 rounded-xl px-6 py-3">
+                <span className="text-2xl">{p.emoji}</span>
+                <div>
+                  <p className="text-secondary font-display text-xl">{p.amount}</p>
+                  <p className="text-primary-foreground/50 text-xs">{p.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Join CTA */}
       <section className="bg-background py-16 md:py-20">
         <div className="section-container text-center space-y-6">
@@ -216,8 +238,8 @@ const Leaderboard = () => {
           <h2 className="text-foreground">Ready to <span className="text-accent">Join The Challenge</span>?</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">Don't just watch — get on the leaderboard. Join thousands of participants pushing their limits every day.</p>
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-8 py-6 rounded-full" asChild>
-            <Link to="/contact">
-              Join Now <HugeiconsIcon icon={ArrowRight02Icon} size={20} />
+            <Link to="/challenge#register">
+              Register Now <HugeiconsIcon icon={ArrowRight02Icon} size={20} />
             </Link>
           </Button>
         </div>

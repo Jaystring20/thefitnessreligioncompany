@@ -44,7 +44,7 @@ const HowItWorksSection = () => {
       number: '04',
       title: 'WIN',
       description:
-        'Earn digital trophies, exclusive rewards, and the ultimate bragging rights. Builders get recognised.',
+        'Top the leaderboard and win ₦1,000,000 (1st), ₦500,000 (2nd), or ₦300,000 (3rd). Plus digital trophies and exclusive rewards.',
       icon: Award01Icon,
       accent: 'secondary',
     },

@@ -1,6 +1,7 @@
 import HeroSection from '@/components/sections/HeroSection';
 import ProblemSection from '@/components/sections/ProblemSection';
 import SolutionSection from '@/components/sections/SolutionSection';
+import PrizeSection from '@/components/sections/PrizeSection';
 import CultureStatementSection from '@/components/sections/CultureStatementSection';
 import ActivitiesSection from '@/components/sections/ActivitiesSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
@@ -31,6 +32,7 @@ const Challenge = () => {
       <PartnersBar />
       <ProblemSection />
       <SolutionSection />
+      <PrizeSection />
       <CultureStatementSection />
       <ActivitiesSection />
       <section id="how-it-works">

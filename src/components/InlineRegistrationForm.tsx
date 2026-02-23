@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { FlashIcon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
+import { FlashIcon, ArrowRight02Icon, UserGroupIcon, BarChartIcon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -29,9 +29,9 @@ const hubCategoryPlaceholders: Record<string, string> = {
 };
 
 const InlineRegistrationForm = () => {
-  const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formData, setFormData] = useState({
     full_name: '',
@@ -90,7 +90,7 @@ const InlineRegistrationForm = () => {
         title: "🎉 You're In!",
         description: "Welcome to the 2004 M00VE Experience. Check your email for confirmation.",
       });
-      navigate('/leaderboard');
+      setIsSuccess(true);
     } catch (err: any) {
       const message = err?.message || '';
       toast({
@@ -104,6 +104,36 @@ const InlineRegistrationForm = () => {
       setIsSubmitting(false);
     }
   };
+
+  if (isSuccess) {
+    return (
+      <div className="max-w-2xl mx-auto text-center space-y-8 py-8">
+        <div className="w-20 h-20 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mx-auto">
+          <HugeiconsIcon icon={CheckmarkCircle02Icon} size={40} className="text-accent" />
+        </div>
+        <div>
+          <h3 className="text-primary-foreground text-2xl font-display mb-2">You're Registered! 🎉</h3>
+          <p className="text-primary-foreground/60">Your spot in the 2004 M00VE Experience is secured. Here's what to do next:</p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold px-8 py-6 rounded-xl group" asChild>
+            <Link to="/community">
+              <HugeiconsIcon icon={UserGroupIcon} size={20} className="mr-2" />
+              Join a Community Hub
+              <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
+            </Link>
+          </Button>
+          <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground font-bold px-8 py-6 rounded-xl group" asChild>
+            <Link to="/leaderboard">
+              <HugeiconsIcon icon={BarChartIcon} size={20} className="mr-2" />
+              View Leaderboard
+              <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-2xl mx-auto">
