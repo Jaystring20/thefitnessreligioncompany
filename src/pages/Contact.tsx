@@ -18,6 +18,7 @@ const Contact = () => {
     phone: '',
     interest: '',
     message: '',
+    _hp_field: '',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,7 +35,7 @@ const Contact = () => {
         title: "Message Sent!",
         description: "Thank you for your interest. We'll get back to you shortly.",
       });
-      setFormData({ name: '', email: '', phone: '', interest: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', interest: '', message: '', _hp_field: '' });
     } catch (err) {
       console.error('Contact form error:', err);
       toast({
@@ -126,6 +127,19 @@ const Contact = () => {
                     className="mt-1"
                   />
                 </div>
+                {/* Honeypot field — hidden from real users, bots fill it */}
+                <div className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" aria-hidden="true" tabIndex={-1}>
+                  <Label htmlFor="hp_contact">Leave blank</Label>
+                  <Input
+                    id="hp_contact"
+                    name="_hp_field"
+                    value={formData._hp_field}
+                    onChange={(e) => setFormData(prev => ({ ...prev, _hp_field: e.target.value }))}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <Button type="submit" size="lg" disabled={isSubmitting} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-full">
                   {isSubmitting ? 'Sending...' : 'Send Message'}
                 </Button>
