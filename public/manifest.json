@@ -1,11 +1,11 @@
 {
-  "name": "Innerspace Integrations and Innovation",
-  "short_name": "Innerspace",
-  "description": "Nigerian interior decorating studio offering guided design journeys for homes, offices, and businesses.",
+  "name": "Fitness Religion Company",
+  "short_name": "Fitness Religion",
+  "description": "A movement built to inspire thousands. One challenge. One community. One legacy.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F2ED",
-  "theme_color": "#0D9488",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "orientation": "portrait-primary",
   "icons": [
     {
