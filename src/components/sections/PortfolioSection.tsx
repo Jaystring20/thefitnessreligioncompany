@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Calendar01Icon, Location01Icon, AwardIcon, MusicNote01Icon, Dumbbell01Icon, Medal02Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import type { IconSvgElement } from '@hugeicons/react';
@@ -140,6 +141,13 @@ const EventSection = () => {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="text-center mt-8">
+            <Button asChild variant="outline" className="border-accent/40 text-accent hover:bg-accent/10 hover:border-accent font-semibold">
+              <Link to="/events">
+                Explore All Events <HugeiconsIcon icon={ArrowRight02Icon} size={16} className="ml-1.5" />
+              </Link>
+            </Button>
           </div>
         </div>
 
