@@ -16,6 +16,11 @@ import CommunityHub from "./pages/CommunityHub";
 import CommunityHubDetail from "./pages/CommunityHubDetail";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminRegistrations from "./pages/admin/AdminRegistrations";
+import AdminHubs from "./pages/admin/AdminHubs";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminContacts from "./pages/admin/AdminContacts";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +42,11 @@ const App = () => (
           <Route path="/community" element={<Layout><CommunityHub /></Layout>} />
           <Route path="/community/:slug" element={<Layout><CommunityHubDetail /></Layout>} />
           <Route path="/auth" element={<Layout><Auth /></Layout>} />
+          <Route path="/admin" element={<Layout><AdminDashboard /></Layout>} />
+          <Route path="/admin/registrations" element={<Layout><AdminRegistrations /></Layout>} />
+          <Route path="/admin/hubs" element={<Layout><AdminHubs /></Layout>} />
+          <Route path="/admin/users" element={<Layout><AdminUsers /></Layout>} />
+          <Route path="/admin/contacts" element={<Layout><AdminContacts /></Layout>} />
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
       </BrowserRouter>

@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-new.png';
+import { useAdmin } from '@/hooks/useAdmin';
 import {
   Sheet,
   SheetContent,
@@ -48,6 +49,7 @@ const Header = () => {
   const [eventsOpen, setEventsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const { isAdmin } = useAdmin();
   const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery', '/community', '/auth'].includes(location.pathname) || location.pathname.startsWith('/community/');
   const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
   const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
@@ -148,6 +150,16 @@ const Header = () => {
                 </Link>
               );
             })}
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  location.pathname.startsWith('/admin') ? 'text-accent' : 'text-primary-foreground/80 hover:text-accent'
+                }`}
+              >
+                Admin
+              </Link>
+            )}
           </nav>
 
           {/* Right Side Actions */}
@@ -250,6 +262,19 @@ const Header = () => {
                       </Link>
                     );
                   })}
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 ${
+                        location.pathname.startsWith('/admin')
+                          ? 'text-accent bg-primary-foreground/5'
+                          : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
+                      }`}
+                    >
+                      Admin
+                    </Link>
+                  )}
                   <Button
                     className="mt-4 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
                     asChild
