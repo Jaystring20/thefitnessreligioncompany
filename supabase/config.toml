@@ -2,3 +2,6 @@ project_id = "kmdsgyzgyfagkevrhtof"
 
 [functions.register-challenge]
 verify_jwt = false
+
+[functions.contact-form]
+verify_jwt = false
