@@ -1,15 +1,17 @@
 import { useEffect, useState, useRef } from 'react';
 import communityLeapImg from '@/assets/community/community-leap.jpg';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowRight02Icon, FlashIcon, UserGroupIcon, Calendar01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { ArrowRight02Icon, FlashIcon, UserGroupIcon, Calendar01Icon, Tick02Icon, PlayIcon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
 import CountdownTimer from '@/components/CountdownTimer';
+import ManifestoVideoDialog from '@/components/ManifestoVideoDialog';
 
 const HeroSection = () => {
   const [scrollY, setScrollY] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const shakeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [manifestoOpen, setManifestoOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -192,8 +194,9 @@ const HeroSection = () => {
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform group-hover:translate-x-2" />
             </a>
           </Button>
-          <Button size="lg" variant="outline" disabled className="border-2 border-secondary/40 text-secondary/50 bg-transparent font-bold text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full w-full sm:w-auto cursor-not-allowed opacity-60">
-            MANIFESTO VIDEO — COMING SOON
+          <Button size="lg" variant="outline" className="border-2 border-secondary/40 text-secondary hover:text-primary-foreground hover:bg-secondary/20 bg-transparent font-bold text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full w-full sm:w-auto group" onClick={() => setManifestoOpen(true)}>
+            <HugeiconsIcon icon={PlayIcon} size={18} className="shrink-0" />
+            WATCH THE MANIFESTO
           </Button>
         </div>
 
@@ -217,6 +220,7 @@ const HeroSection = () => {
         </div>
       </div>
 
+      <ManifestoVideoDialog open={manifestoOpen} onOpenChange={setManifestoOpen} />
     </section>);
 
 };
