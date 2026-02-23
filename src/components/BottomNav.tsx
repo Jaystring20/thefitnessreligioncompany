@@ -1,4 +1,4 @@
-import { House, CalendarBlank, Users, ClipboardText } from '@phosphor-icons/react';
+import { House, CalendarBlank, Users, Trophy, ClipboardText } from '@phosphor-icons/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -6,6 +6,7 @@ const tabs = [
   { icon: House, label: 'Home', href: '/' },
   { icon: CalendarBlank, label: 'Events', href: '/events' },
   { icon: Users, label: 'Community', href: '/community' },
+  { icon: Trophy, label: 'Board', href: '/leaderboard' },
   { icon: ClipboardText, label: 'Register', href: '/challenge#register' },
 ];
 
@@ -36,7 +37,7 @@ const BottomNav = () => {
                   : 'text-primary-foreground/50 active:text-accent'
               }`}
             >
-              <Icon size={22} weight={isActive ? 'fill' : 'duotone'} />
+              <Icon size={20} weight={isActive ? 'fill' : 'duotone'} />
               <span className="text-[10px] font-medium leading-none">{label}</span>
             </Link>
           );
