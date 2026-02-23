@@ -13,6 +13,7 @@ import FAQSection from '@/components/sections/FAQSection';
 import FinalCTASection from '@/components/sections/FinalCTASection';
 import PartnersBar from '@/components/PartnersBar';
 import LeaderboardPreview from '@/components/sections/LeaderboardPreview';
+import ManifestoSection from '@/components/sections/ManifestoSection';
 
 const Challenge = () => {
   return (
@@ -29,6 +30,7 @@ const Challenge = () => {
           <div className="w-1.5 h-3 bg-secondary rounded-full animate-pulse-soft" />
         </button>
       </div>
+      <ManifestoSection />
       <PartnersBar />
       <ProblemSection />
       <SolutionSection />
