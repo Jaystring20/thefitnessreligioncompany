@@ -1,61 +1,52 @@
 
 
-# Integrate Manifesto Video into 2004 M00VE Experience
+# Project Report Page — Downloadable & Shareholder-Ready
 
-## What's Changing
+## Overview
 
-The uploaded video (`IMG_7051_1_1.mp4`) is the long-awaited Manifesto Video. We'll copy it into the project and make two key changes:
+Create a new `/project-report` page that presents a comprehensive, professionally styled summary of everything built for the Fitness Religion PWA. The page will be print-optimized and include a "Download as PDF" button using the browser's native `window.print()` with print-specific CSS.
 
-1. **Enable the "MANIFESTO VIDEO" button** in the Hero section -- currently disabled with "COMING SOON". It will open a cinematic full-screen dialog to play the video.
-2. **Add a dedicated Manifesto Video section** on the Challenge page (between the scroll indicator and PartnersBar) for visitors who scroll past the hero without clicking the button.
+## What Gets Built
 
----
+### New File: `src/pages/ProjectReport.tsx`
 
-## Step 1: Copy the Video Asset
+A single, long-form report page with these sections:
 
-Copy `user-uploads://IMG_7051_1_1.mp4` to `public/gallery/manifesto-video.mp4` (public folder since video files shouldn't go through the JS bundler).
+1. **Cover / Header** — Fitness Religion logo, project title ("Fitness Religion PWA — Project Deliverables Report"), date, and a "Download PDF" button
+2. **Executive Summary** — High-level stats: 18 routes, 50+ sections, 7 DB tables, 2 edge functions, full PWA with offline support
+3. **Pages & Routes Inventory** — Table listing all 18 routes with page name, path, description, and section count
+4. **Section-by-Section Breakdown** — Expandable/accordion groups for each major page (Home, Challenge, Gallery, Events, etc.) listing every section component
+5. **PWA Capabilities** — Checklist-style summary: Service Worker, Web Manifest, iOS install prompt, Android install prompt, offline caching, bottom nav, safe-area handling
+6. **Backend Infrastructure** — Table of all 7 database tables with column counts and purpose; edge functions list; auth system overview; RLS policies
+7. **Authentication & Admin** — Auth flow description, role-based access, 4 admin pages with their features
+8. **Component Library** — Count and categorized list of 37+ custom components and 5 custom hooks
+9. **Analytics & Tracking** — Google Tag Manager and Meta Pixel integration details
+10. **Tech Stack Summary** — Visual grid of technologies: React, TypeScript, Tailwind, Vite, Supabase, Radix UI, TanStack Query, etc.
 
-## Step 2: Create `ManifestoVideoDialog` Component
+### New Route in `src/App.tsx`
 
-**New file:** `src/components/ManifestoVideoDialog.tsx`
+Add `/project-report` route wrapped in `<Layout>`.
 
-A reusable dialog that:
-- Uses Radix Dialog (already installed) for a full-screen overlay
-- Plays the video with native HTML5 `<video>` controls
-- Dark cinematic backdrop (bg-black/95)
-- Auto-pauses when dialog closes
-- Close button in the top-right corner
+### Print CSS in `src/index.css`
 
-## Step 3: Update Hero Section CTA Button
-
-**File:** `src/components/sections/HeroSection.tsx`
-
-- Remove `disabled`, `cursor-not-allowed`, and `opacity-60` from the Manifesto Video button
-- Change text from "MANIFESTO VIDEO -- COMING SOON" to "WATCH THE MANIFESTO"
-- Add a Play icon (from Hugeicons)
-- Wrap with the `ManifestoVideoDialog` trigger so clicking opens the video modal
-
-## Step 4: Add Manifesto Section to Challenge Page
-
-**New file:** `src/components/sections/ManifestoSection.tsx`
-
-A standalone section with:
-- Video thumbnail/preview with a large centered play button overlay
-- Clicking opens the same `ManifestoVideoDialog`
-- Brief tagline text like "Watch the Manifesto" with a short description
-- Scroll-triggered fade-in animation (using existing `useScrollAnimation` hook)
-
-**File:** `src/pages/Challenge.tsx`
-
-Insert `<ManifestoSection />` between the scroll-down indicator and `<PartnersBar />`.
-
----
+Add a `@media print` block that:
+- Hides the header, footer, bottom nav, and "Download PDF" button
+- Removes background colors for ink-friendly output
+- Forces page breaks before major sections
+- Sets clean serif/sans typography for a formal document feel
 
 ## Technical Details
 
-- Video is served from `/gallery/manifesto-video.mp4` (static asset, no bundling)
-- Dialog uses existing `@radix-ui/react-dialog` -- no new dependencies
-- The `<video>` element uses `controls`, `playsInline`, and `preload="metadata"` for mobile compatibility
-- On dialog close, the video is paused via a `ref` to prevent background audio
-- The manifesto section video thumbnail uses the video's first frame via `poster` or a dark gradient overlay with a play icon
+- **PDF Generation**: Uses `window.print()` — no external libraries needed. The user clicks "Download PDF", the browser opens the print dialog where they can save as PDF.
+- **Styling**: Uses existing Tailwind classes and the project's design system (cards, badges, separators, tables). The on-screen version matches the brand; the print version is clean black-and-white.
+- **Data is hardcoded**: The report content is static/hardcoded since it's a snapshot of what was built. No database queries needed.
+- **Accordions**: Uses the existing Radix accordion component for the section breakdowns so the page isn't overwhelmingly long on screen (all expand for print).
+
+## Files Changed
+
+| File | Action |
+|------|--------|
+| `src/pages/ProjectReport.tsx` | Create |
+| `src/App.tsx` | Add route |
+| `src/index.css` | Add print styles |
 
