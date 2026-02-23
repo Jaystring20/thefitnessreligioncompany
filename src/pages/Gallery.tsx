@@ -70,6 +70,15 @@ import finishLineClose from '@/assets/gallery/finish-line-close.jpg';
 import sprintLineup from '@/assets/gallery/sprint-lineup.jpg';
 import sprintLineupAlt from '@/assets/gallery/sprint-lineup-alt.jpg';
 
+// Batch 7 gallery photos
+import speakerChill from '@/assets/gallery/speaker-chill.jpg';
+import trioStanding from '@/assets/gallery/trio-standing.jpg';
+import trioSquat from '@/assets/gallery/trio-squat.jpg';
+import jumpEnergy from '@/assets/gallery/jump-energy.jpg';
+import glamPose from '@/assets/gallery/glam-pose.jpg';
+import muscleFlex from '@/assets/gallery/muscle-flex.jpg';
+import bottleCloseup from '@/assets/gallery/bottle-closeup.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
@@ -130,6 +139,14 @@ const mediaItems: MediaItem[] = [
   { src: finishLineClose, type: 'image', caption: 'Victory Moment', aspect: 'wide', category: 'events' },
   { src: sprintLineup, type: 'image', caption: 'Ready to Launch', aspect: 'wide', category: 'events' },
   { src: sprintLineupAlt, type: 'image', caption: 'The Starting Line', aspect: 'wide', category: 'events' },
+  // Batch 7
+  { src: speakerChill, type: 'image', caption: 'Sound Check', aspect: 'tall', category: 'community' },
+  { src: trioStanding, type: 'image', caption: 'Fit & Fierce', aspect: 'tall', category: 'community' },
+  { src: trioSquat, type: 'image', caption: 'Squad Low', aspect: 'tall', category: 'community' },
+  { src: jumpEnergy, type: 'image', caption: 'Full Send', aspect: 'tall', category: 'events' },
+  { src: glamPose, type: 'image', caption: 'Style Meets Strength', aspect: 'tall', category: 'community' },
+  { src: muscleFlex, type: 'image', caption: 'Raw Power', aspect: 'tall', category: 'training' },
+  { src: bottleCloseup, type: 'image', caption: 'Hydrate & Hustle', aspect: 'wide', category: 'community' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
