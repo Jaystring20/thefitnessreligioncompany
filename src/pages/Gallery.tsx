@@ -58,6 +58,18 @@ import soloQueen from '@/assets/gallery/solo-queen.jpg';
 import crewGolden from '@/assets/gallery/crew-golden.jpg';
 import blueBoss from '@/assets/gallery/blue-boss.jpg';
 
+// Batch 6 gallery photos
+import bottleRep from '@/assets/gallery/bottle-rep.jpg';
+import physiqueStance from '@/assets/gallery/physique-stance.jpg';
+import sprintStartTrio from '@/assets/gallery/sprint-start-trio.jpg';
+import magentaReady from '@/assets/gallery/magenta-ready.jpg';
+import finishLineJoy from '@/assets/gallery/finish-line-joy.jpg';
+import flexSmile from '@/assets/gallery/flex-smile.jpg';
+import doubleBicep from '@/assets/gallery/double-bicep.jpg';
+import finishLineClose from '@/assets/gallery/finish-line-close.jpg';
+import sprintLineup from '@/assets/gallery/sprint-lineup.jpg';
+import sprintLineupAlt from '@/assets/gallery/sprint-lineup-alt.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
@@ -107,6 +119,17 @@ const mediaItems: MediaItem[] = [
   { src: soloQueen, type: 'image', caption: 'Own the Moment', aspect: 'tall', category: 'community' },
   { src: crewGolden, type: 'image', caption: 'Golden Hour Crew', aspect: 'wide', category: 'community' },
   { src: blueBoss, type: 'image', caption: 'Boss Energy', aspect: 'square', category: 'community' },
+  // Batch 6
+  { src: bottleRep, type: 'image', caption: 'Repping the Brand', aspect: 'tall', category: 'community' },
+  { src: physiqueStance, type: 'image', caption: 'Built for This', aspect: 'tall', category: 'training' },
+  { src: sprintStartTrio, type: 'image', caption: 'On Your Marks', aspect: 'tall', category: 'training' },
+  { src: magentaReady, type: 'image', caption: 'Set Position', aspect: 'tall', category: 'training' },
+  { src: finishLineJoy, type: 'image', caption: 'Crossing the Line', aspect: 'wide', category: 'events' },
+  { src: flexSmile, type: 'image', caption: 'All Smiles', aspect: 'tall', category: 'training' },
+  { src: doubleBicep, type: 'image', caption: 'Double Up', aspect: 'tall', category: 'training' },
+  { src: finishLineClose, type: 'image', caption: 'Victory Moment', aspect: 'wide', category: 'events' },
+  { src: sprintLineup, type: 'image', caption: 'Ready to Launch', aspect: 'wide', category: 'events' },
+  { src: sprintLineupAlt, type: 'image', caption: 'The Starting Line', aspect: 'wide', category: 'events' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
