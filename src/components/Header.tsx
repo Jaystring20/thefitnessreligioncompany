@@ -31,13 +31,14 @@ const navItems: NavItem[] = [
     label: 'Events',
     dropdown: true,
     children: [
-      { label: 'The Challenge', href: '/challenge' },
+      { label: 'Events Hub', href: '/events' },
+      { label: '2004 M00VE Challenge', href: '/challenge' },
+      { label: 'Brit Mini Marathon', href: '/events/brit-mini-marathon' },
+      { label: 'Gallery', href: '/gallery' },
       { label: 'Sponsors', href: '/sponsors' },
-      { label: 'About the M00VE', href: '/about-moove' },
     ],
   },
   { label: 'About', href: '/about' },
-  { label: 'Gallery', href: '/gallery' },
   { label: 'Leaderboard', href: '/leaderboard', live: true },
   { label: 'Community', href: '/community' },
   { label: 'Contact', href: '/contact' },
@@ -50,7 +51,7 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const { isAdmin } = useAdmin();
-  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery', '/community', '/auth'].includes(location.pathname) || location.pathname.startsWith('/community/');
+  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery', '/community', '/auth', '/events'].includes(location.pathname) || location.pathname.startsWith('/community/') || location.pathname.startsWith('/events/');
   const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
   const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 

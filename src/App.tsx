@@ -15,6 +15,8 @@ import Gallery from "./pages/Gallery";
 import CommunityHub from "./pages/CommunityHub";
 import CommunityHubDetail from "./pages/CommunityHubDetail";
 import Auth from "./pages/Auth";
+import Events from "./pages/Events";
+import BritMiniMarathon from "./pages/BritMiniMarathon";
 import NotFound from "./pages/NotFound";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminRegistrations from "./pages/admin/AdminRegistrations";
@@ -32,6 +34,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout><Index /></Layout>} />
+          <Route path="/events" element={<Layout><Events /></Layout>} />
+          <Route path="/events/brit-mini-marathon" element={<Layout><BritMiniMarathon /></Layout>} />
           <Route path="/challenge" element={<Layout><Challenge /></Layout>} />
           <Route path="/about" element={<Layout><AboutFitnessReligion /></Layout>} />
           <Route path="/about-moove" element={<Layout><About /></Layout>} />
