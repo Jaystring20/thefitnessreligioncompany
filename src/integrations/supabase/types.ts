@@ -65,6 +65,74 @@ export type Database = {
         }
         Relationships: []
       }
+      community_hubs: {
+        Row: {
+          category: Database["public"]["Enums"]["hub_category"]
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          is_verified: boolean
+          location: string | null
+          logo_url: string | null
+          name: string
+          slug: string
+        }
+        Insert: {
+          category: Database["public"]["Enums"]["hub_category"]
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_verified?: boolean
+          location?: string | null
+          logo_url?: string | null
+          name: string
+          slug: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["hub_category"]
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          is_verified?: boolean
+          location?: string | null
+          logo_url?: string | null
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      community_memberships: {
+        Row: {
+          hub_id: string
+          id: string
+          joined_at: string
+          user_id: string
+        }
+        Insert: {
+          hub_id: string
+          id?: string
+          joined_at?: string
+          user_id: string
+        }
+        Update: {
+          hub_id?: string
+          id?: string
+          joined_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_memberships_hub_id_fkey"
+            columns: ["hub_id"]
+            isOneToOne: false
+            referencedRelation: "community_hubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_submissions: {
         Row: {
           created_at: string
@@ -95,6 +163,30 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -103,7 +195,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      hub_category: "gym_club" | "campus" | "organization" | "individual_family"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -230,6 +322,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      hub_category: ["gym_club", "campus", "organization", "individual_family"],
+    },
   },
 } as const

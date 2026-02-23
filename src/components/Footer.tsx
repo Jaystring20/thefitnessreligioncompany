@@ -11,12 +11,13 @@ const quickLinks = [
   { label: 'About the M00VE', href: '/about-moove' },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Leaderboard', href: '/leaderboard' },
+  { label: 'Community Hub', href: '/community' },
   { label: 'Contact', href: '/contact' },
 ];
 
 const Footer = () => {
   const location = useLocation();
-  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery'].includes(location.pathname);
+  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery', '/community'].includes(location.pathname) || location.pathname.startsWith('/community/');
   const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
   const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 

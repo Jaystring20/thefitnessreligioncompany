@@ -12,6 +12,9 @@ import Sponsors from "./pages/Sponsors";
 import Leaderboard from "./pages/Leaderboard";
 import Contact from "./pages/Contact";
 import Gallery from "./pages/Gallery";
+import CommunityHub from "./pages/CommunityHub";
+import CommunityHubDetail from "./pages/CommunityHubDetail";
+import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +34,9 @@ const App = () => (
           <Route path="/leaderboard" element={<Layout><Leaderboard /></Layout>} />
           <Route path="/contact" element={<Layout><Contact /></Layout>} />
           <Route path="/gallery" element={<Layout><Gallery /></Layout>} />
+          <Route path="/community" element={<Layout><CommunityHub /></Layout>} />
+          <Route path="/community/:slug" element={<Layout><CommunityHubDetail /></Layout>} />
+          <Route path="/auth" element={<Layout><Auth /></Layout>} />
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
       </BrowserRouter>
