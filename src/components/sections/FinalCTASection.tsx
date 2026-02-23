@@ -129,9 +129,9 @@ const FinalCTASection = () => {
           >
             <p
               className="font-display text-secondary leading-none mb-2"
-              style={{ fontSize: 'clamp(5rem, 18vw, 12rem)' }}
+              style={{ fontSize: 'clamp(3rem, 10vw, 7rem)' }}
             >
-              2004
+              2004 Steps Challenge
             </p>
           </div>
 
