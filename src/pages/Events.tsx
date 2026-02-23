@@ -5,6 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CalendarBlank, MapPin, ArrowRight } from '@phosphor-icons/react';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { Calendar01Icon, Location01Icon } from '@hugeicons/core-free-icons';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 import marathonHero from '@/assets/marathon-hero-1.jpg';
 
@@ -119,6 +121,48 @@ const Events = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          {/* Quarterly Editions */}
+          <div className="max-w-5xl mx-auto mb-20">
+            <h3 className="text-xl md:text-2xl font-bold text-primary-foreground text-center mb-2">
+              F.R.E.E. <span className="text-secondary">Quarterly Series</span>
+            </h3>
+            <p className="text-center text-primary-foreground/50 text-sm mb-8">
+              A quarterly experiential event series by the Fitness Religion Company.
+            </p>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { edition: "Edition 1", quarter: "Q1", date: "April 4th, 2026", location: "Novare Lekki Mall, Lagos", active: true },
+                { edition: "Edition 2", quarter: "Q2", date: "Coming Soon", location: "Location TBD", active: false },
+                { edition: "Edition 3", quarter: "Q3", date: "Coming Soon", location: "Location TBD", active: false },
+                { edition: "Edition 4", quarter: "Q4", date: "Coming Soon", location: "Location TBD", active: false },
+              ].map((event, i) => (
+                <div
+                  key={i}
+                  className={`rounded-xl p-5 text-center border-2 transition-all duration-300 ${
+                    event.active
+                      ? 'border-accent bg-accent/10'
+                      : 'border-primary-foreground/10 bg-primary-foreground/5'
+                  }`}
+                >
+                  <span className={`text-xs font-bold tracking-widest ${event.active ? 'text-accent' : 'text-primary-foreground/40'}`}>
+                    {event.quarter}
+                  </span>
+                  <h5 className={`font-display text-lg mt-1 ${event.active ? 'text-primary-foreground' : 'text-primary-foreground/50'}`}>
+                    {event.edition}
+                  </h5>
+                  <div className="mt-3 space-y-1">
+                    <p className={`text-sm font-semibold flex items-center justify-center gap-1 ${event.active ? 'text-secondary' : 'text-primary-foreground/30'}`}>
+                      <HugeiconsIcon icon={Calendar01Icon} size={14} /> {event.date}
+                    </p>
+                    <p className={`text-xs flex items-center justify-center gap-1 ${event.active ? 'text-primary-foreground/60' : 'text-primary-foreground/25'}`}>
+                      <HugeiconsIcon icon={Location01Icon} size={14} /> {event.location}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Past events header */}
