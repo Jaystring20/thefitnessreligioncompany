@@ -16,7 +16,7 @@ const quickLinks = [
 
 const Footer = () => {
   const location = useLocation();
-  const isFitnessReligionPage = ['/', '/about', '/contact'].includes(location.pathname);
+  const isFitnessReligionPage = ['/', '/about', '/contact', '/gallery'].includes(location.pathname);
   const logoSrc = isFitnessReligionPage ? fitnessReligionLogo : mooveLogo;
   const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 
