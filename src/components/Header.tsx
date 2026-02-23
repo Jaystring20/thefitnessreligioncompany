@@ -1,4 +1,4 @@
-import { Moon, Sun, List, CaretDown, CaretUp } from '@phosphor-icons/react';
+import { Moon, Sun, List, CaretDown, CaretUp, ShieldCheck } from '@phosphor-icons/react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
@@ -154,11 +154,13 @@ const Header = () => {
             {isAdmin && (
               <Link
                 to="/admin"
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  location.pathname.startsWith('/admin') ? 'text-accent' : 'text-primary-foreground/80 hover:text-accent'
+                className={`p-1.5 rounded-full transition-colors duration-200 ${
+                  location.pathname.startsWith('/admin') ? 'text-accent' : 'text-primary-foreground/40 hover:text-accent hover:bg-primary-foreground/10'
                 }`}
+                aria-label="Admin dashboard"
+                title="Admin"
               >
-                Admin
+                <ShieldCheck size={18} weight="duotone" />
               </Link>
             )}
           </nav>
@@ -167,7 +169,7 @@ const Header = () => {
           <div className="flex items-center gap-3">
             <Button
               size="sm"
-              className="hidden sm:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
+              className="hidden md:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
               asChild
             >
               <a href="/challenge#register">Register Now</a>
@@ -267,23 +269,16 @@ const Header = () => {
                     <Link
                       to="/admin"
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 ${
+                      className={`px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 ${
                         location.pathname.startsWith('/admin')
                           ? 'text-accent bg-primary-foreground/5'
                           : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
                       }`}
                     >
+                      <ShieldCheck size={18} weight="duotone" />
                       Admin
                     </Link>
                   )}
-                  <Button
-                    className="mt-4 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
-                    asChild
-                  >
-                    <a href="/challenge#register" onClick={() => setMobileMenuOpen(false)}>
-                      Register Now
-                    </a>
-                  </Button>
                 </nav>
               </SheetContent>
             </Sheet>

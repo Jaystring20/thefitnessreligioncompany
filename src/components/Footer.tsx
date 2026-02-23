@@ -22,7 +22,7 @@ const Footer = () => {
   const logoAlt = isFitnessReligionPage ? 'Fitness Religion Company' : '2004 M00VE Experience';
 
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border pb-16 md:pb-0">
       <PartnersBar />
 
       <div className="bg-primary relative overflow-hidden">
