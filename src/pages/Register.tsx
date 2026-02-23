@@ -45,6 +45,7 @@ const Register = () => {
     hub_category: '',
     hub_location: '',
     terms_accepted: false as boolean,
+    _hp_field: '',
   });
 
   const updateField = (field: string, value: string | boolean) => {
@@ -78,6 +79,7 @@ const Register = () => {
           age_group: result.data.age_group || null,
           hub_category: result.data.hub_category,
           hub_location: result.data.hub_location,
+          _hp_field: formData._hp_field,
         },
       });
       if (error) throw error;
@@ -224,6 +226,12 @@ const Register = () => {
                   </Label>
                 </div>
                 {errors.terms_accepted && <p className="text-destructive text-xs">{errors.terms_accepted}</p>}
+
+                {/* Honeypot */}
+                <div className="absolute opacity-0 pointer-events-none h-0 overflow-hidden" aria-hidden="true" tabIndex={-1}>
+                  <Label htmlFor="hp_register">Leave blank</Label>
+                  <Input id="hp_register" name="_hp_field" value={formData._hp_field} onChange={e => updateField('_hp_field', e.target.value)} tabIndex={-1} autoComplete="off" />
+                </div>
 
                 <Button
                   type="submit"
