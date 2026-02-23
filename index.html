@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#0D9488" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Fitness Religion" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Innerspace" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/icon-192.png" />
     
     <!-- SEO Meta Tags -->
@@ -23,14 +24,14 @@
     
     
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/Y2zF3uaJHjh13RMvylpGg9mu4BJ3/social-images/social-1770900179571-Untitled_design_(6).png">
+    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/Y2zF3uaJHjh13RMvylpGg9mu4BJ3/social-images/social-1771839596897-Fitness_Religion_Logo.webp">
     <meta property="og:locale" content="en_NG" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     
     
-    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/Y2zF3uaJHjh13RMvylpGg9mu4BJ3/social-images/social-1770900179571-Untitled_design_(6).png">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/Y2zF3uaJHjh13RMvylpGg9mu4BJ3/social-images/social-1771839596897-Fitness_Religion_Logo.webp">
     
   
   
@@ -43,10 +44,10 @@
   
   
   
-  <meta property="og:title" content="2004 M00VE Experience | Fitness Religion Experiential Event">
-  <meta name="twitter:title" content="2004 M00VE Experience | Fitness Religion Experiential Event">
-  <meta property="og:description" content="The 2004 M00VE Experience — it&#39;s a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, bringing together thousands of participants to push their limits, build healthy habits, and create lasting community impact">
-  <meta name="twitter:description" content="The 2004 M00VE Experience — it&#39;s a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, bringing together thousands of participants to push their limits, build healthy habits, and create lasting community impact">
+  
+  
+  
+  
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -70,6 +71,10 @@ fbq('init', '1644550250027606');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
+  <meta property="og:title" content="2004 M00VE Experience | Fitness Religion Experiential Event">
+  <meta name="twitter:title" content="2004 M00VE Experience | Fitness Religion Experiential Event">
+  <meta property="og:description" content="The 2004 M00VE Experience — it&#39;s a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, bringing together thousands of participants to push their limits, build healthy habits, and create lasting community impact">
+  <meta name="twitter:description" content="The 2004 M00VE Experience — it&#39;s a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, bringing together thousands of participants to push their limits, build healthy habits, and create lasting community impact">
 </head>
 
   <body>
@@ -85,5 +90,15 @@ fbq('track', 'PageView');
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => console.log('SW registered:', registration))
+            .catch(err => console.log('SW registration failed:', err));
+        });
+      }
+    </script>
   </body>
 </html>
