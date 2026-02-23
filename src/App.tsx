@@ -18,6 +18,7 @@ import Auth from "./pages/Auth";
 import Events from "./pages/Events";
 import BritMiniMarathon from "./pages/BritMiniMarathon";
 import NotFound from "./pages/NotFound";
+import ProjectReport from "./pages/ProjectReport";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminRegistrations from "./pages/admin/AdminRegistrations";
 import AdminHubs from "./pages/admin/AdminHubs";
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/admin/hubs" element={<Layout><AdminHubs /></Layout>} />
           <Route path="/admin/users" element={<Layout><AdminUsers /></Layout>} />
           <Route path="/admin/contacts" element={<Layout><AdminContacts /></Layout>} />
+          <Route path="/project-report" element={<Layout><ProjectReport /></Layout>} />
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
       </BrowserRouter>
