@@ -2,11 +2,24 @@ import { Link } from 'react-router-dom';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CalendarBlank, MapPin, ImageSquare } from '@phosphor-icons/react';
+import { ArrowLeft, CalendarBlank, MapPin } from '@phosphor-icons/react';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
+
+import britFinishLine from '@/assets/brit-marathon/brit-finish-line.png';
+import britFlex from '@/assets/brit-marathon/brit-flex.jpeg';
+
+const photos = [
+  { src: britFinishLine, caption: 'Finish Line Vibes' },
+  { src: britFlex, caption: 'Strength on Display' },
+];
+
+const videos = [
+  { src: '/gallery/brit-marathon-1.mp4', caption: 'Marathon Day Energy' },
+];
 
 const BritMiniMarathon = () => {
   const summaryAnim = useScrollAnimation();
+  const galleryAnim = useScrollAnimation();
 
   return (
     <>
@@ -53,13 +66,50 @@ const BritMiniMarathon = () => {
             </div>
           </div>
 
-          {/* Gallery coming soon placeholder */}
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <ImageSquare size={64} weight="duotone" className="text-primary-foreground/20 mb-4" />
-            <h3 className="text-xl font-bold text-primary-foreground/40 mb-2">Gallery Coming Soon</h3>
-            <p className="text-primary-foreground/30 max-w-md">
-              Photos and videos from the Brit Mini Marathon will be added here soon. Stay tuned!
-            </p>
+          {/* Gallery */}
+          <div
+            ref={galleryAnim.ref}
+            className={`animate-on-scroll ${galleryAnim.isVisible ? 'visible' : ''}`}
+          >
+            <h3 className="text-2xl md:text-3xl font-bold text-primary-foreground text-center mb-10">
+              Event <span className="text-secondary">Highlights</span>
+            </h3>
+
+            {/* Video */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              {videos.map((v) => (
+                <div key={v.src} className="relative rounded-xl overflow-hidden group aspect-video">
+                  <video
+                    src={v.src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-primary/80 to-transparent pointer-events-none">
+                    <p className="text-sm font-semibold text-primary-foreground">{v.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Photos */}
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
+              {photos.map((p) => (
+                <div key={p.src} className="relative overflow-hidden rounded-xl mb-4 group break-inside-avoid">
+                  <img
+                    src={p.src}
+                    alt={p.caption}
+                    loading="lazy"
+                    className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <p className="text-sm font-semibold text-primary-foreground">{p.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* CTA */}
