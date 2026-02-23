@@ -1,28 +1,31 @@
 
 
-# Context-Aware Footer Copyright Text
+# Add Batch 6 Gallery Photos
 
 ## What Changes
 
-The footer copyright line in the bottom bar already switches the logo based on the current page. The copyright text should follow the same logic:
+10 new unique event and training photos will be added to the gallery. All are fresh content -- no duplicates of existing gallery images.
 
-- **Fitness Religion pages** (`/`, `/about`, `/contact`): "© 2026 Fitness Religion Company. All rights reserved."
-- **M00VE Experience pages** (all other pages): "© 2026 2004 M00VE Experience by Fitness Religion."
+## New Images and Metadata
 
-## Technical Changes
+| Upload File | Asset Name | Caption | Aspect | Category |
+|---|---|---|---|---|
+| CHZ_6773.jpg | bottle-rep.jpg | Repping the Brand | tall | community |
+| CHZ_6674.jpg | physique-stance.jpg | Built for This | tall | training |
+| CHZ_6565.jpg | sprint-start-trio.jpg | On Your Marks | tall | training |
+| CHZ_6578.jpg | magenta-ready.jpg | Set Position | tall | training |
+| CHZ_6562.jpg | finish-line-joy.jpg | Crossing the Line | wide | events |
+| CHZ_6662.jpg | flex-smile.jpg | All Smiles | tall | training |
+| CHZ_6659.jpg | double-bicep.jpg | Double Up | tall | training |
+| CHZ_6561.jpg | finish-line-close.jpg | Victory Moment | wide | events |
+| CHZ_6474.jpg | sprint-lineup.jpg | Ready to Launch | wide | events |
+| CHZ_6466.jpg | sprint-lineup-alt.jpg | The Starting Line | wide | events |
 
-### File: `src/components/Footer.tsx`
+## Technical Steps
 
-The existing `isFitnessReligionPage` boolean already detects which brand context we're in. We just use it to conditionally render the copyright text:
+1. Copy 10 images from user-uploads to `src/assets/gallery/` with descriptive filenames
+2. Add 10 import statements in `src/pages/Gallery.tsx` as "Batch 6"
+3. Append 10 new entries to the `mediaItems` array with captions, aspect ratios, and categories
 
-```
-Current (hardcoded):
-  © 2026 2004 M00VE Experience by Fitness Religion.
-
-Updated (conditional):
-  If Fitness Religion page → © 2026 Fitness Religion Company. All rights reserved.
-  If M00VE page → © 2026 2004 M00VE Experience by Fitness Religion.
-```
-
-One line change in the bottom bar section — no other files affected.
+No other files affected. Follows the exact same pattern as Batches 2-5.
 
