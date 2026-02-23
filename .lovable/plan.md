@@ -1,105 +1,119 @@
 
 
-# Community Hub - Standalone Build
+# End-to-End 2004 Steps Challenge Campaign Flow
 
-## Overview
+## Current State
 
-A new Community Hub section of the site where users can browse community categories (Gym Clubs, Campuses, Organizations, Individuals/Families), view individual hub pages with member stats, and join a community by creating an account. Pre-seeded with known Nigerian fitness clubs and universities.
+The site currently has these pieces in place but they're not fully connected:
+- **Registration form** at `/challenge#register` (inline collapsible form)
+- **Community Hub** at `/community` (hub directory with join functionality)
+- **Leaderboard** at `/leaderboard` (mock data, preview mode)
+- **Challenge page** at `/challenge` (marketing funnel with How It Works, Benefits, etc.)
 
-## Page Structure
+The problem: these pieces exist in isolation. A visitor can register for the challenge without joining a hub, the leaderboard has no real data, and the prize details (1M, 500K, 300K naira) aren't prominently featured anywhere.
 
-### 1. Community Hub Directory (`/community`)
-- Hero banner with Fitness Religion branding
-- 4 category cards: Gym Clubs, Campuses, Organizations, Individuals/Families
-- Each category expands to show its hubs with member counts
-- Search/filter functionality across all hubs
-- "Create Your Hub" CTA for unlisted communities
+---
 
-### 2. Individual Hub Pages (`/community/:slug`)
-- Hub banner with name, category, location, member count
-- Members list (public profiles: name, avatar, join date)
-- Community stats: total members, total steps, active participants
-- "Join This Hub" button (triggers auth flow if not logged in)
+## Proposed Campaign Architecture
 
-### 3. Auth Pages (`/auth`)
-- Sign up with email/password
-- Login page
-- Profile setup after signup (display name, avatar, bio)
+The flow should work like this:
 
-## Database Schema
+```text
+Promotion Link (ads, social)
+        |
+        v
+  /challenge  (The 2004 M00VE Experience page)
+        |
+        |--- Prize Section (NEW) --- 1M / 500K / 300K details
+        |--- How It Works (existing, enhanced)
+        |--- Benefits / Ambassador (existing, enhanced with prizes)
+        |
+        v
+  #register (inline form on same page)
+        |--- Select Hub Category + Hub Name
+        |--- Submit --> creates challenge_registrations record
+        |
+        v
+  /community (join a hub for team tracking)
+        |--- Auth required to join
+        |--- Hub membership enables leaderboard grouping
+        |
+        v
+  /leaderboard (real-time rankings via API integration)
+        |--- Individual + Hub-based rankings
+        |--- Prize tiers visible at top
+```
 
-### New Tables
+---
 
-**profiles**
-- `id` (uuid, FK to auth.users, PK)
-- `display_name` (text)
-- `avatar_url` (text, nullable)
-- `bio` (text, nullable)
-- `created_at` (timestamptz)
+## What Will Be Built
 
-**community_hubs**
-- `id` (uuid, PK)
-- `name` (text, unique)
-- `slug` (text, unique) -- URL-friendly name
-- `category` (enum: gym_club, campus, organization, individual_family)
-- `description` (text, nullable)
-- `location` (text, nullable)
-- `logo_url` (text, nullable)
-- `is_verified` (boolean, default false) -- pre-seeded hubs are verified
-- `created_by` (uuid, FK to auth.users, nullable)
-- `created_at` (timestamptz)
+### 1. Prize Showcase Section (NEW)
+A bold, high-impact section on the `/challenge` page positioned right after the Hero or after the Solution section, featuring:
+- **3 prize tiers** displayed as podium-style cards: 1st Place (1,000,000 naira), 2nd Place (500,000 naira), 3rd Place (300,000 naira)
+- Visual gold/silver/bronze styling consistent with the leaderboard podium
+- A strong CTA driving users to register immediately
+- This is the section that social media ads will link to directly (e.g., `/challenge#prizes`)
 
-**community_memberships**
-- `id` (uuid, PK)
-- `user_id` (uuid, FK to auth.users)
-- `hub_id` (uuid, FK to community_hubs)
-- `joined_at` (timestamptz)
-- `unique(user_id, hub_id)`
+### 2. Enhanced Benefits Section
+Update the existing "Become a 2004 Ambassador" section to prominently feature the cash prizes alongside the existing perks:
+- Add the prize amounts to the "What You Get" column
+- Make the prize tier information impossible to miss
 
-### RLS Policies
-- **profiles**: Users can read all profiles, update only their own. Auto-created via trigger on signup.
-- **community_hubs**: Anyone can read. Authenticated users can insert (create new hub). Only creator can update.
-- **community_memberships**: Anyone can read (for member counts). Authenticated users can insert/delete their own memberships.
+### 3. Smarter Registration-to-Community Flow
+After a successful registration, instead of just redirecting to `/leaderboard`, present a clear next step:
+- Show a success screen with two CTAs: "Join a Community Hub" (goes to `/community`) and "View Leaderboard" (goes to `/leaderboard`)
+- This connects registration to the community ecosystem naturally
 
-### Seed Data
-Pre-populate `community_hubs` with:
-- **Gym Clubs**: Novare Fitness Club, i-Fitness, Fitness Religion HQ, and others
-- **Campuses**: University of Lagos (UNILAG), Lagos State University (LASU), University of Ibadan, Covenant University, Babcock University, and others
-- **Organizations**: (empty -- let companies register themselves)
-- **Individual/Family**: One default "Independent Movers" hub
+### 4. Leaderboard Prize Banner
+Add a prize reminder banner at the top of the leaderboard page showing the 3 prize tiers, reinforcing the stakes and motivation.
 
-## New Files
+### 5. Challenge Details Enhancement
+Enhance the How It Works section with more specifics about the 21-day challenge:
+- Daily target: 2,004 steps minimum
+- Duration: March 14 -- April 3, 2026
+- Tracking: App integration (coming soon) + manual logging
+- Prizes clearly stated at the WIN step
 
-| File | Purpose |
-|---|---|
-| `src/pages/Auth.tsx` | Login/Signup page |
-| `src/pages/CommunityHub.tsx` | Hub directory with category browsing |
-| `src/pages/CommunityHubDetail.tsx` | Individual hub page with members and stats |
-| `src/hooks/useAuth.ts` | Auth state hook (session, user, sign in/out) |
-| `src/components/AuthForm.tsx` | Reusable login/signup form component |
-| `src/components/community/HubCard.tsx` | Hub preview card for directory |
-| `src/components/community/MemberCard.tsx` | Member profile card |
-| `src/components/community/CategoryFilter.tsx` | Category tab/filter bar |
+### 6. Navigation and Linking Updates
+- The "Register Now" header button already points to `/challenge#register` (good)
+- Add anchor `#prizes` support on the challenge page so ads can link directly to the prize section
+- Leaderboard "Join" CTA should point to `/challenge#register` instead of `/contact`
 
-## Modified Files
+---
 
-| File | Change |
-|---|---|
-| `src/App.tsx` | Add routes: `/community`, `/community/:slug`, `/auth` |
-| `src/components/Header.tsx` | Add "Community" to navigation menu; add `/community` to Fitness Religion pages |
-| `src/components/Footer.tsx` | Add `/community` to Fitness Religion pages |
+## Technical Details
 
-## Implementation Sequence
+### New Component
+- `src/components/sections/PrizeSection.tsx` -- Prize showcase with 3 tier cards, animated entry, and register CTA
 
-1. Database migration: Create enum, tables, trigger, RLS policies, and seed data
-2. Auth system: Auth page, useAuth hook, protected actions
-3. Community Hub directory page with category browsing
-4. Individual hub detail pages with member lists
-5. Join/leave hub functionality
-6. Profile setup flow after signup
-7. Navigation and branding updates
+### Modified Files
+| File | Changes |
+|------|---------|
+| `src/pages/Challenge.tsx` | Add PrizeSection after SolutionSection, add `#prizes` anchor |
+| `src/components/sections/BenefitsSection.tsx` | Add prize amounts to perks list |
+| `src/components/sections/HowItWorksSection.tsx` | Update Step 04 (WIN) description to mention cash prizes |
+| `src/components/InlineRegistrationForm.tsx` | After success, show choice: "Join a Hub" or "View Leaderboard" instead of auto-redirect |
+| `src/pages/Leaderboard.tsx` | Add prize banner below hero; fix Join CTA link from `/contact` to `/challenge#register` |
+| `src/components/sections/FinalCTASection.tsx` | Add prize mention to the perks strip |
 
-## Branding
-- `/community` and `/community/:slug` will use Fitness Religion branding (logo, copyright)
-- Color scheme follows the existing Fitness Religion page patterns (dark primary, gold secondary, orange accent)
+### No Database Changes Required
+The existing `challenge_registrations` and `community_hubs`/`community_memberships` tables already support this flow. The leaderboard API integration (connecting to the external fitness tracking app) will be a separate future phase -- for now, the leaderboard stays in preview mode with the prize information visible.
+
+### Leaderboard API Integration (Future Phase)
+You mentioned the leaderboard will integrate with an app participants download. When that app is ready, we'll:
+- Create a backend function to receive activity data from the app's API
+- Store daily step counts in a new `challenge_activity` table
+- Replace mock data with real aggregated rankings
+- This is a separate piece of work once the app API details are available
+
+---
+
+## Promotional Landing Flow
+When you start promoting, share links like:
+- `yourdomain.com/challenge` -- Full challenge page experience
+- `yourdomain.com/challenge#prizes` -- Jumps directly to prize showcase
+- `yourdomain.com/challenge#register` -- Jumps directly to registration form
+
+Each link gives a tailored entry point while keeping users on the same comprehensive page.
 
