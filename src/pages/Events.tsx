@@ -9,6 +9,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { Calendar01Icon, Location01Icon } from '@hugeicons/core-free-icons';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 import marathonHero from '@/assets/marathon-hero-1.jpg';
+import fitnessOpenDayFlyer from '@/assets/events/fitness-open-day-flyer.jpg';
 
 interface EventCard {
   title: string;
@@ -22,6 +23,17 @@ interface EventCard {
 }
 
 const events: EventCard[] = [
+  {
+    title: 'Fitness Open Day & Medical Outreach',
+    date: 'February 28, 2026',
+    location: 'Novare Mall, Sangotedo, Lagos',
+    description:
+      'A fitness and wellness open day featuring workouts, games, health checks, and networking — powered by Vaib and EHA Clinics.',
+    href: '/events/fitness-open-day',
+    image: fitnessOpenDayFlyer,
+    status: 'upcoming',
+    cta: 'View Event',
+  },
   {
     title: '2004 M00VE Experience',
     date: 'Coming Soon',
@@ -88,12 +100,16 @@ const Events = () => {
                 className="bg-primary-foreground/5 border border-accent/30 overflow-hidden hover:border-accent/60 transition-colors group"
               >
                 <CardContent className="p-0 flex flex-col md:flex-row">
-                  <div className="md:w-1/3 h-48 md:h-auto relative overflow-hidden bg-primary/50 flex items-center justify-center p-6">
+                  <div className="md:w-1/3 h-48 md:h-auto relative overflow-hidden bg-primary/50 flex items-center justify-center">
                     <img
                       src={event.image}
                       alt={event.title}
-                      className="max-h-24 md:max-h-32 w-auto object-contain"
-                      style={{ mixBlendMode: 'screen' }}
+                      className={`${
+                        event.image === mooveLogo
+                          ? 'max-h-24 md:max-h-32 w-auto object-contain p-6'
+                          : 'w-full h-full object-cover'
+                      }`}
+                      style={event.image === mooveLogo ? { mixBlendMode: 'screen' } : undefined}
                     />
                   </div>
                   <div className="p-6 md:p-8 flex-1 flex flex-col justify-center">
