@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Mail01Icon, SmartPhone01Icon, Location01Icon } from '@hugeicons/core-free-icons';
+import { Mail01Icon, Location01Icon } from '@hugeicons/core-free-icons';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -161,11 +161,11 @@ const Contact = () => {
                 </div>
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
-                    <HugeiconsIcon icon={SmartPhone01Icon} size={20} className="text-secondary" />
+                    <HugeiconsIcon icon={Mail01Icon} size={20} className="text-secondary" />
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">Phone</p>
-                    <p className="text-muted-foreground">+234 817 059 6412</p>
+                    <p className="font-semibold text-foreground">Email (Graham)</p>
+                    <p className="text-muted-foreground">grham@thefitnessreligioncompany.com.ng</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">

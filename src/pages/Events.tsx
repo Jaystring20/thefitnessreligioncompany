@@ -10,6 +10,7 @@ import { Calendar01Icon, Location01Icon } from '@hugeicons/core-free-icons';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 import marathonHero from '@/assets/marathon-hero-1.jpg';
 import fitnessOpenDayFlyer from '@/assets/events/fitness-open-day-flyer.jpg';
+import pocariSweatLogo from '@/assets/logos/pocari-sweat-logo.png';
 
 interface EventCard {
   title: string;
@@ -53,6 +54,17 @@ const events: EventCard[] = [
       'A high-energy mini marathon that brought together runners of all levels for a day of movement, music, and community.',
     href: '/events/brit-mini-marathon',
     image: marathonHero,
+    status: 'past',
+    cta: 'View Recap',
+  },
+  {
+    title: 'F.R.E.E Mini Series',
+    date: '2025',
+    location: 'Lagos, Nigeria',
+    description:
+      'A Pocari Sweat-powered experiential fitness series featuring sprints, plank challenges, and community vibes.',
+    href: '/events/free-mini-series',
+    image: pocariSweatLogo,
     status: 'past',
     cta: 'View Recap',
   },

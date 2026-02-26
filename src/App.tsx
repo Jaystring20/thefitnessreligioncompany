@@ -18,6 +18,7 @@ import Auth from "./pages/Auth";
 import Events from "./pages/Events";
 import BritMiniMarathon from "./pages/BritMiniMarathon";
 import FitnessOpenDay from "./pages/FitnessOpenDay";
+import FREEMiniSeries from "./pages/FREEMiniSeries";
 import NotFound from "./pages/NotFound";
 import ProjectReport from "./pages/ProjectReport";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -39,6 +40,7 @@ const App = () => (
           <Route path="/events" element={<Layout><Events /></Layout>} />
           <Route path="/events/brit-mini-marathon" element={<Layout><BritMiniMarathon /></Layout>} />
           <Route path="/events/fitness-open-day" element={<Layout><FitnessOpenDay /></Layout>} />
+          <Route path="/events/free-mini-series" element={<Layout><FREEMiniSeries /></Layout>} />
           <Route path="/challenge" element={<Layout><Challenge /></Layout>} />
           <Route path="/about" element={<Layout><AboutFitnessReligion /></Layout>} />
           <Route path="/about-moove" element={<Layout><About /></Layout>} />
