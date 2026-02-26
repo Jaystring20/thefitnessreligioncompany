@@ -1,11 +1,13 @@
 import HeroSection from '@/components/sections/HeroSection';
 import ProblemSection from '@/components/sections/ProblemSection';
 import SolutionSection from '@/components/sections/SolutionSection';
+import ChallengeBreakdownSection from '@/components/sections/ChallengeBreakdownSection';
 import PrizeSection from '@/components/sections/PrizeSection';
 import CultureStatementSection from '@/components/sections/CultureStatementSection';
 import ActivitiesSection from '@/components/sections/ActivitiesSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import EventSection from '@/components/sections/PortfolioSection';
+import DDayActivitiesSection from '@/components/sections/DDayActivitiesSection';
 import BenefitsSection from '@/components/sections/BenefitsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CommunitySection from '@/components/sections/CommunitySection';
@@ -34,6 +36,7 @@ const Challenge = () => {
       <PartnersBar />
       <ProblemSection />
       <SolutionSection />
+      <ChallengeBreakdownSection />
       <PrizeSection />
       <CultureStatementSection />
       <ActivitiesSection />
@@ -42,6 +45,7 @@ const Challenge = () => {
       </section>
       <BenefitsSection />
       <EventSection />
+      <DDayActivitiesSection />
       <section id="testimonials">
         <TestimonialsSection />
       </section>
