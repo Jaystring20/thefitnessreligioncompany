@@ -38,30 +38,30 @@ import {
 // ─── HERO ──────────────────────────────────────────────────────────────────
 const HeroSection = () => {
   const bgImages = [
-    { src: communityConnectImg, pos: 'center 30%', loading: 'eager' as const },
-    { src: communityDancerImg,  pos: 'center 20%', loading: 'eager' as const },
-    { src: communityMcKickImg,  pos: 'center top',  loading: 'eager' as const },
-    { src: communityMagentaImg, pos: 'center center', loading: 'lazy' as const },
-    { src: communityMcJumpImg,  pos: 'center center', loading: 'lazy' as const },
-    { src: communityCrewImg,    pos: 'center 25%',  loading: 'lazy' as const },
-  ];
+  { src: communityConnectImg, pos: 'center 30%', loading: 'eager' as const },
+  { src: communityDancerImg, pos: 'center 20%', loading: 'eager' as const },
+  { src: communityMcKickImg, pos: 'center top', loading: 'eager' as const },
+  { src: communityMagentaImg, pos: 'center center', loading: 'lazy' as const },
+  { src: communityMcJumpImg, pos: 'center center', loading: 'lazy' as const },
+  { src: communityCrewImg, pos: 'center 25%', loading: 'lazy' as const }];
+
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-20 w-full">
       {/* Full-bleed background grid — Ken Burns per cell */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 pointer-events-none">
-        {bgImages.map(({ src, pos, loading }, i) => (
-          <div key={i} className="overflow-hidden">
+        {bgImages.map(({ src, pos, loading }, i) =>
+        <div key={i} className="overflow-hidden">
             <img
-              src={src}
-              alt=""
-              loading={loading}
-              decoding="async"
-              className={`w-full h-full object-cover fr-hero-bg-img-${i}`}
-              style={{ objectPosition: pos }}
-            />
+            src={src}
+            alt=""
+            loading={loading}
+            decoding="async"
+            className={`w-full h-full object-cover fr-hero-bg-img-${i}`}
+            style={{ objectPosition: pos }} />
+
           </div>
-        ))}
+        )}
       </div>
 
       {/* Layer 1 — Radial: heaviest at centre where text lives, lighter at outer photo edges */}
@@ -84,7 +84,7 @@ const HeroSection = () => {
           {/* Badge — drops from top */}
           <div className="inline-flex items-center gap-2 border border-secondary/30 bg-secondary/5 backdrop-blur-sm rounded-full px-5 py-2.5 mb-8 fr-hero-badge">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            <span className="text-xs font-bold tracking-[0.3em] text-secondary uppercase">Powered by Fitness Religion Company</span>
+            <span className="text-xs font-bold tracking-[0.3em] text-secondary uppercase">POWERED BY THE FITNESS RELIGION COMPANY</span>
           </div>
 
           {/* Main Headline — slides from left */}
@@ -96,7 +96,7 @@ const HeroSection = () => {
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              animation: 'shimmer 4s linear infinite',
+              animation: 'shimmer 4s linear infinite'
             }}>Way Of Life.</span>
           </h1>
 
@@ -131,15 +131,15 @@ const HeroSection = () => {
           {/* Stats strip — rise from bottom, delayed */}
           <div className="flex flex-wrap justify-center gap-8 mt-12 pt-8 border-t border-primary-foreground/10 fr-hero-stats">
             {[
-              { value: '2,000+', label: 'Builders Registered' },
-              { value: '5+',     label: 'Cities & Communities' },
-              { value: '1',      label: 'Movement. Your Way.' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
+            { value: '2,000+', label: 'Builders Registered' },
+            { value: '5+', label: 'Cities & Communities' },
+            { value: '1', label: 'Movement. Your Way.' }].
+            map((stat, i) =>
+            <div key={i} className="text-center">
                 <p className="font-display italic text-2xl md:text-3xl text-secondary">{stat.value}</p>
                 <p className="text-xs text-primary-foreground/50 tracking-widest uppercase mt-1">{stat.label}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </div>
@@ -150,8 +150,8 @@ const HeroSection = () => {
           <div className="w-1.5 h-3 bg-secondary/50 rounded-full animate-pulse-soft" />
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 // ─── STATS ─────────────────────────────────────────────────────────────────
