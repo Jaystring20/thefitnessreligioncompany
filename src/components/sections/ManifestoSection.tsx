@@ -1,12 +1,19 @@
-import { useState } from 'react';
+import { useRef, useCallback } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { PlayIcon } from '@hugeicons/core-free-icons';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
-import ManifestoVideoDialog from '@/components/ManifestoVideoDialog';
 
 const ManifestoSection = () => {
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
+
+  const handleMouseEnter = useCallback(() => {
+    videoRef.current?.play();
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    videoRef.current?.pause();
+  }, []);
 
   return (
     <section className="py-16 md:py-24 bg-primary relative overflow-hidden">
@@ -25,30 +32,30 @@ const ManifestoSection = () => {
         </div>
 
         <div className="max-w-3xl mx-auto">
-          <button
-            onClick={() => setDialogOpen(true)}
+          <div
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
             className="relative w-full aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-secondary/10 hover:border-secondary/30 transition-all duration-500"
           >
-            {/* Video thumbnail – first frame via preload */}
             <video
-              src="/gallery/manifesto-video.mp4"
-              preload="metadata"
+              ref={videoRef}
+              loop
               muted
               playsInline
+              preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
+              src="/gallery/manifesto-video.mp4"
             />
 
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500 flex items-center justify-center">
-              <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent/90 group-hover:bg-accent flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-lg shadow-accent/30">
+            {/* Overlay – fades out on hover */}
+            <div className="absolute inset-0 bg-black/50 group-hover:bg-transparent transition-colors duration-500 flex items-center justify-center group-hover:opacity-0 pointer-events-none">
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent/90 flex items-center justify-center shadow-lg shadow-accent/30">
                 <HugeiconsIcon icon={PlayIcon} size={32} className="text-accent-foreground ml-1" />
               </div>
             </div>
-          </button>
+          </div>
         </div>
       </div>
-
-      <ManifestoVideoDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </section>
   );
 };
