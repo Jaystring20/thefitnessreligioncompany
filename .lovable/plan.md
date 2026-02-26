@@ -1,72 +1,94 @@
 
 
-# Event Hub Updates and Contact Page Fix
+# Challenge Page Enhancements: Registration Integration + D-Day Infographics
 
 ## Overview
 
-Three changes: (1) Replace the Pocari Sweat video on the Brit Mini Marathon page with the uploaded video, (2) add a new "F.R.E.E Mini Series" past event powered by Pocari Sweat, and (3) replace the phone number on the Contact page with a second email address.
+Two major additions to the `/challenge` page:
+
+1. **Challenge Details Section** -- A new infographic-style section that visually breaks down the 21-day challenge with key details (dates, daily target, how tracking works, what you win)
+2. **D-Day Event Infographics Section** -- A new visual section showcasing the April 4th main event activities: 20K 4 GLORY Race, Vibe Village, Masterclasses, 2004s Extreme Fitness Bootcamp, and Fitness Challenges
 
 ---
 
-## 1. Brit Mini Marathon -- Swap Video
+## 1. New Section: "Challenge Breakdown" Infographic
 
-**File: `src/pages/BritMiniMarathon.tsx`**
+**New file: `src/components/sections/ChallengeBreakdownSection.tsx`**
 
-- Copy the uploaded video (`VID-20250724-WA0022_1.mp4`) to `public/gallery/brit-marathon-1.mp4` (overwriting the old Pocari Sweat file)
-- The existing videos array and video player section stay as-is since the file path remains the same
+A visually rich infographic section placed between `SolutionSection` and `PrizeSection` on the challenge page. It will include:
 
----
-
-## 2. New Past Event: "F.R.E.E Mini Series"
-
-### New page: `src/pages/FREEMiniSeries.tsx`
-
-A past event detail page (same structure as Brit Mini Marathon) with:
-- **Hero**: "F.R.E.E MINI SERIES" with subtitle "2025 -- Lagos, Nigeria"
-- **Back to Events** link
-- **Summary**: Description of the Pocari Sweat-powered experiential mini series -- sprint showdowns, plank challenges, community workouts, and DJ energy
-- **Past Event badge**, date (2025), location (Lagos, Nigeria)
-- **Videos section**: Uses the existing gallery videos (`/gallery/video-1.mp4` through `/gallery/video-6.mp4`) which are from this event
-- **Photos section**: Reuse relevant gallery images (sprint lineup, plank challenge, finish line, crew poses, etc.)
-- **Partners strip**: Fitness Religion + Pocari Sweat logos
-- **CTA**: "Register for 2004 M00VE" button
-
-### Update Events Hub: `src/pages/Events.tsx`
-
-Add a new entry to the `events` array as a past event:
-- Title: "F.R.E.E Mini Series"
-- Date: "2025"
-- Location: "Lagos, Nigeria"
-- Description: A Pocari Sweat-powered experiential fitness series featuring sprints, plank challenges, and community vibes
-- Status: `past`
-- Link: `/events/free-mini-series`
-- Image: Pocari Sweat logo (`src/assets/logos/pocari-sweat-logo.png`)
-
-### Add route: `src/App.tsx`
-
-Register `/events/free-mini-series` pointing to the new `FREEMiniSeries` component, wrapped in `<Layout>`.
+- **Header**: "21 DAYS OF EVOLUTION" with badge "THE CHALLENGE"
+- **Timeline Strip**: Visual 21-day timeline showing March 14 to April 3, 2026
+- **Info Cards Grid** (2x2 or 4-column on desktop):
+  - **Daily Target**: "2,004 Steps / Seconds" -- your non-negotiable floor every day
+  - **Duration**: "21 Days" -- March 14 to April 3, 2026
+  - **Tracking**: "Log via App" -- Track your daily activity and stay accountable
+  - **Reward**: "Ambassador Status" -- Complete all 21 days to earn your badge + event pass
+- **Visual Metric Bar**: A progress-style bar showing Day 1 to Day 21 with milestone markers (Day 7: "Finding rhythm", Day 14: "Halfway legend", Day 21: "Ambassador unlocked")
+- **CTA**: "Register Now" linking to `#register`
 
 ---
 
-## 3. Contact Page: Replace Phone with Email
+## 2. New Section: "D-Day Activities" Infographic
 
-**File: `src/pages/Contact.tsx`**
+**New file: `src/components/sections/DDayActivitiesSection.tsx`**
 
-- Replace the "Phone" block (icon, label, number) with a second "Email" block
-- Label: "Email (Graham)"
-- Value: `grham@thefitnessreligioncompany.com.ng`
-- Swap `SmartPhone01Icon` for `Mail01Icon`
+A high-energy infographic section placed after the existing `EventSection` (PortfolioSection) on the challenge page. It showcases the main event day activities with generated/improvised visuals using icons and bold typography:
+
+- **Header**: "APRIL 4TH -- THE MAIN EVENT" with subtitle "Here's what's going down"
+- **Activity Cards** (visually distinct, icon-driven cards):
+  1. **20K 4 GLORY Race** -- "22KM race route through Lekki. The ultimate test of endurance." Icon: running/route. Accent color styling.
+  2. **Vibe Village** -- "Live DJs, food vendors, chill zones, and good energy all day." Icon: music/tent. 
+  3. **Masterclasses** -- "Learn from top coaches, nutritionists, and wellness experts." Icon: graduation/teaching.
+  4. **2004s Extreme Fitness Bootcamp** -- "High-intensity bootcamp stations. Push past your limits." Icon: dumbbell/fire.
+  5. **Fitness Challenges** -- "Plank-offs, sprint duels, and team relay competitions with prizes." Icon: trophy/target.
+- Each card features: large icon, activity name, short description, and a subtle accent border
+- **Event Schedule Strip**: A horizontal timeline showing approximate times (7AM: Gates Open, 8AM: Race Start, 10AM: Bootcamp, 12PM: Masterclasses, 2PM: Vibe Village, 5PM: Awards)
+- **CTA**: "Secure Your Spot" linking to `#register`
 
 ---
+
+## 3. Update Challenge Page Layout
+
+**Edit: `src/pages/Challenge.tsx`**
+
+Insert the two new sections into the page flow:
+
+```text
+HeroSection
+  Scroll indicator
+ManifestoSection
+PartnersBar
+ProblemSection
+SolutionSection
+  --> NEW: ChallengeBreakdownSection (21-day challenge details)
+PrizeSection
+CultureStatementSection
+ActivitiesSection
+HowItWorksSection
+BenefitsSection
+EventSection (existing F.R.E.E. pillars)
+  --> NEW: DDayActivitiesSection (D-Day activity infographics)
+TestimonialsSection
+CommunitySection
+LeaderboardPreview
+FAQSection
+FinalCTASection (registration)
+```
+
+---
+
+## Technical Notes
+
+- Both new sections follow the existing pattern: `useScrollAnimation` hooks, `section-container`, stagger animations, HugeIcons for icons, and the established color palette (secondary gold, accent green, primary dark).
+- No new images needed -- the sections rely on icon-driven infographic design with bold typography and accent colors, consistent with the "High-Octane Urban Performance" visual direction.
+- No database or backend changes required.
 
 ## Files Changed
 
 | File | Action |
 |------|--------|
-| `public/gallery/brit-marathon-1.mp4` | Replace (copy uploaded video over old Pocari Sweat file) |
-| `src/pages/FREEMiniSeries.tsx` | Create |
-| `src/pages/BritMiniMarathon.tsx` | No change needed (video path unchanged) |
-| `src/pages/Events.tsx` | Edit (add F.R.E.E Mini Series to past events) |
-| `src/App.tsx` | Edit (add route) |
-| `src/pages/Contact.tsx` | Edit (replace phone with email) |
+| `src/components/sections/ChallengeBreakdownSection.tsx` | Create |
+| `src/components/sections/DDayActivitiesSection.tsx` | Create |
+| `src/pages/Challenge.tsx` | Edit (add 2 new section imports + placement) |
 
