@@ -1,19 +1,33 @@
-import { useRef, useCallback } from 'react';
+import { useRef, useCallback, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { PlayIcon } from '@hugeicons/core-free-icons';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
 const ManifestoSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
 
   const handleMouseEnter = useCallback(() => {
     videoRef.current?.play();
+    setIsPlaying(true);
   }, []);
 
   const handleMouseLeave = useCallback(() => {
     videoRef.current?.pause();
+    setIsPlaying(false);
   }, []);
+
+  const handleTap = useCallback(() => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  }, [isPlaying]);
 
   return (
     <section className="py-16 md:py-24 bg-primary relative overflow-hidden">
@@ -35,6 +49,7 @@ const ManifestoSection = () => {
           <div
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
+            onClick={handleTap}
             className="relative w-full aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-secondary/10 hover:border-secondary/30 transition-all duration-500"
           >
             <video
@@ -48,7 +63,7 @@ const ManifestoSection = () => {
             />
 
             {/* Overlay – fades out on hover */}
-            <div className="absolute inset-0 bg-black/50 group-hover:bg-transparent transition-colors duration-500 flex items-center justify-center group-hover:opacity-0 pointer-events-none">
+            <div className={`absolute inset-0 bg-black/50 group-hover:bg-transparent transition-all duration-500 flex items-center justify-center group-hover:opacity-0 pointer-events-none ${isPlaying ? 'opacity-0' : 'opacity-100'}`}>
               <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent/90 flex items-center justify-center shadow-lg shadow-accent/30">
                 <HugeiconsIcon icon={PlayIcon} size={32} className="text-accent-foreground ml-1" />
               </div>
