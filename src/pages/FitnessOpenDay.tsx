@@ -18,6 +18,16 @@ import mcAddress from '@/assets/events/fitness-open-day/mc-address.jpg';
 import plankWide from '@/assets/events/fitness-open-day/plank-wide.jpg';
 import athletePrep from '@/assets/events/fitness-open-day/athlete-prep.jpg';
 import crowdWorkout from '@/assets/events/fitness-open-day/crowd-workout.jpg';
+import groupWarmup from '@/assets/events/fitness-open-day/group-warmup.jpg';
+import juiceBarCrew from '@/assets/events/fitness-open-day/juice-bar-crew.jpg';
+import skaterVibes from '@/assets/events/fitness-open-day/skater-vibes.jpg';
+import cyclingCrew from '@/assets/events/fitness-open-day/cycling-crew.jpg';
+import coachDrills from '@/assets/events/fitness-open-day/coach-drills.jpg';
+import vaibTentScene from '@/assets/events/fitness-open-day/vaib-tent-scene.jpg';
+import yogaMatEnergy from '@/assets/events/fitness-open-day/yoga-mat-energy.jpg';
+import vaibFlagCloseup from '@/assets/events/fitness-open-day/vaib-flag-closeup.jpg';
+import vaibFlagWide from '@/assets/events/fitness-open-day/vaib-flag-wide.jpg';
+import squatSession from '@/assets/events/fitness-open-day/squat-session.jpg';
 
 const photos = [
   { src: dancingWarmup, caption: 'Dancing Warm-Up' },
@@ -30,6 +40,16 @@ const photos = [
   { src: athletePrep, caption: 'Athlete Prep' },
   { src: juiceStation, caption: 'Juice Station' },
   { src: finishEmbrace, caption: 'Finish Line Embrace' },
+  { src: groupWarmup, caption: 'Group Warmup Session' },
+  { src: juiceBarCrew, caption: 'Juice Bar Crew' },
+  { src: skaterVibes, caption: 'Skater Vibes' },
+  { src: cyclingCrew, caption: 'Cycling Crew' },
+  { src: coachDrills, caption: 'Coach Leading Drills' },
+  { src: vaibTentScene, caption: 'Vaib Tent Scene' },
+  { src: yogaMatEnergy, caption: 'Yoga Mat Energy' },
+  { src: vaibFlagCloseup, caption: 'Vaib Flag Close-Up' },
+  { src: vaibFlagWide, caption: 'Vaib Flag Wide Shot' },
+  { src: squatSession, caption: 'Squat Session' },
 ];
 
 const activities = [

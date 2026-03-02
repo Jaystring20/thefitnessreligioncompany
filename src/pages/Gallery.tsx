@@ -90,6 +90,16 @@ import fodMcAddress from '@/assets/events/fitness-open-day/mc-address.jpg';
 import fodPlankWide from '@/assets/events/fitness-open-day/plank-wide.jpg';
 import fodAthletePrep from '@/assets/events/fitness-open-day/athlete-prep.jpg';
 import fodCrowdWorkout from '@/assets/events/fitness-open-day/crowd-workout.jpg';
+import fodGroupWarmup from '@/assets/events/fitness-open-day/group-warmup.jpg';
+import fodJuiceBarCrew from '@/assets/events/fitness-open-day/juice-bar-crew.jpg';
+import fodSkaterVibes from '@/assets/events/fitness-open-day/skater-vibes.jpg';
+import fodCyclingCrew from '@/assets/events/fitness-open-day/cycling-crew.jpg';
+import fodCoachDrills from '@/assets/events/fitness-open-day/coach-drills.jpg';
+import fodVaibTentScene from '@/assets/events/fitness-open-day/vaib-tent-scene.jpg';
+import fodYogaMatEnergy from '@/assets/events/fitness-open-day/yoga-mat-energy.jpg';
+import fodVaibFlagCloseup from '@/assets/events/fitness-open-day/vaib-flag-closeup.jpg';
+import fodVaibFlagWide from '@/assets/events/fitness-open-day/vaib-flag-wide.jpg';
+import fodSquatSession from '@/assets/events/fitness-open-day/squat-session.jpg';
 
 const mediaItems: MediaItem[] = [
   // Videos
@@ -170,6 +180,17 @@ const mediaItems: MediaItem[] = [
   { src: fodPlankWide, type: 'image', caption: 'Plank Wide Shot', aspect: 'wide', category: 'events' },
   { src: fodAthletePrep, type: 'image', caption: 'Athlete Prep', aspect: 'tall', category: 'events' },
   { src: fodCrowdWorkout, type: 'image', caption: 'Crowd Workout', aspect: 'wide', category: 'events' },
+  // Fitness Open Day Batch 2
+  { src: fodGroupWarmup, type: 'image', caption: 'Group Warmup Session', aspect: 'wide', category: 'events' },
+  { src: fodJuiceBarCrew, type: 'image', caption: 'Juice Bar Crew', aspect: 'wide', category: 'events' },
+  { src: fodSkaterVibes, type: 'image', caption: 'Skater Vibes', aspect: 'tall', category: 'events' },
+  { src: fodCyclingCrew, type: 'image', caption: 'Cycling Crew', aspect: 'wide', category: 'events' },
+  { src: fodCoachDrills, type: 'image', caption: 'Coach Leading Drills', aspect: 'tall', category: 'events' },
+  { src: fodVaibTentScene, type: 'image', caption: 'Vaib Tent Scene', aspect: 'wide', category: 'events' },
+  { src: fodYogaMatEnergy, type: 'image', caption: 'Yoga Mat Energy', aspect: 'tall', category: 'events' },
+  { src: fodVaibFlagCloseup, type: 'image', caption: 'Vaib Flag Close-Up', aspect: 'tall', category: 'events' },
+  { src: fodVaibFlagWide, type: 'image', caption: 'Vaib Flag Wide Shot', aspect: 'wide', category: 'events' },
+  { src: fodSquatSession, type: 'image', caption: 'Squat Session', aspect: 'wide', category: 'events' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
