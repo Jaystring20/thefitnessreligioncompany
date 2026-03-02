@@ -79,6 +79,18 @@ import glamPose from '@/assets/gallery/glam-pose.jpg';
 import muscleFlex from '@/assets/gallery/muscle-flex.jpg';
 import bottleCloseup from '@/assets/gallery/bottle-closeup.jpg';
 
+// Fitness Open Day event photos
+import fodDancingWarmup from '@/assets/events/fitness-open-day/dancing-warmup.jpg';
+import fodFinishEmbrace from '@/assets/events/fitness-open-day/finish-embrace.jpg';
+import fodPlankChallenge from '@/assets/events/fitness-open-day/plank-challenge.jpg';
+import fodCoachStance from '@/assets/events/fitness-open-day/coach-stance.jpg';
+import fodVaibBanner from '@/assets/events/fitness-open-day/vaib-banner.jpg';
+import fodJuiceStation from '@/assets/events/fitness-open-day/juice-station.jpg';
+import fodMcAddress from '@/assets/events/fitness-open-day/mc-address.jpg';
+import fodPlankWide from '@/assets/events/fitness-open-day/plank-wide.jpg';
+import fodAthletePrep from '@/assets/events/fitness-open-day/athlete-prep.jpg';
+import fodCrowdWorkout from '@/assets/events/fitness-open-day/crowd-workout.jpg';
+
 const mediaItems: MediaItem[] = [
   // Videos
   { src: '/gallery/video-1.mp4', type: 'video', caption: 'The Energy Never Stops', aspect: 'tall', category: 'events' },
@@ -147,6 +159,17 @@ const mediaItems: MediaItem[] = [
   { src: glamPose, type: 'image', caption: 'Style Meets Strength', aspect: 'tall', category: 'community' },
   { src: muscleFlex, type: 'image', caption: 'Raw Power', aspect: 'tall', category: 'training' },
   { src: bottleCloseup, type: 'image', caption: 'Hydrate & Hustle', aspect: 'wide', category: 'community' },
+  // Fitness Open Day
+  { src: fodDancingWarmup, type: 'image', caption: 'Dancing Warmup', aspect: 'wide', category: 'events' },
+  { src: fodFinishEmbrace, type: 'image', caption: 'Finish Line Embrace', aspect: 'tall', category: 'events' },
+  { src: fodPlankChallenge, type: 'image', caption: 'Plank Challenge', aspect: 'wide', category: 'events' },
+  { src: fodCoachStance, type: 'image', caption: 'Coach in Action', aspect: 'tall', category: 'events' },
+  { src: fodVaibBanner, type: 'image', caption: 'Vaib Nation', aspect: 'wide', category: 'events' },
+  { src: fodJuiceStation, type: 'image', caption: 'Juice Station', aspect: 'square', category: 'events' },
+  { src: fodMcAddress, type: 'image', caption: 'MC Address', aspect: 'wide', category: 'events' },
+  { src: fodPlankWide, type: 'image', caption: 'Plank Wide Shot', aspect: 'wide', category: 'events' },
+  { src: fodAthletePrep, type: 'image', caption: 'Athlete Prep', aspect: 'tall', category: 'events' },
+  { src: fodCrowdWorkout, type: 'image', caption: 'Crowd Workout', aspect: 'wide', category: 'events' },
 ];
 
 // --- Filter pills ----------------------------------------------------------
