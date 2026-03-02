@@ -32,8 +32,8 @@ const events: EventCard[] = [
       'A fitness and wellness open day featuring workouts, games, health checks, and networking — powered by Vaib and EHA Clinics.',
     href: '/events/fitness-open-day',
     image: fitnessOpenDayFlyer,
-    status: 'upcoming',
-    cta: 'View Event',
+    status: 'past',
+    cta: 'View Recap',
   },
   {
     title: '2004 M00VE Experience',
