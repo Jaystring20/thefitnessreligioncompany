@@ -1,46 +1,44 @@
 
 
-# Add More Fitness Open Day Photos
+# Decouple "2004" from the Year 2004 / Digital Revolution Narrative
 
-## Overview
+## Problem
 
-Add 10 new event photos to both the Fitness Open Day recap page and the Gallery page.
+Currently, two sections explicitly tie the number "2004" to the year 2004 and a "digital revolution" origin story. This weakens the brand by anchoring it to a debatable historical claim. The number should stand entirely on its own — a powerful, neutral daily minimum.
 
-## Changes
+## Affected Files
 
-### 1. Copy images to project
+### 1. `src/components/sections/ProblemSection.tsx`
 
-Copy all 10 new photos into `src/assets/events/fitness-open-day/` with descriptive filenames:
-- `group-warmup.jpg` (IMG_0082) - crowd doing warmup exercises
-- `juice-bar-crew.jpg` (IMG_0112) - group posing at juice station
-- `skater-vibes.jpg` (IMG_0128) - guy on rollerblades
-- `cycling-crew.jpg` (IMG_0129) - bikers and skater
-- `coach-drills.jpg` (IMG_0134) - coach leading drills
-- `vaib-tent-scene.jpg` (IMG_9967) - crowd near Vaib tent
-- `yoga-mat-energy.jpg` (IMG_9999) - woman pointing with yoga mat
-- `vaib-flag-closeup.jpg` (IMG_0055) - Vaib flag with crowd behind
-- `vaib-flag-wide.jpg` (IMG_0062) - wide shot with Vaib flag
-- `squat-session.jpg` (IMG_0075) - women doing squats at event
+The heaviest offender. Multiple references to rewrite:
 
-### 2. Update Fitness Open Day recap page (`src/pages/FitnessOpenDay.tsx`)
+- **Headline** (line 54): "Two Decades Ago, the World Changed." → Reframe around the universal problem of inactivity (no year reference)
+- **Paragraph** (lines 59-61): "In 2004, a digital revolution began…" → Rewrite to describe the modern inactivity crisis without tying it to a specific year
+- **Subheading** (line 72): "What We Lost in the Digital Age" → Something like "What We've Been Missing"
+- **Pain point titles/descriptions** (lines 18-33): "Connected but Sedentary", "Screens Over Streets" — these are fine as general observations about modern life, but soften "blue light" reference (line 32) to be less tech-blame-focused
+- **Callout block** (lines 112-113): "stepping out from behind the blue light" → reframe around proactive movement rather than anti-tech
 
-Add the 10 new photos to the existing `photos` array with captions, bringing the total gallery to 20 images in the masonry grid.
+### 2. `src/components/sections/SolutionSection.tsx`
 
-### 3. Update Gallery page (`src/pages/Gallery.tsx`)
+- **Headline** (line 43): "2004 Wasn't Invented. It Was Discovered." — This is actually neutral and strong. Keep it.
+- **Paragraph** (lines 46-47): "As our screens grew brighter, our worlds grew smaller." → Rewrite to focus on the question of minimum effort without the screen/digital framing
 
-Add the 10 new photos to the `mediaItems` array with `category: 'events'` and appropriate aspect ratios, so they appear when filtering by Events.
+### 3. `src/components/sections/HeroSection.tsx`
 
-## Technical Details
+- Line 141: "Reclaim your vitality" — This is fine and neutral. No change needed.
 
-- Import images as ES6 modules from `src/assets/events/fitness-open-day/`
-- Follow the existing pattern for both pages (masonry grid with hover captions on recap, category-filtered grid on Gallery)
-- No routing or database changes needed
+### 4. `src/pages/FitnessReligion.tsx`
 
-### Files Changed
+- Line 654: "cultural reset" — neutral enough, no change needed.
+
+## New Narrative Direction
+
+Replace the "digital revolution of 2004" framing with a universal, timeless truth: **most people don't move enough — not because they lack willpower, but because they lack a floor**. The number 2004 is simply the answer to "what's the smallest meaningful daily commitment?" — discovered through community experience, not tied to any year.
+
+## Files Changed
 
 | File | Action |
 |------|--------|
-| `src/assets/events/fitness-open-day/*.jpg` | Create (10 new images) |
-| `src/pages/FitnessOpenDay.tsx` | Edit (add 10 photos to gallery array) |
-| `src/pages/Gallery.tsx` | Edit (add 10 photos to mediaItems array) |
+| `src/components/sections/ProblemSection.tsx` | Rewrite headline, intro paragraph, subheading, and callout to remove year/digital-revolution references |
+| `src/components/sections/SolutionSection.tsx` | Rewrite intro paragraph to remove "screens grew brighter" framing |
 
