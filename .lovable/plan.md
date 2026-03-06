@@ -1,44 +1,55 @@
 
 
-# Decouple "2004" from the Year 2004 / Digital Revolution Narrative
+# 20K 4 GLORY Race — Dedicated Section + Prize Update + Race FAQ
 
-## Problem
+## Overview
 
-Currently, two sections explicitly tie the number "2004" to the year 2004 and a "digital revolution" origin story. This weakens the brand by anchoring it to a debatable historical claim. The number should stand entirely on its own — a powerful, neutral daily minimum.
+Create a visually rich, dedicated "20K 4 GLORY Race" section on the Challenge page with race details, a ₦6M prize pool breakdown (male + female categories), terrain info, and a race-specific FAQ. Also update the existing PrizeSection to clearly separate the Steps Challenge prizes from the Race prizes.
 
-## Affected Files
+## Changes
 
-### 1. `src/components/sections/ProblemSection.tsx`
+### 1. New component: `src/components/sections/RaceSection.tsx`
 
-The heaviest offender. Multiple references to rewrite:
+A large, cinematic section dedicated to the 20K 4 GLORY Race with:
 
-- **Headline** (line 54): "Two Decades Ago, the World Changed." → Reframe around the universal problem of inactivity (no year reference)
-- **Paragraph** (lines 59-61): "In 2004, a digital revolution began…" → Rewrite to describe the modern inactivity crisis without tying it to a specific year
-- **Subheading** (line 72): "What We Lost in the Digital Age" → Something like "What We've Been Missing"
-- **Pain point titles/descriptions** (lines 18-33): "Connected but Sedentary", "Screens Over Streets" — these are fine as general observations about modern life, but soften "blue light" reference (line 32) to be less tech-blame-focused
-- **Callout block** (lines 112-113): "stepping out from behind the blue light" → reframe around proactive movement rather than anti-tech
+- **Hero banner** — Bold headline "20K 4 GLORY" with tagline "Run for Glory. Run 3–4 Terrains." and race distance/date stats
+- **Race overview** — Brief description of the 22km endurance race through Lekki, multi-terrain (road, trail, bridge, sand)
+- **Prize pool visual** — ₦6M total, displayed as a podium-style layout with male and female categories side by side:
 
-### 2. `src/components/sections/SolutionSection.tsx`
+```text
+  MALE CATEGORY          FEMALE CATEGORY
+  1st — ₦1,500,000       1st — ₦1,500,000
+  2nd — ₦1,000,000       2nd — ₦1,000,000
+  3rd — ₦500,000         3rd — ₦500,000
+```
 
-- **Headline** (line 43): "2004 Wasn't Invented. It Was Discovered." — This is actually neutral and strong. Keep it.
-- **Paragraph** (lines 46-47): "As our screens grew brighter, our worlds grew smaller." → Rewrite to focus on the question of minimum effort without the screen/digital framing
+- Total prize pool callout: "₦6,000,000 IN CASH PRIZES"
+- **Race route placeholder** — A styled container with a note like "Race route map coming soon — configured via Google Maps" (ready for you to provide the actual route embed later)
+- **Terrain cards** — 3–4 terrain type cards (Road, Trail, Bridge/Overpass, Sand) with icons and short descriptions
+- **Race Day Info FAQ** — Accordion with race-specific questions:
+  - What is the race distance?
+  - What terrains will I run on?
+  - What time does the race start?
+  - Is there a cutoff time?
+  - What do I need to bring on race day?
+  - Are there water stations on the route?
+  - How do I register for the race?
+  - Is the race open to all fitness levels?
 
-### 3. `src/components/sections/HeroSection.tsx`
+### 2. Update `src/pages/Challenge.tsx`
 
-- Line 141: "Reclaim your vitality" — This is fine and neutral. No change needed.
+Import and place `RaceSection` in the page flow — after `DDayActivitiesSection` and before `TestimonialsSection`, so the race details sit naturally after the D-Day overview.
 
-### 4. `src/pages/FitnessReligion.tsx`
+### 3. Update `src/components/sections/PrizeSection.tsx`
 
-- Line 654: "cultural reset" — neutral enough, no change needed.
+- Add a subheading clarifying these are the **Steps Challenge** prizes (21-day leaderboard)
+- Add a teaser line at the bottom: "Racing? The 20K 4 GLORY has ₦6M in prizes →" linking down to the Race section
 
-## New Narrative Direction
-
-Replace the "digital revolution of 2004" framing with a universal, timeless truth: **most people don't move enough — not because they lack willpower, but because they lack a floor**. The number 2004 is simply the answer to "what's the smallest meaningful daily commitment?" — discovered through community experience, not tied to any year.
-
-## Files Changed
+### Files Changed
 
 | File | Action |
 |------|--------|
-| `src/components/sections/ProblemSection.tsx` | Rewrite headline, intro paragraph, subheading, and callout to remove year/digital-revolution references |
-| `src/components/sections/SolutionSection.tsx` | Rewrite intro paragraph to remove "screens grew brighter" framing |
+| `src/components/sections/RaceSection.tsx` | Create — full race section with prize pool, terrains, route placeholder, and race FAQ |
+| `src/pages/Challenge.tsx` | Edit — import and place RaceSection |
+| `src/components/sections/PrizeSection.tsx` | Edit — clarify as Steps Challenge prizes, add race prize teaser |
 
