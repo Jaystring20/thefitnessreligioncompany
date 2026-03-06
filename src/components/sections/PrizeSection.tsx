@@ -64,6 +64,9 @@ const PrizeSection = () => {
             <HugeiconsIcon icon={Award01Icon} size={16} />
             <span>Cash Prizes</span>
           </div>
+          <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/40 font-bold mb-2">
+            21-Day Steps Challenge
+          </p>
           <h2 className="mb-4 text-primary-foreground">
             Walk Your Way To{' '}
             <span className="text-secondary italic">₦1,000,000</span>
@@ -125,6 +128,12 @@ const PrizeSection = () => {
           <p className="text-primary-foreground/30 text-xs mt-4">
             21 days · 2,004 daily steps · March 14 – April 3, 2026
           </p>
+          <a
+            href="#race"
+            className="inline-block mt-4 text-accent text-sm font-semibold hover:text-accent/80 transition-colors"
+          >
+            Racing? The 20K 4 GLORY has ₦6M in prizes →
+          </a>
         </div>
       </div>
     </section>
