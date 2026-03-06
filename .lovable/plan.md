@@ -1,55 +1,38 @@
 
 
-# 20K 4 GLORY Race — Dedicated Section + Prize Update + Race FAQ
+# Add Race Nav Link + Configure Race Route Map
 
-## Overview
+## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
 
-Create a visually rich, dedicated "20K 4 GLORY Race" section on the Challenge page with race details, a ₦6M prize pool breakdown (male + female categories), terrain info, and a race-specific FAQ. Also update the existing PrizeSection to clearly separate the Steps Challenge prizes from the Race prizes.
+Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
 
-## Changes
+**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
 
-### 1. New component: `src/components/sections/RaceSection.tsx`
+## 2. Race Route Map: Replace Placeholder with Interactive Map
 
-A large, cinematic section dedicated to the 20K 4 GLORY Race with:
+For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
 
-- **Hero banner** — Bold headline "20K 4 GLORY" with tagline "Run for Glory. Run 3–4 Terrains." and race distance/date stats
-- **Race overview** — Brief description of the 22km endurance race through Lekki, multi-terrain (road, trail, bridge, sand)
-- **Prize pool visual** — ₦6M total, displayed as a podium-style layout with male and female categories side by side:
+**Approach:** Use Google Maps Embed API with a directions embed:
+- **Origin:** Monastery Road, Sangotedo, Lagos
+- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
+- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
 
-```text
-  MALE CATEGORY          FEMALE CATEGORY
-  1st — ₦1,500,000       1st — ₦1,500,000
-  2nd — ₦1,000,000       2nd — ₦1,000,000
-  3rd — ₦500,000         3rd — ₦500,000
-```
+However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
 
-- Total prize pool callout: "₦6,000,000 IN CASH PRIZES"
-- **Race route placeholder** — A styled container with a note like "Race route map coming soon — configured via Google Maps" (ready for you to provide the actual route embed later)
-- **Terrain cards** — 3–4 terrain type cards (Road, Trail, Bridge/Overpass, Sand) with icons and short descriptions
-- **Race Day Info FAQ** — Accordion with race-specific questions:
-  - What is the race distance?
-  - What terrains will I run on?
-  - What time does the race start?
-  - Is there a cutoff time?
-  - What do I need to bring on race day?
-  - Are there water stations on the route?
-  - How do I register for the race?
-  - Is the race open to all fitness levels?
+### Option A: Google My Maps (Recommended)
+1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
+2. You share the map publicly and give me the embed link
+3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
 
-### 2. Update `src/pages/Challenge.tsx`
+### Option B: Static Route Image
+I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
 
-Import and place `RaceSection` in the page flow — after `DDayActivitiesSection` and before `TestimonialsSection`, so the race details sit naturally after the D-Day overview.
+**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
 
-### 3. Update `src/components/sections/PrizeSection.tsx`
-
-- Add a subheading clarifying these are the **Steps Challenge** prizes (21-day leaderboard)
-- Add a teaser line at the bottom: "Racing? The 20K 4 GLORY has ₦6M in prizes →" linking down to the Race section
-
-### Files Changed
+## Files Changed
 
 | File | Action |
 |------|--------|
-| `src/components/sections/RaceSection.tsx` | Create — full race section with prize pool, terrains, route placeholder, and race FAQ |
-| `src/pages/Challenge.tsx` | Edit — import and place RaceSection |
-| `src/components/sections/PrizeSection.tsx` | Edit — clarify as Steps Challenge prizes, add race prize teaser |
+| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
+| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
 
