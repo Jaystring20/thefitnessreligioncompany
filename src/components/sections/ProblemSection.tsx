@@ -27,9 +27,9 @@ const ProblemSection = () => {
     },
     {
       icon: RunningShoesIcon,
-      title: 'Screens Over Streets',
+      title: 'Comfort Over Challenge',
       description:
-        'The pavement lost to the scroll. We traded sweat for the stream. It\'s time to step out from behind the blue light.',
+        'We chose the path of least resistance — and it led to standing still. It\'s time to reclaim the power of the step.',
     },
   ];
 
@@ -51,14 +51,14 @@ const ProblemSection = () => {
             <span>The Narrative</span>
           </div>
           <h2 className="mb-4 text-primary">
-            <span className="dark:text-secondary">Two Decades Ago, the World Changed.</span>{' '}
-            <span className="text-secondary">Now, It's Your Turn.</span>
+            <span className="dark:text-secondary">The World Kept Moving.</span>{' '}
+            <span className="text-secondary">We Stopped.</span>
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto my-6" />
           <p className="text-lg text-muted-foreground leading-relaxed">
-            In 2004, a digital revolution began. We got connected, we got faster, and we got smarter. But as our
-            screens grew brighter, our worlds grew smaller. We traded the pavement for the scroll, and the sweat
-            for the stream. The 2004 M00VE Experience is a cultural reset.
+            Somewhere along the way, we stopped treating movement as non-negotiable. Not because we're lazy — because
+            we lost our floor. No one gave us a minimum. So we defaulted to zero. The 2004 M00VE Experience is a
+            cultural reset — built around one powerful question: what's the least you can do today that still counts?
           </p>
         </div>
 
@@ -69,7 +69,7 @@ const ProblemSection = () => {
               headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            What We Lost in the Digital Age
+            What We've Been Missing
           </p>
 
           <div ref={cardsRef} className="grid md:grid-cols-3 gap-6">
@@ -109,8 +109,8 @@ const ProblemSection = () => {
                   We Aren't Just Building a Fitness Challenge
                 </p>
                 <p className="text-primary-foreground/75 leading-relaxed">
-                  Born from the vision of 2004 Estate and powered by Fitness Religion, we are stepping out from
-                  behind the blue light to reclaim the power of the step. We are building a community of{' '}
+                  Born from the vision of 2004 Estate and powered by Fitness Religion, we are choosing to move
+                  with intention — to reclaim the power of the step. We are building a community of{' '}
                   <span className="font-bold text-secondary">Builders, not just consumers.</span>
                 </p>
               </div>
