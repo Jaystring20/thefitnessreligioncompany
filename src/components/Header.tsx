@@ -34,6 +34,7 @@ const navItems: NavItem[] = [
       { label: 'Events Hub', href: '/events' },
       { label: '2004 M00VE Challenge', href: '/challenge' },
       { label: 'Brit Mini Marathon', href: '/events/brit-mini-marathon' },
+      { label: '20K 4 GLORY Race', href: '/challenge#race' },
       { label: 'Gallery', href: '/gallery' },
       { label: 'Sponsors', href: '/sponsors' },
     ],

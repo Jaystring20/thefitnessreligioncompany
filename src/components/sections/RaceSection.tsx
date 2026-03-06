@@ -286,7 +286,7 @@ const RaceSection = () => {
         </div>
       </div>
 
-      {/* ─── RACE ROUTE PLACEHOLDER ─── */}
+      {/* ─── RACE ROUTE MAP ─── */}
       <div className="relative z-10 py-16 md:py-20">
         <div
           ref={routeRef}
@@ -294,17 +294,55 @@ const RaceSection = () => {
             routeVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <div className="max-w-4xl mx-auto rounded-2xl border-2 border-dashed border-primary-foreground/15 bg-primary-foreground/[0.03] p-12 md:p-16 text-center">
-            <HugeiconsIcon icon={Location01Icon} size={48} className="text-accent mx-auto mb-4" />
-            <h3 className="text-2xl font-display text-primary-foreground mb-3">Race Route Map</h3>
-            <p className="text-primary-foreground/40 text-sm max-w-md mx-auto">
-              The official 22km race route through Lekki will be published here — configured via
-              Google Maps with terrain markers, water stations, and checkpoint info.
+          <div className="text-center mb-8">
+            <p className="text-xs uppercase tracking-[0.25em] text-primary-foreground/40 font-bold mb-3">
+              Official Course
             </p>
-            <p className="text-accent/60 text-xs mt-4 uppercase tracking-widest font-bold">
-              Coming Soon
+            <h3 className="text-3xl md:text-4xl font-display text-primary-foreground mb-2">
+              Race Route Map
+            </h3>
+            <p className="text-primary-foreground/50 text-sm max-w-lg mx-auto">
+              22km from Monastery Road, Sangotedo — through coastal roads and neighboring villages — finishing at Novare Lekki Mall.
             </p>
           </div>
+
+          <div className="max-w-4xl mx-auto rounded-2xl border border-primary-foreground/10 overflow-hidden bg-primary-foreground/5">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d31720.0!2d3.54!3d6.47!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e2!4m5!1s0x103bf7b4f5a0c0d1%3A0x1!2sMonastery+Road%2C+Sangotedo%2C+Lagos!3m2!1d6.4667!2d3.5433!4m5!1s0x103bf02c1d3e8d75%3A0x5f98a6b5b7e8e8e8!2sNovare+Lekki+Mall%2C+Sangotedo%2C+Lagos!3m2!1d6.4512!2d3.5361!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="20K 4 GLORY Race Route — Monastery Road to Novare Mall"
+              className="w-full"
+            />
+          </div>
+
+          <div className="max-w-4xl mx-auto mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { label: 'Start', value: 'Monastery Rd, Sangotedo', icon: '🏁' },
+              { label: 'Terrain', value: 'Road · Trail · Sand', icon: '🗺️' },
+              { label: 'Distance', value: '22 Kilometres', icon: '📏' },
+              { label: 'Finish', value: 'Novare Lekki Mall', icon: '🏆' },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-primary-foreground/10 bg-primary-foreground/5 p-4 text-center"
+              >
+                <span className="text-2xl block mb-1">{item.icon}</span>
+                <p className="text-primary-foreground/40 text-[10px] uppercase tracking-widest font-bold mb-1">
+                  {item.label}
+                </p>
+                <p className="text-primary-foreground text-sm font-semibold">{item.value}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center text-primary-foreground/30 text-xs mt-6 italic">
+            Approximate route shown. The official detailed course map will be updated closer to race day.
+          </p>
         </div>
       </div>
 
