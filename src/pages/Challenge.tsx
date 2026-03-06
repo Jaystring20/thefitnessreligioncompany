@@ -8,6 +8,7 @@ import ActivitiesSection from '@/components/sections/ActivitiesSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import EventSection from '@/components/sections/PortfolioSection';
 import DDayActivitiesSection from '@/components/sections/DDayActivitiesSection';
+import RaceSection from '@/components/sections/RaceSection';
 import BenefitsSection from '@/components/sections/BenefitsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CommunitySection from '@/components/sections/CommunitySection';
@@ -46,6 +47,7 @@ const Challenge = () => {
       <BenefitsSection />
       <EventSection />
       <DDayActivitiesSection />
+      <RaceSection />
       <section id="testimonials">
         <TestimonialsSection />
       </section>
