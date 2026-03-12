@@ -43,9 +43,9 @@ const ChallengeBreakdownSection = () => {
   ];
 
   const milestones = [
-    { day: 7, label: 'Finding rhythm', position: '33%' },
-    { day: 14, label: 'Halfway legend', position: '66%' },
-    { day: 21, label: 'Ambassador unlocked', position: '100%' },
+    { day: 13, label: 'Pre-Event Phase', position: '43%' },
+    { day: 14, label: '🔥 D-DAY (Apr 4)', position: '47%' },
+    { day: 30, label: 'Ambassador Unlocked', position: '100%' },
   ];
 
   return (
