@@ -49,6 +49,7 @@ const Challenge = () => {
       <EventSection />
       <DDayActivitiesSection />
       <RaceSection />
+      <PostEventCTASection />
       <section id="testimonials">
         <TestimonialsSection />
       </section>
