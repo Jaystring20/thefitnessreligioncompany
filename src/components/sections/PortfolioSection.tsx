@@ -61,7 +61,7 @@ const EventSection = () => {
           <p className={`text-lg text-primary-foreground/70 transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100' : 'opacity-0'
           }`}>
-            At the end of the 30 days, we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event)—a massive celebration of movement and culture.
+            On Day 14 of the challenge, we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event)—a massive celebration of movement and culture. Then we finish the final 16 days stronger than ever.
           </p>
 
           {/* Venue Address Block */}
