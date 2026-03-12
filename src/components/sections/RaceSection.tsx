@@ -89,7 +89,7 @@ const raceFaqs = [
   {
     question: 'Is the race open to all fitness levels?',
     answer:
-      'The 22K 4 GLORY is designed for intermediate to advanced runners. If you\'re new to distance running, we recommend starting with the 21-day Steps Challenge to build your base.',
+      'The 22K 4 GLORY is designed for intermediate to advanced runners. If you\'re new to distance running, we recommend starting with the 30-day Steps Challenge to build your base.',
   },
 ];
 
