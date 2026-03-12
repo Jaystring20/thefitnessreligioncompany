@@ -52,7 +52,7 @@ const BenefitsSection = () => {
             <span>Become A 2004 Ambassador</span>
           </div>
           <h2 className="mb-4 text-accent">
-            Complete All 21 Days.{' '}
+            Complete All 30 Days.{' '}
             <span className="text-secondary">Become An Ambassador.</span>
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto my-6" />

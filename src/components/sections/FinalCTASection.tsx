@@ -16,7 +16,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const perks = [
   '💰 ₦1M+ in cash prizes',
-  '21-day challenge access',
+  '30-day challenge access',
   'Digital certificate of evolution',
   'Entry to FREE event (Apr 4th)',
   'Leaderboard & community access',

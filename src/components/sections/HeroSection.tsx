@@ -209,7 +209,7 @@ const HeroSection = () => {
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={Calendar01Icon} size={16} className="text-secondary" />
-            <span className="font-bold">21</span>
+            <span className="font-bold">30</span>
             <span className="text-primary-foreground/60 text-xs sm:text-sm">Day Challenge</span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
