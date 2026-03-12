@@ -69,8 +69,8 @@ const ChallengeBreakdownSection = () => {
             30 Days of <span className="text-secondary">Evolution</span>
           </h2>
           <p className="text-lg text-primary-foreground/70">
-            From March 14 to April 3, 2026 — commit to 2,004 daily steps or seconds of movement.
-            Complete the streak. Earn your Ambassador status. Show up on D-Day.
+            From March 22 to April 20, 2026 — commit to 2,004 daily steps or seconds of movement.
+            Complete the streak. Earn your Ambassador status. The main event hits on Day 14.
           </p>
         </div>
 
