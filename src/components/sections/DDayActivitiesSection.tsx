@@ -20,7 +20,7 @@ const DDayActivitiesSection = () => {
   const activities = [
     {
       icon: RunningShoesIcon,
-      title: '20K 4 GLORY Race',
+      title: '22K 4 GLORY Race',
       description: '22KM race route through Lekki. The ultimate test of endurance and willpower.',
       accent: 'border-secondary/40 hover:border-secondary',
       iconBg: 'bg-secondary/20 group-hover:bg-secondary',

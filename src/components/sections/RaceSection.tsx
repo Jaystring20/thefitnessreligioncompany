@@ -54,7 +54,7 @@ const raceFaqs = [
   {
     question: 'What is the race distance?',
     answer:
-      'The 20K 4 GLORY is a 22km endurance race through multiple terrains in the Lekki corridor. Despite the name, the full route measures approximately 22 kilometres.',
+      'The 22K 4 GLORY is a 22km endurance race through multiple terrains in the Lekki corridor.',
   },
   {
     question: 'What terrains will I run on?',
@@ -89,7 +89,7 @@ const raceFaqs = [
   {
     question: 'Is the race open to all fitness levels?',
     answer:
-      'The 20K 4 GLORY is designed for intermediate to advanced runners. If you\'re new to distance running, we recommend starting with the 21-day Steps Challenge to build your base.',
+      'The 22K 4 GLORY is designed for intermediate to advanced runners. If you\'re new to distance running, we recommend starting with the 21-day Steps Challenge to build your base.',
   },
 ];
 
@@ -123,7 +123,7 @@ const RaceSection = () => {
           </div>
 
           <h2 className="font-display text-6xl md:text-8xl lg:text-9xl text-primary-foreground tracking-tight mb-4">
-            20K <span className="text-accent">4</span> GLORY
+            22K <span className="text-accent">4</span> GLORY
           </h2>
 
           <p className="text-xl md:text-2xl text-primary-foreground/70 font-medium max-w-2xl mx-auto mb-8">
@@ -153,7 +153,7 @@ const RaceSection = () => {
 
           <p className="text-primary-foreground/50 text-base md:text-lg max-w-3xl mx-auto mt-8 leading-relaxed">
             A 22-kilometre endurance race through the Lekki corridor — across road, trail, bridge, and sand. 
-            This isn't a jog. It's a statement. The 20K 4 GLORY tests every dimension of your fitness across 
+            This isn't a jog. It's a statement. The 22K 4 GLORY tests every dimension of your fitness across 
             3–4 brutal terrains, and rewards the best with ₦6,000,000 in cash prizes.
           </p>
         </div>
@@ -315,7 +315,7 @@ const RaceSection = () => {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="20K 4 GLORY Race Route — Monastery Road to Novare Mall"
+              title="22K 4 GLORY Race Route — Monastery Road to Novare Mall"
               className="w-full"
             />
           </div>
