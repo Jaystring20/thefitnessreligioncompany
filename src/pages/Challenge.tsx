@@ -17,6 +17,7 @@ import FinalCTASection from '@/components/sections/FinalCTASection';
 import PartnersBar from '@/components/PartnersBar';
 import LeaderboardPreview from '@/components/sections/LeaderboardPreview';
 import ManifestoSection from '@/components/sections/ManifestoSection';
+import PostEventCTASection from '@/components/sections/PostEventCTASection';
 
 const Challenge = () => {
   return (
