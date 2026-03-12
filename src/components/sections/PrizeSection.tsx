@@ -65,7 +65,7 @@ const PrizeSection = () => {
             <span>Cash Prizes</span>
           </div>
           <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/40 font-bold mb-2">
-            21-Day Steps Challenge
+            30-Day Steps Challenge
           </p>
           <h2 className="mb-4 text-primary-foreground">
             Walk Your Way To{' '}
@@ -73,7 +73,7 @@ const PrizeSection = () => {
           </h2>
           <div className="w-16 h-0.5 bg-secondary mx-auto my-6" />
           <p className="text-lg text-primary-foreground/60">
-            Complete the 21-day challenge. Top the leaderboard. Win life-changing prizes.
+            Complete the 30-day challenge. Top the leaderboard. Win life-changing prizes.
           </p>
         </div>
 
@@ -126,7 +126,7 @@ const PrizeSection = () => {
             </a>
           </Button>
           <p className="text-primary-foreground/30 text-xs mt-4">
-            21 days · 2,004 daily steps · March 14 – April 3, 2026
+            30 days · 2,004 daily steps · March 22 – April 20, 2026
           </p>
           <a
             href="#race"

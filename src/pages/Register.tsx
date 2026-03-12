@@ -109,7 +109,7 @@ const Register = () => {
   };
 
   const perks = [
-    { icon: Tick02Icon, label: '21-Day Challenge Access', highlight: false },
+    { icon: Tick02Icon, label: '30-Day Challenge Access', highlight: false },
     { icon: Calendar01Icon, label: 'Event Day F.R.E.E. Pass', highlight: true },
     { icon: Award02Icon, label: 'Live Leaderboard Tracking', highlight: false },
     { icon: Award02Icon, label: 'Digital Trophies & Rewards', highlight: false },
@@ -120,7 +120,7 @@ const Register = () => {
     <>
       <InnerPageHero
         title="JOIN THE M00VEMENT"
-        subtitle="Register for the 21-Day Challenge & Main Event in one step"
+        subtitle="Register for the 30-Day Challenge & Main Event in one step"
         accentWord="M00VEMENT"
       />
 
@@ -222,7 +222,7 @@ const Register = () => {
                     className="mt-0.5"
                   />
                   <Label htmlFor="terms" className="text-foreground text-sm leading-relaxed cursor-pointer">
-                    I agree to the terms and conditions, and understand that registration includes both the 21-Day Challenge and the Main Event Day pass.
+                    I agree to the terms and conditions, and understand that registration includes both the 30-Day Challenge and the Main Event Day pass.
                   </Label>
                 </div>
                 {errors.terms_accepted && <p className="text-destructive text-xs">{errors.terms_accepted}</p>}

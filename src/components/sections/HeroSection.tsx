@@ -145,7 +145,7 @@ const HeroSection = () => {
             <div className="hero-el hero-el-countdown relative">
               <div className="ripple-ring hero-el-ripple-1" />
               <div className="ripple-ring hero-el-ripple-2" />
-              <CountdownTimer targetDate="2026-03-14T00:00:00" label="CHALLENGE STARTS IN" />
+              <CountdownTimer targetDate="2026-03-22T00:00:00" label="CHALLENGE STARTS IN" />
             </div>
           </div>
 
@@ -209,7 +209,7 @@ const HeroSection = () => {
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={Calendar01Icon} size={16} className="text-secondary" />
-            <span className="font-bold">21</span>
+            <span className="font-bold">30</span>
             <span className="text-primary-foreground/60 text-xs sm:text-sm">Day Challenge</span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
