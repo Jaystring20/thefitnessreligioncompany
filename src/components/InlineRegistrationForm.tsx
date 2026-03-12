@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { FlashIcon, ArrowRight02Icon, UserGroupIcon, BarChartIcon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
+import { FlashIcon, ArrowRight02Icon, UserGroupIcon, BarChartIcon, CheckmarkCircle02Icon, SmartPhone01Icon } from '@hugeicons/core-free-icons';
+import OnboardingDialog from '@/components/OnboardingDialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
