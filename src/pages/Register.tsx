@@ -109,7 +109,7 @@ const Register = () => {
   };
 
   const perks = [
-    { icon: Tick02Icon, label: '21-Day Challenge Access', highlight: false },
+    { icon: Tick02Icon, label: '30-Day Challenge Access', highlight: false },
     { icon: Calendar01Icon, label: 'Event Day F.R.E.E. Pass', highlight: true },
     { icon: Award02Icon, label: 'Live Leaderboard Tracking', highlight: false },
     { icon: Award02Icon, label: 'Digital Trophies & Rewards', highlight: false },
