@@ -95,7 +95,7 @@ const ChallengeBreakdownSection = () => {
               </div>
               {/* Day markers */}
               <div className="absolute top-3 left-0 right-0 flex justify-between px-0">
-                {Array.from({ length: 21 }, (_, i) => (
+                {Array.from({ length: 30 }, (_, i) => (
                   <div
                     key={i}
                     className={`w-1 h-1 rounded-full transition-all duration-300 ${
