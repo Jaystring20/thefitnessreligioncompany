@@ -142,40 +142,35 @@ const ChallengeBreakdownSection = () => {
         {/* Milestone Progress Bar */}
         <div
           ref={milestoneRef}
-          className={`max-w-4xl mx-auto mb-12 transition-all duration-700 ${
+          className={`max-w-4xl mx-auto mb-16 transition-all duration-700 ${
             milestoneVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          <div className="relative">
-            {/* Bar */}
-            <div className="h-3 bg-primary-foreground/10 rounded-full overflow-hidden">
-              <div
-                className={`h-full bg-gradient-to-r from-secondary via-accent to-secondary rounded-full transition-all duration-1500 delay-300 ${
-                  milestoneVisible ? 'w-full' : 'w-0'
-                }`}
-                style={{ transition: 'width 1.5s ease-out 0.3s' }}
-              />
-            </div>
+          {/* Bar */}
+          <div className="h-3 bg-primary-foreground/10 rounded-full overflow-hidden">
+            <div
+              className={`h-full bg-gradient-to-r from-secondary via-accent to-secondary rounded-full transition-all duration-1500 delay-300 ${
+                milestoneVisible ? 'w-full' : 'w-0'
+              }`}
+              style={{ transition: 'width 1.5s ease-out 0.3s' }}
+            />
+          </div>
 
-            {/* Milestone markers */}
-            <div className="relative mt-4">
-              {milestones.map((milestone, index) => (
-                <div
-                  key={index}
-                  className={`absolute -translate-x-1/2 text-center transition-all duration-500 ${
-                    milestoneVisible ? 'opacity-100' : 'opacity-0'
-                  }`}
-                  style={{
-                    left: milestone.position,
-                    transitionDelay: `${600 + index * 300}ms`,
-                  }}
-                >
-                  <div className="w-4 h-4 rounded-full bg-secondary border-2 border-primary mx-auto -mt-6 mb-2" />
-                  <p className="font-display text-sm text-secondary">Day {milestone.day}</p>
-                  <p className="text-xs text-primary-foreground/50">{milestone.label}</p>
-                </div>
-              ))}
-            </div>
+          {/* Milestone markers — flex layout */}
+          <div className="flex justify-between mt-8 px-2">
+            {milestones.map((milestone, index) => (
+              <div
+                key={index}
+                className={`flex flex-col items-center text-center transition-all duration-500 ${
+                  milestoneVisible ? 'opacity-100' : 'opacity-0'
+                }`}
+                style={{ transitionDelay: `${600 + index * 300}ms` }}
+              >
+                <div className="w-4 h-4 rounded-full bg-secondary border-2 border-primary mb-3" />
+                <p className="font-display text-sm text-secondary">Day {milestone.day}</p>
+                <p className="text-xs text-primary-foreground/50 mt-1">{milestone.label}</p>
+              </div>
+            ))}
           </div>
         </div>
 
