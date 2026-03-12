@@ -123,7 +123,7 @@ const RaceSection = () => {
           </div>
 
           <h2 className="font-display text-6xl md:text-8xl lg:text-9xl text-primary-foreground tracking-tight mb-4">
-            20K <span className="text-accent">4</span> GLORY
+            22K <span className="text-accent">4</span> GLORY
           </h2>
 
           <p className="text-xl md:text-2xl text-primary-foreground/70 font-medium max-w-2xl mx-auto mb-8">
