@@ -54,7 +54,7 @@ const raceFaqs = [
   {
     question: 'What is the race distance?',
     answer:
-      'The 20K 4 GLORY is a 22km endurance race through multiple terrains in the Lekki corridor. Despite the name, the full route measures approximately 22 kilometres.',
+      'The 22K 4 GLORY is a 22km endurance race through multiple terrains in the Lekki corridor.',
   },
   {
     question: 'What terrains will I run on?',
