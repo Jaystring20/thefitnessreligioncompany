@@ -315,7 +315,7 @@ const RaceSection = () => {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="20K 4 GLORY Race Route — Monastery Road to Novare Mall"
+              title="22K 4 GLORY Race Route — Monastery Road to Novare Mall"
               className="w-full"
             />
           </div>

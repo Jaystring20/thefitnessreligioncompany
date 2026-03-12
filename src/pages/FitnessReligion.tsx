@@ -470,7 +470,7 @@ const FlagshipEventSection = () => {
     letter: 'F',
     word: 'FITNESS',
     icon: Dumbbell01Icon,
-    desc: 'The 20K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts.',
+    desc: 'The 22K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts.',
     color: 'secondary'
   },
   {

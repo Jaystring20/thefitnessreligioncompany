@@ -132,7 +132,7 @@ const PrizeSection = () => {
             href="#race"
             className="inline-block mt-4 text-accent text-sm font-semibold hover:text-accent/80 transition-colors"
           >
-            Racing? The 20K 4 GLORY has ₦6M in prizes →
+            Racing? The 22K 4 GLORY has ₦6M in prizes →
           </a>
         </div>
       </div>

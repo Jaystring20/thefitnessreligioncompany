@@ -18,7 +18,7 @@ const EventSection = () => {
     {
       icon: AwardIcon,
       title: "F — FITNESS",
-      description: "The 20K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts."
+      description: "The 22K 4 GLORY Race, Hydrox-style extreme bootcamps, and mass group workouts."
     },
     {
       icon: Dumbbell01Icon,
