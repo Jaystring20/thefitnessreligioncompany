@@ -153,7 +153,7 @@ const RaceSection = () => {
 
           <p className="text-primary-foreground/50 text-base md:text-lg max-w-3xl mx-auto mt-8 leading-relaxed">
             A 22-kilometre endurance race through the Lekki corridor — across road, trail, bridge, and sand. 
-            This isn't a jog. It's a statement. The 20K 4 GLORY tests every dimension of your fitness across 
+            This isn't a jog. It's a statement. The 22K 4 GLORY tests every dimension of your fitness across 
             3–4 brutal terrains, and rewards the best with ₦6,000,000 in cash prizes.
           </p>
         </div>
