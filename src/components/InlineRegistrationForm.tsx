@@ -118,6 +118,15 @@ const InlineRegistrationForm = () => {
           <p className="text-primary-foreground/60">Your spot in the 2004 M00VE Experience is secured. Here's what to do next:</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button
+            size="lg"
+            onClick={() => setShowOnboarding(true)}
+            className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold px-8 py-6 rounded-xl group"
+          >
+            <HugeiconsIcon icon={SmartPhone01Icon} size={20} className="mr-2" />
+            Set Up Step Tracking
+            <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
+          </Button>
           <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold px-8 py-6 rounded-xl group" asChild>
             <Link to="/community">
               <HugeiconsIcon icon={UserGroupIcon} size={20} className="mr-2" />
@@ -125,14 +134,15 @@ const InlineRegistrationForm = () => {
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
             </Link>
           </Button>
-          <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground font-bold px-8 py-6 rounded-xl group" asChild>
-            <Link to="/leaderboard">
-              <HugeiconsIcon icon={BarChartIcon} size={20} className="mr-2" />
-              View Leaderboard
-              <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
-            </Link>
-          </Button>
         </div>
+        <Button size="lg" variant="outline" className="border-primary-foreground/20 text-primary-foreground/60 hover:bg-primary-foreground/10 font-bold px-8 py-6 rounded-xl group" asChild>
+          <Link to="/leaderboard">
+            <HugeiconsIcon icon={BarChartIcon} size={20} className="mr-2" />
+            View Leaderboard
+            <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
+          </Link>
+        </Button>
+        <OnboardingDialog open={showOnboarding} onOpenChange={setShowOnboarding} />
       </div>
     );
   }
