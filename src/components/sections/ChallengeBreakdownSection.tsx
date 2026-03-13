@@ -38,7 +38,7 @@ const ChallengeBreakdownSection = () => {
       icon: Award01Icon,
       title: 'Ambassador',
       subtitle: 'Status Unlocked',
-      description: 'Complete all 30 days to earn your badge + D-Day event pass.',
+      description: 'Complete all 30 days to earn your badge and Ambassador status.',
     },
   ];
 
@@ -70,7 +70,7 @@ const ChallengeBreakdownSection = () => {
           </h2>
           <p className="text-lg text-primary-foreground/70">
             From March 22 to April 20, 2026 — commit to 2,004 daily steps or seconds of movement.
-            Complete the streak. Earn your Ambassador status. The main event hits on Day 14.
+            Complete the streak. Earn your Ambassador status. Main event details coming soon.
           </p>
         </div>
 

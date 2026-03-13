@@ -36,12 +36,12 @@ const FAQSection = () => {
     {
       question: 'What do I get for registering?',
       answer:
-        'Access to the full 30-day challenge (March 22 – April 20), a digital certificate of evolution, and entry into the FREE (Fitness Religion Experiential Event) on April 4th.',
+        'Access to the full 30-day challenge (March 22 – April 20), a digital certificate of evolution, leaderboard access, and community hub membership. Main event registration will be shared separately.',
     },
     {
       question: 'Is this really free?',
       answer:
-        'Yes. The 30-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete all 30 days). General admission is ₦2,000.',
+        'Yes. The 30-day steps challenge is 100% free. Main event registration details will be announced separately.',
     },
   ];
 

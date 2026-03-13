@@ -91,7 +91,7 @@ const Register = () => {
 
       toast({
         title: "🎉 You're In!",
-        description: "Welcome to the 2004 M00VE Experience. Check your email for confirmation.",
+        description: "Welcome to the 2004 Steps Challenge. Check your email for confirmation.",
       });
       navigate('/leaderboard');
     } catch (err: any) {
@@ -110,7 +110,7 @@ const Register = () => {
 
   const perks = [
     { icon: Tick02Icon, label: '30-Day Challenge Access', highlight: false },
-    { icon: Calendar01Icon, label: 'Event Day F.R.E.E. Pass', highlight: true },
+    { icon: Calendar01Icon, label: 'Stridekick Step Tracking', highlight: true },
     { icon: Award02Icon, label: 'Live Leaderboard Tracking', highlight: false },
     { icon: Award02Icon, label: 'Digital Trophies & Rewards', highlight: false },
     { icon: UserGroupIcon, label: 'Community Hub Access', highlight: false },
@@ -120,7 +120,7 @@ const Register = () => {
     <>
       <InnerPageHero
         title="JOIN THE M00VEMENT"
-        subtitle="Register for the 30-Day Challenge & Main Event in one step"
+        subtitle="Register for the 30-Day Steps Challenge"
         accentWord="M00VEMENT"
       />
 
@@ -222,7 +222,7 @@ const Register = () => {
                     className="mt-0.5"
                   />
                   <Label htmlFor="terms" className="text-foreground text-sm leading-relaxed cursor-pointer">
-                    I agree to the terms and conditions, and understand that registration includes both the 30-Day Challenge and the Main Event Day pass.
+                    I agree to the terms and conditions for the 30-Day Steps Challenge.
                   </Label>
                 </div>
                 {errors.terms_accepted && <p className="text-destructive text-xs">{errors.terms_accepted}</p>}
@@ -260,7 +260,7 @@ const Register = () => {
                       </div>
                       <span className={`text-sm font-medium ${perk.highlight ? 'text-accent' : 'text-primary-foreground'}`}>
                         {perk.label}
-                        {perk.highlight && <span className="ml-2 text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full font-bold">BUNDLED FREE</span>}
+                        {perk.highlight && <span className="ml-2 text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full font-bold">INCLUDED</span>}
                       </span>
                     </div>
                   ))}
