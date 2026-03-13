@@ -260,7 +260,7 @@ const Register = () => {
                       </div>
                       <span className={`text-sm font-medium ${perk.highlight ? 'text-accent' : 'text-primary-foreground'}`}>
                         {perk.label}
-                        {perk.highlight && <span className="ml-2 text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full font-bold">BUNDLED FREE</span>}
+                        {perk.highlight && <span className="ml-2 text-xs bg-accent text-accent-foreground px-2 py-0.5 rounded-full font-bold">INCLUDED</span>}
                       </span>
                     </div>
                   ))}
