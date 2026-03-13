@@ -41,7 +41,7 @@ const FAQSection = () => {
     {
       question: 'Is this really free?',
       answer:
-        'Yes. The 30-day challenge is 100% free. The April 4th event is free for 2004 Ambassadors (those who complete all 30 days). General admission is ₦2,000.',
+        'Yes. The 30-day steps challenge is 100% free. Main event registration details will be announced separately.',
     },
   ];
 

@@ -239,7 +239,7 @@ const InlineRegistrationForm = () => {
             className="mt-0.5 border-primary-foreground/40 data-[state=checked]:bg-accent data-[state=checked]:border-accent"
           />
           <Label htmlFor="reg_terms" className="text-primary-foreground/80 text-sm leading-relaxed cursor-pointer">
-            I agree to the terms and conditions, and understand that registration includes both the 30-Day Challenge and the Main Event Day pass.
+            I agree to the terms and conditions for the 30-Day Steps Challenge.
           </Label>
         </div>
         {errors.terms_accepted && <p className="text-destructive text-xs">{errors.terms_accepted}</p>}

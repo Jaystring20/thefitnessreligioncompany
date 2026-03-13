@@ -18,7 +18,7 @@ const perks = [
   '💰 ₦1M+ in cash prizes',
   '30-day challenge access',
   'Digital certificate of evolution',
-  'Entry to FREE event (Apr 4th)',
+  'Stridekick step tracking',
   'Leaderboard & community access',
 ];
 
