@@ -91,7 +91,7 @@ const Register = () => {
 
       toast({
         title: "🎉 You're In!",
-        description: "Welcome to the 2004 M00VE Experience. Check your email for confirmation.",
+        description: "Welcome to the 2004 Steps Challenge. Check your email for confirmation.",
       });
       navigate('/leaderboard');
     } catch (err: any) {
