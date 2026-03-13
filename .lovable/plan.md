@@ -1,38 +1,39 @@
 
 
-# Add Race Nav Link + Configure Race Route Map
+## Understanding
 
-## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
+The current registration form bundles the **30-Day Steps Challenge** and the **Main Event** into a single flow. You want to:
 
-Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
+1. **Decouple** — The current registration is for the **Steps Challenge only**
+2. **Later** — You'll provide an external link for Main Event registration separately
+3. **Focus** — Post-registration should emphasize the Stridekick onboarding flow
 
-**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
+## Changes
 
-## 2. Race Route Map: Replace Placeholder with Interactive Map
+### 1. Update registration copy to be Steps Challenge-only
+**Files:** `InlineRegistrationForm.tsx`, `Register.tsx`, `FinalCTASection.tsx`
 
-For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
+- Remove all "Main Event Day pass" references from terms checkbox text
+- Change to: *"I agree to the terms and conditions for the 30-Day Steps Challenge."*
+- Update success toast from "2004 M00VE Experience" → "2004 Steps Challenge"
+- Update `Register.tsx` subtitle from "Register for the 30-Day Challenge & Main Event in one step" → "Register for the 30-Day Steps Challenge"
 
-**Approach:** Use Google Maps Embed API with a directions embed:
-- **Origin:** Monastery Road, Sangotedo, Lagos
-- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
-- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
+### 2. Update FinalCTASection perks strip
+- Remove "Entry to FREE event (Apr 4th)" perk or change it to something challenge-specific
+- Keep challenge-focused perks: prizes, 30-day access, certificate, leaderboard
 
-However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
+### 3. Streamline post-registration success state
+**File:** `InlineRegistrationForm.tsx`
 
-### Option A: Google My Maps (Recommended)
-1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
-2. You share the map publicly and give me the embed link
-3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
+- Make "Set Up Step Tracking" (onboarding modal) the **primary** CTA — more prominent
+- Keep "Join a Community Hub" and "View Leaderboard" as secondary options
+- Update success heading/copy to focus on Steps Challenge participation
 
-### Option B: Static Route Image
-I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
+### 4. Update FAQ and section copy
+**Files:** `FAQSection.tsx`, `ChallengeBreakdownSection.tsx`
 
-**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
+- Adjust any copy that implies registration covers both challenge + event
+- Keep Main Event references as informational, but clarify it has separate registration (coming soon)
 
-## Files Changed
-
-| File | Action |
-|------|--------|
-| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
-| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
+**No structural or layout changes needed — just copy/messaging updates across ~5 files.**
 
