@@ -140,7 +140,7 @@ const OnboardingDialog = ({ open, onOpenChange }: OnboardingDialogProps) => {
           {slide.extra === 'app-links' && (
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
               <a
-                href="https://apps.apple.com/app/stridekick/id889498468"
+                href="https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground text-sm font-semibold hover:bg-primary-foreground/15 transition-colors"
