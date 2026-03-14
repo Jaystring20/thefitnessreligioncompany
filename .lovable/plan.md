@@ -1,42 +1,38 @@
 
 
-## Plan: Challenge Guide Infographics Section
+# Add Race Nav Link + Configure Race Route Map
 
-### What we're building
+## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
 
-A new **"How To Get Started" infographic carousel/guide section** on the `/challenge` page that visually walks users through the challenge steps using the 7 infographic images from your carousel.
+Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
 
-### Prerequisite
+**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
 
-**You need to upload the 7 images (1.jpg–7.jpg) directly into this chat.** I cannot download from Google Drive. Just drag and drop them here.
+## 2. Race Route Map: Replace Placeholder with Interactive Map
 
-### Changes
+For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
 
-#### 1. Add images to project
-Save the 7 uploaded images to `public/images/challenge-guide/` (1.jpg through 7.jpg).
+**Approach:** Use Google Maps Embed API with a directions embed:
+- **Origin:** Monastery Road, Sangotedo, Lagos
+- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
+- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
 
-#### 2. Create `ChallengeGuideSection.tsx`
-A new section component featuring:
-- **Swipeable carousel** of the 7 infographic slides using the existing Carousel UI component (`src/components/ui/carousel.tsx`)
-- Previous/Next navigation arrows and dot indicators
-- Mobile-friendly swipe support (already built into the Carousel component)
-- Dark themed to match the rest of the `/challenge` page
-- Section header: "Your Step-by-Step Guide" or similar
+However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
 
-#### 3. Place it in the Challenge page flow
-Insert the new section in `Challenge.tsx` right after `HowItWorksSection` and before `BenefitsSection` — this positions it as the actionable follow-up to the "4-Step System" overview.
+### Option A: Google My Maps (Recommended)
+1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
+2. You share the map publicly and give me the embed link
+3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
 
-#### 4. Fix OnboardingDialog app store links (consolidation)
-While we're improving the flow, fix the broken `href="#"` links in `OnboardingDialog.tsx`:
-- iOS → `https://apps.apple.com/app/stridekick/id889498468`
-- Android → `https://play.google.com/store/apps/details?id=co.stridekick.app`
+### Option B: Static Route Image
+I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
 
-### Files to create/modify
+**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
+
+## Files Changed
 
 | File | Action |
 |------|--------|
-| `public/images/challenge-guide/*.jpg` | New — 7 uploaded infographic images |
-| `src/components/sections/ChallengeGuideSection.tsx` | New — carousel infographic section |
-| `src/pages/Challenge.tsx` | Edit — add ChallengeGuideSection after HowItWorksSection |
-| `src/components/OnboardingDialog.tsx` | Edit — fix app store URLs (lines 143, 149) |
+| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
+| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
 
