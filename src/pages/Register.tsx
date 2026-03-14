@@ -96,7 +96,8 @@ const Register = () => {
         title: "🎉 You're In!",
         description: "Welcome to the 2004 Steps Challenge. Check your email for confirmation.",
       });
-      navigate('/leaderboard');
+      setIsSuccess(true);
+      setShowOnboarding(true);
     } catch (err: any) {
       const message = err?.message || '';
       toast({
