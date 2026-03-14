@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { FlashIcon, Tick02Icon, Award02Icon, UserGroupIcon, Calendar01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import InnerPageHero from '@/components/sections/InnerPageHero';
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
+import OnboardingDialog from '@/components/OnboardingDialog';
 
 const registrationSchema = z.object({
   full_name: z.string().trim().min(1, 'Full name is required').max(100),
