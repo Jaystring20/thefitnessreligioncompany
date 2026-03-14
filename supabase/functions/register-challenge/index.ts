@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
         const CHALLENGE_CODE = "J5WOPZ";
         const CHALLENGE_LINK = "https://link.stridekick.com/join?groupCode=J5WOPZ";
         const IOS_LINK = "https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218";
-        const ANDROID_LINK = "https://play.google.com/store/apps/details?id=co.stridekick.app";
+        const ANDROID_LINK = "https://play.google.com/store/apps/details?id=com.stridekick.Stridekick";
         const trimmedName = full_name.trim();
         const trimmedHub = hub_location.trim();
 
