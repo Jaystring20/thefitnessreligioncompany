@@ -40,7 +40,7 @@ const AdminRegistrations = () => {
         <Link to="/admin" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent mb-6">
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
+        <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
           Challenge Registrations ({registrations?.length ?? 0})
         </h1>
 
@@ -64,7 +64,7 @@ const AdminRegistrations = () => {
             <TableBody>
               {registrations?.map((r) => (
                 <TableRow key={r.id}>
-                  <TableCell className="font-medium text-primary-foreground whitespace-nowrap">{r.full_name}</TableCell>
+                  <TableCell className="font-medium text-foreground whitespace-nowrap">{r.full_name}</TableCell>
                   <TableCell className="text-muted-foreground">{r.email}</TableCell>
                   <TableCell className="text-muted-foreground">{r.phone}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">{r.hub_location}</TableCell>

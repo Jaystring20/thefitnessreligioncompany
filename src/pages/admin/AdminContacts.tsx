@@ -39,7 +39,7 @@ const AdminContacts = () => {
         <Link to="/admin" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent mb-6">
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
+        <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
           Contact Messages ({contacts?.length ?? 0})
         </h1>
 
@@ -58,7 +58,7 @@ const AdminContacts = () => {
             <TableBody>
               {contacts?.map((c) => (
                 <TableRow key={c.id}>
-                  <TableCell className="font-medium text-primary-foreground whitespace-nowrap">{c.name}</TableCell>
+                  <TableCell className="font-medium text-foreground whitespace-nowrap">{c.name}</TableCell>
                   <TableCell className="text-muted-foreground">{c.email}</TableCell>
                   <TableCell className="text-muted-foreground">{c.phone ?? '–'}</TableCell>
                   <TableCell><Badge variant="outline" className="text-xs">{c.interest ?? '–'}</Badge></TableCell>

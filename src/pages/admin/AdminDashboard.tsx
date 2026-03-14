@@ -58,14 +58,14 @@ const AdminDashboard = () => {
   const cards = [
     { title: 'Challenge Registrations', count: regCount, icon: ClipboardList, href: '/admin/registrations', color: 'text-accent' },
     { title: 'Community Hubs', count: hubCount, icon: Building2, href: '/admin/hubs', color: 'text-secondary' },
-    { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-primary-foreground' },
+    { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-foreground' },
     { title: 'Contact Messages', count: contactCount, icon: Mail, href: '/admin/contacts', color: 'text-accent' },
   ];
 
   return (
     <div className="min-h-screen bg-background pt-24 pb-16 px-4">
       <div className="max-w-6xl mx-auto">
-        <h1 className="font-display text-3xl md:text-4xl font-bold text-primary-foreground mb-2">Super Admin</h1>
+        <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">Super Admin</h1>
         <p className="text-muted-foreground mb-8">Manage all platform activity from one place.</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
@@ -77,7 +77,7 @@ const AdminDashboard = () => {
                   <card.icon className={`h-5 w-5 ${card.color}`} />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-primary-foreground">{card.count ?? '–'}</div>
+                  <div className="text-3xl font-bold text-foreground">{card.count ?? '–'}</div>
                 </CardContent>
               </Card>
             </Link>

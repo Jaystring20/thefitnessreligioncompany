@@ -53,7 +53,7 @@ const AdminHubs = () => {
         <Link to="/admin" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent mb-6">
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
+        <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
           Community Hubs ({hubs?.length ?? 0})
         </h1>
 
@@ -72,10 +72,10 @@ const AdminHubs = () => {
             <TableBody>
               {hubs?.map((hub) => (
                 <TableRow key={hub.id}>
-                  <TableCell className="font-medium text-primary-foreground whitespace-nowrap">{hub.name}</TableCell>
+                  <TableCell className="font-medium text-foreground whitespace-nowrap">{hub.name}</TableCell>
                   <TableCell><Badge variant="outline" className="text-xs">{hub.category}</Badge></TableCell>
                   <TableCell className="text-muted-foreground">{hub.location ?? '–'}</TableCell>
-                  <TableCell className="text-primary-foreground font-semibold">{memberCounts?.[hub.id] ?? 0}</TableCell>
+                  <TableCell className="text-foreground font-semibold">{memberCounts?.[hub.id] ?? 0}</TableCell>
                   <TableCell>{hub.is_verified ? <Badge className="bg-accent/20 text-accent border-accent/30">✓</Badge> : '–'}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">{new Date(hub.created_at).toLocaleDateString()}</TableCell>
                 </TableRow>
