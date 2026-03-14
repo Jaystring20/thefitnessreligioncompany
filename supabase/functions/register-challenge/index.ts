@@ -10,7 +10,7 @@ const RATE_LIMIT_WINDOW_MINUTES = 15;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 
 async function checkRateLimit(supabase: any, ip: string, endpoint: string): Promise<boolean> {
-  await supabase.rpc("cleanup_rate_limit_logs").catch(() => {});
+  try { await supabase.rpc("cleanup_rate_limit_logs"); } catch { /* ignore */ }
 
   const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MINUTES * 60 * 1000).toISOString();
   const { count } = await supabase
@@ -147,11 +147,11 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             from: "2004 M00VE <onboarding@resend.dev>",
             to: [email],
-            subject: "🎉 You're In! Welcome to the 2004 M00VE Experience",
+            subject: "🎉 You're In! Welcome to the 2004 Steps Challenge",
             html: `
               <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#1a1d24;color:#e8e0d4;border-radius:12px;">
                 <h1 style="color:#c4952a;font-size:28px;">Welcome, ${full_name.trim()}!</h1>
-                <p>You've successfully registered for the <strong>2004 M00VE Experience</strong> — both the 30-Day Challenge and the Main Event Day.</p>
+                <p>You've successfully registered for the <strong>2004 Steps Challenge</strong> — the 30-Day Evolution starts now.</p>
                 <p><strong>Your Hub:</strong> ${hub_location.trim()}</p>
                 <hr style="border-color:#333;margin:20px 0;" />
                 <p style="color:#00ff00;font-weight:bold;">Your 2,004 steps start now. Let's M00VE! 🏃‍♂️</p>
