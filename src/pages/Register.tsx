@@ -85,7 +85,23 @@ const Register = () => {
           _hp_field: formData._hp_field,
         },
       });
-      if (error) throw error;
+      if (error) {
+        let errorMessage = 'Something went wrong. Please try again.';
+        try {
+          const errorBody = await error.context?.json?.();
+          errorMessage = errorBody?.error || errorMessage;
+        } catch {}
+        const isDuplicate = errorMessage.toLowerCase().includes('duplicate') || errorMessage.toLowerCase().includes('already registered');
+        toast({
+          title: isDuplicate ? 'Already Registered' : 'Registration Failed',
+          description: isDuplicate
+            ? 'This email is already registered. See you on the leaderboard!'
+            : errorMessage,
+          variant: 'destructive',
+        });
+        setIsSubmitting(false);
+        return;
+      }
 
       // Track registration conversion with Meta Pixel
       if (typeof window !== 'undefined' && (window as any).fbq) {
@@ -99,12 +115,9 @@ const Register = () => {
       setIsSuccess(true);
       setShowOnboarding(true);
     } catch (err: any) {
-      const message = err?.message || '';
       toast({
-        title: message.includes('duplicate') ? 'Already Registered' : 'Registration Failed',
-        description: message.includes('duplicate')
-          ? 'This email is already registered. See you on the leaderboard!'
-          : 'Something went wrong. Please try again.',
+        title: 'Registration Failed',
+        description: 'Something went wrong. Please try again.',
         variant: 'destructive',
       });
     } finally {
