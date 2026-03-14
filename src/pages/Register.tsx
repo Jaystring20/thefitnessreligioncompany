@@ -126,6 +126,29 @@ const Register = () => {
 
       <section className="bg-background py-16 md:py-24">
         <div className="section-container">
+          {/* Main Event Registration Banner */}
+          <div className="max-w-6xl mx-auto mb-10">
+            <div className="rounded-2xl border-2 border-secondary/30 bg-secondary/5 p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
+              <div className="flex-1">
+                <p className="text-xs uppercase tracking-widest text-secondary font-bold mb-1">Main Event — April 4th</p>
+                <h3 className="text-foreground text-xl font-bold mb-1">Looking for Main Event Registration?</h3>
+                <p className="text-muted-foreground text-sm">
+                  The 22K 4 Glory Race, Bootcamp, Vibe Village and all D-Day activities are registered separately on the official M00VE Experience website.
+                </p>
+              </div>
+              <Button
+                size="lg"
+                className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-black rounded-xl px-8 py-6 group shrink-0"
+                asChild
+              >
+                <a href="https://www.mooveexperience.ng/register" target="_blank" rel="noopener noreferrer">
+                  Register for Main Event
+                  <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="ml-2 transition-transform group-hover:translate-x-2" />
+                </a>
+              </Button>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
             {/* Left — Form (3 cols) */}
             <div className="lg:col-span-3">

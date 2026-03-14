@@ -167,11 +167,13 @@ const DDayActivitiesSection = () => {
           }`}
         >
           <a
-            href="#register"
+            href="https://www.mooveexperience.ng/register"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent"
           >
             <HugeiconsIcon icon={Award01Icon} size={18} />
-            Secure Your Spot
+            Register for Main Event
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               size={18}

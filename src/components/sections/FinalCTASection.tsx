@@ -192,13 +192,30 @@ const FinalCTASection = () => {
             >
               <HugeiconsIcon icon={showForm ? Cancel01Icon : FlashIcon} size={20} className="shrink-0" />
               <span className="text-center">
-                {showForm ? 'CLOSE FORM' : 'REGISTER FOR THE 2004 M00VE EXPERIENCE'}
+                {showForm ? 'CLOSE FORM' : 'REGISTER FOR STEPS CHALLENGE'}
               </span>
               <HugeiconsIcon
                 icon={ArrowRight02Icon}
                 size={18}
                 className={`shrink-0 transition-transform ${showForm ? 'rotate-90' : 'group-hover:translate-x-2'}`}
               />
+            </Button>
+
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-2 border-secondary/40 text-secondary hover:bg-secondary/10 font-black text-base px-10 py-7 rounded-xl group w-full sm:w-auto h-auto"
+              asChild
+            >
+              <a href="https://www.mooveexperience.ng/register" target="_blank" rel="noopener noreferrer">
+                <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="shrink-0" />
+                <span className="text-center">REGISTER FOR MAIN EVENT</span>
+                <HugeiconsIcon
+                  icon={ArrowRight02Icon}
+                  size={18}
+                  className="shrink-0 transition-transform group-hover:translate-x-2"
+                />
+              </a>
             </Button>
           </div>
 

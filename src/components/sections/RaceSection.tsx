@@ -84,7 +84,7 @@ const raceFaqs = [
   {
     question: 'How do I register for the race?',
     answer:
-      'Register through the 2004 M00VE Experience page. Select the "Includes Event Pass" option during registration to secure your race slot.',
+      'Register through the official 2004 M00VE Experience website at mooveexperience.ng/register. The race registration is part of the Main Event sign-up.',
   },
   {
     question: 'Is the race open to all fitness levels?',
