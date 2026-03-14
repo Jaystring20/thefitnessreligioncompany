@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { FlashIcon, Tick02Icon, Award02Icon, UserGroupIcon, Calendar01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import InnerPageHero from '@/components/sections/InnerPageHero';
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
+import OnboardingDialog from '@/components/OnboardingDialog';
 
 const registrationSchema = z.object({
   full_name: z.string().trim().min(1, 'Full name is required').max(100),
@@ -35,6 +36,8 @@ const Register = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formData, setFormData] = useState({
     full_name: '',
@@ -93,7 +96,8 @@ const Register = () => {
         title: "🎉 You're In!",
         description: "Welcome to the 2004 Steps Challenge. Check your email for confirmation.",
       });
-      navigate('/leaderboard');
+      setIsSuccess(true);
+      setShowOnboarding(true);
     } catch (err: any) {
       const message = err?.message || '';
       toast({
@@ -115,6 +119,46 @@ const Register = () => {
     { icon: Award02Icon, label: 'Digital Trophies & Rewards', highlight: false },
     { icon: UserGroupIcon, label: 'Community Hub Access', highlight: false },
   ];
+
+  if (isSuccess) {
+    return (
+      <>
+        <InnerPageHero
+          title="YOU'RE IN! 🎉"
+          subtitle="Welcome to the 30-Day Steps Challenge"
+          accentWord="IN!"
+        />
+        <section className="bg-background py-16 md:py-24">
+          <div className="section-container max-w-xl text-center space-y-8">
+            <div className="w-20 h-20 rounded-full bg-accent/20 flex items-center justify-center mx-auto">
+              <HugeiconsIcon icon={Tick02Icon} size={36} className="text-accent" />
+            </div>
+            <h2 className="text-foreground text-2xl font-bold">Registration Complete</h2>
+            <p className="text-muted-foreground">
+              Check your email for confirmation. Now set up your step tracking to get started!
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <Button
+                size="lg"
+                onClick={() => setShowOnboarding(true)}
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-xl px-8"
+              >
+                <HugeiconsIcon icon={FlashIcon} size={18} className="mr-2" />
+                Set Up Step Tracking
+              </Button>
+              <Button size="lg" variant="outline" className="rounded-xl px-8" asChild>
+                <Link to="/leaderboard">View Leaderboard</Link>
+              </Button>
+              <Button size="lg" variant="outline" className="rounded-xl px-8" asChild>
+                <Link to="/community">Join a Community Hub</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+        <OnboardingDialog open={showOnboarding} onOpenChange={setShowOnboarding} />
+      </>
+    );
+  }
 
   return (
     <>
