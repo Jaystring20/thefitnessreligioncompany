@@ -1,38 +1,27 @@
 
 
-# Add Race Nav Link + Configure Race Route Map
+## Fix: Hash anchor scroll to `#challenge` section
 
-## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
+**Domain noted:** `https://www.thefitnessreligioncompany.com.ng/challenge#challenge`
 
-Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
+### Problem
+The 300ms delay in `ScrollToTop.tsx` isn't long enough — the Challenge page has many heavy sections (videos, images, carousels) that haven't rendered by the time the scroll fires. The target `<section id="challenge">` is far down the page and simply isn't in the DOM yet at 300ms.
 
-**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
+### Solution
+Update `ScrollToTop.tsx` with a retry-based approach: instead of a single 300ms timeout, poll for the target element every 100ms for up to 2 seconds. This ensures the scroll works regardless of how long the page takes to render.
 
-## 2. Race Route Map: Replace Placeholder with Interactive Map
+### Changes
 
-For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
-
-**Approach:** Use Google Maps Embed API with a directions embed:
-- **Origin:** Monastery Road, Sangotedo, Lagos
-- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
-- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
-
-However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
-
-### Option A: Google My Maps (Recommended)
-1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
-2. You share the map publicly and give me the embed link
-3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
-
-### Option B: Static Route Image
-I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
-
-**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
-
-## Files Changed
-
-| File | Action |
+| File | Change |
 |------|--------|
-| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
-| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
+| `src/components/ScrollToTop.tsx` | Replace single `setTimeout` with a polling interval that checks for the hash target element every 100ms, scrolls when found, and clears after 2s max |
+
+### How it works
+```
+On mount / pathname change:
+  if hash exists → poll every 100ms for element
+    found → scrollIntoView({ behavior: 'smooth' }), stop polling
+    2s elapsed → stop polling (element doesn't exist)
+  else → scrollTo(0, 0)
+```
 
