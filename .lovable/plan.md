@@ -1,38 +1,85 @@
 
 
-# Add Race Nav Link + Configure Race Route Map
+## Plan: Editable Admin Registrations + Onboarding Email via Resend + Tracking Status
 
-## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
+### What we're solving
 
-Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
+1. **Admin can't edit registrations** — currently read-only table
+2. **Confirmation email is bare-bones** — no onboarding instructions (download app, join challenge code, etc.)
+3. **No way to track who actually onboarded** — once registered, there's no status tracking
 
-**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
+---
 
-## 2. Race Route Map: Replace Placeholder with Interactive Map
+### Changes
 
-For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
+#### 1. Add `onboarding_status` column to `challenge_registrations`
 
-**Approach:** Use Google Maps Embed API with a directions embed:
-- **Origin:** Monastery Road, Sangotedo, Lagos
-- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
-- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
+New database migration adding:
+- `onboarding_status TEXT DEFAULT 'registered'` — tracks where each person is in the funnel (values: `registered`, `app_downloaded`, `challenge_joined`, `active`)
+- `admin_notes TEXT` — free-text field for admin to annotate registrations
+- Also add an UPDATE RLS policy so admins can edit registrations
 
-However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
+#### 2. Upgrade Admin Registrations page with inline editing
 
-### Option A: Google My Maps (Recommended)
-1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
-2. You share the map publicly and give me the embed link
-3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
+Rebuild `AdminRegistrations.tsx` to support:
+- **Click-to-edit** on key fields: `onboarding_status` (dropdown), `hub_location`, `tshirt_size`, `admin_notes`
+- **Status badge** with color coding per onboarding status
+- **Save** via Supabase update on blur/confirm
+- **Search/filter** bar to find registrations by name or email
+- **Resend onboarding email** button per row — calls a new edge function
 
-### Option B: Static Route Image
-I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
+#### 3. Create `send-onboarding-email` edge function
 
-**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
+A new edge function that accepts a registration ID, fetches the record, and sends a detailed onboarding email via Resend containing:
+- Welcome message with participant name
+- Step 1: Download Stridekick (iOS + Android links)
+- Step 2: Create account and connect device
+- Step 3: Join challenge with code `J5WOPZ` and direct link
+- Challenge dates and hashtag
+- Branded HTML template matching the app's dark theme
 
-## Files Changed
+#### 4. Upgrade the auto-send email in `register-challenge`
+
+Replace the current bare confirmation email with the full onboarding email content (same template as above), so every new registrant gets complete setup instructions immediately.
+
+#### 5. Update Supabase types
+
+After migration, the types file will auto-update to include `onboarding_status` and `admin_notes`.
+
+---
+
+### Files to create/modify
 
 | File | Action |
 |------|--------|
-| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
-| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
+| `supabase/migrations/` | New migration: add columns + admin UPDATE policy |
+| `supabase/functions/send-onboarding-email/index.ts` | New edge function for manual resend |
+| `supabase/functions/register-challenge/index.ts` | Upgrade email template with full onboarding content |
+| `supabase/config.toml` | Add `send-onboarding-email` function config |
+| `src/pages/admin/AdminRegistrations.tsx` | Add inline editing, status badges, search, resend button |
+
+---
+
+### Technical details
+
+**Migration SQL:**
+```sql
+ALTER TABLE public.challenge_registrations
+  ADD COLUMN onboarding_status text NOT NULL DEFAULT 'registered',
+  ADD COLUMN admin_notes text;
+
+CREATE POLICY "Admins can update registrations"
+  ON public.challenge_registrations FOR UPDATE
+  TO authenticated
+  USING (public.has_role(auth.uid(), 'admin'))
+  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+```
+
+**Email template** will be a well-structured HTML email with:
+- Dark background (#1a1d24), gold accent (#c4952a), green CTA (#00ff00)
+- App store buttons linking to Stridekick iOS/Android
+- Challenge code `J5WOPZ` prominently displayed
+- Direct join link: `https://link.stridekick.com/join?groupCode=J5WOPZ`
+
+**Admin edit flow**: Each editable cell uses inline `<Select>` or `<Input>` components. Changes are saved via `supabase.from('challenge_registrations').update({...}).eq('id', id)` with `react-query` invalidation. The "Resend Email" button calls `supabase.functions.invoke('send-onboarding-email', { body: { registration_id } })`.
 
