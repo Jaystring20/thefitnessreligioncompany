@@ -116,8 +116,8 @@ const PrizeSection = () => {
             className="btn-hero bg-accent hover:bg-accent/90 text-accent-foreground font-black text-base px-10 py-6 rounded-xl border-2 border-accent group"
             asChild
           >
-            <a href="/challenge#register">
-              REGISTER & COMPETE
+            <a href="#how-it-works">
+              SEE HOW IT WORKS
               <HugeiconsIcon
                 icon={ArrowRight02Icon}
                 size={20}

@@ -166,8 +166,8 @@ const HowItWorksSection = () => {
             className="btn-hero bg-accent hover:bg-accent/90 text-accent-foreground font-black text-base px-10 py-6 rounded-xl border-2 border-accent group"
             asChild
           >
-            <a href="/challenge#register">
-              BEGIN YOUR EVOLUTION
+            <a href="#challenge-guide">
+              VIEW SETUP GUIDE
               <HugeiconsIcon
                 icon={ArrowRight02Icon}
                 size={20}

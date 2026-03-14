@@ -135,7 +135,7 @@ const ActivitiesSection = () => {
           </div>
 
           <a
-            href="/challenge#register"
+            href="#how-it-works"
             className="inline-flex items-center gap-2 text-accent font-bold text-sm tracking-widest uppercase hover:gap-3 transition-all duration-200 group">
 
             Pick Your Activity
