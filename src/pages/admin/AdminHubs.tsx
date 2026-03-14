@@ -53,7 +53,6 @@ const AdminHubs = () => {
         <Link to="/admin" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent mb-6">
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
         <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
           Community Hubs ({hubs?.length ?? 0})
         </h1>
