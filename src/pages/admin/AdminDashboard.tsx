@@ -58,7 +58,7 @@ const AdminDashboard = () => {
   const cards = [
     { title: 'Challenge Registrations', count: regCount, icon: ClipboardList, href: '/admin/registrations', color: 'text-accent' },
     { title: 'Community Hubs', count: hubCount, icon: Building2, href: '/admin/hubs', color: 'text-secondary' },
-    { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-primary-foreground' },
+    { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-foreground' },
     { title: 'Contact Messages', count: contactCount, icon: Mail, href: '/admin/contacts', color: 'text-accent' },
   ];
 
