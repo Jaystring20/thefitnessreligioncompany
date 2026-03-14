@@ -185,7 +185,7 @@ const ChallengeBreakdownSection = () => {
             className="group inline-flex items-center gap-2 btn-hero font-black tracking-wide uppercase text-sm md:text-base rounded-full border-2 border-accent"
           >
             <HugeiconsIcon icon={FlashIcon} size={18} />
-            Register Now
+            SEE WHAT YOU CAN WIN
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               size={18}
