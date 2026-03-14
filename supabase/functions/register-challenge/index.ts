@@ -10,7 +10,7 @@ const RATE_LIMIT_WINDOW_MINUTES = 15;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 
 async function checkRateLimit(supabase: any, ip: string, endpoint: string): Promise<boolean> {
-  await supabase.rpc("cleanup_rate_limit_logs").catch(() => {});
+  try { await supabase.rpc("cleanup_rate_limit_logs"); } catch { /* ignore */ }
 
   const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MINUTES * 60 * 1000).toISOString();
   const { count } = await supabase
