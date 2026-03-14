@@ -8,7 +8,7 @@ const corsHeaders = {
 
 const CHALLENGE_CODE = "J5WOPZ";
 const CHALLENGE_LINK = "https://link.stridekick.com/join?groupCode=J5WOPZ";
-const IOS_LINK = "https://apps.apple.com/app/stridekick/id889498468";
+const IOS_LINK = "https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218";
 const ANDROID_LINK = "https://play.google.com/store/apps/details?id=co.stridekick.app";
 
 function buildOnboardingHtml(name: string, hubLocation: string): string {
