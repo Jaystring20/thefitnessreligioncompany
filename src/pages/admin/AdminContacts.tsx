@@ -59,7 +59,7 @@ const AdminContacts = () => {
             <TableBody>
               {contacts?.map((c) => (
                 <TableRow key={c.id}>
-                  <TableCell className="font-medium text-primary-foreground whitespace-nowrap">{c.name}</TableCell>
+                  <TableCell className="font-medium text-foreground whitespace-nowrap">{c.name}</TableCell>
                   <TableCell className="text-muted-foreground">{c.email}</TableCell>
                   <TableCell className="text-muted-foreground">{c.phone ?? '–'}</TableCell>
                   <TableCell><Badge variant="outline" className="text-xs">{c.interest ?? '–'}</Badge></TableCell>

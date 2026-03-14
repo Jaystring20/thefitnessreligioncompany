@@ -76,7 +76,7 @@ const AdminHubs = () => {
                   <TableCell className="font-medium text-foreground whitespace-nowrap">{hub.name}</TableCell>
                   <TableCell><Badge variant="outline" className="text-xs">{hub.category}</Badge></TableCell>
                   <TableCell className="text-muted-foreground">{hub.location ?? '–'}</TableCell>
-                  <TableCell className="text-primary-foreground font-semibold">{memberCounts?.[hub.id] ?? 0}</TableCell>
+                  <TableCell className="text-foreground font-semibold">{memberCounts?.[hub.id] ?? 0}</TableCell>
                   <TableCell>{hub.is_verified ? <Badge className="bg-accent/20 text-accent border-accent/30">✓</Badge> : '–'}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">{new Date(hub.created_at).toLocaleDateString()}</TableCell>
                 </TableRow>

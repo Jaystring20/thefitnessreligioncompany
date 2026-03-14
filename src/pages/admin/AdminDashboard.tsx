@@ -77,7 +77,7 @@ const AdminDashboard = () => {
                   <card.icon className={`h-5 w-5 ${card.color}`} />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-primary-foreground">{card.count ?? '–'}</div>
+                  <div className="text-3xl font-bold text-foreground">{card.count ?? '–'}</div>
                 </CardContent>
               </Card>
             </Link>

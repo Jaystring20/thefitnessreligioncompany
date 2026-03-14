@@ -55,7 +55,7 @@ const AdminUsers = () => {
             <TableBody>
               {profiles?.map((p) => (
                 <TableRow key={p.id}>
-                  <TableCell className="font-medium text-primary-foreground">{p.display_name ?? '–'}</TableCell>
+                  <TableCell className="font-medium text-foreground">{p.display_name ?? '–'}</TableCell>
                   <TableCell className="text-muted-foreground max-w-xs truncate">{p.bio ?? '–'}</TableCell>
                   <TableCell className="text-muted-foreground whitespace-nowrap">{new Date(p.created_at).toLocaleDateString()}</TableCell>
                 </TableRow>
