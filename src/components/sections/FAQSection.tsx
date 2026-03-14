@@ -31,17 +31,17 @@ const FAQSection = () => {
     {
       question: 'Where is the main event?',
       answer:
-        'We are running simultaneous locations in Lagos, Nigeria. Venue details will be shared with all registered participants closer to the date.',
+        'The Main Event takes place in Lagos, Nigeria. Register for the Main Event at mooveexperience.ng/register — venue details will be shared with registered participants.',
     },
     {
       question: 'What do I get for registering?',
       answer:
-        'Access to the full 30-day challenge (March 22 – April 20), a digital certificate of evolution, leaderboard access, and community hub membership. Main event registration will be shared separately.',
+        'Access to the full 30-day challenge (March 22 – April 20), a digital certificate of evolution, leaderboard access, and community hub membership. The Main Event (April 4th) has a separate registration at mooveexperience.ng/register.',
     },
     {
       question: 'Is this really free?',
       answer:
-        'Yes. The 30-day steps challenge is 100% free. Main event registration details will be announced separately.',
+        'Yes. The 30-day steps challenge is 100% free. The Main Event on April 4th has its own registration — visit mooveexperience.ng/register for details.',
     },
   ];
 

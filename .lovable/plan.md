@@ -1,56 +1,38 @@
 
 
-## Analysis of mooveexperience.ng
+# Add Race Nav Link + Configure Race Route Map
 
-The external site (mooveexperience.ng) serves as the **official Main Event registration portal** for the 2004 M00VE Experience. Key findings:
+## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
 
-**Registration form at /register collects:**
-- Personal info (name, place of birth, nationality, height, weight)
-- Contact details (WhatsApp phone, email, emergency contact)
-- Activity preferences (Vibe Village activity, Bootcamp participation, workout frequency)
-- 22km race participation (yes/no, marathon history)
-- Health/medical info
-- Experience add-ons (VR tour of 2004 Estate)
-- Consent & privacy agreement
+Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
 
-**Main Event activities featured:**
-- 2004 Seconds Workout (33min 24sec mass workout)
-- 22K 4 Glory Run (mini-marathon)
-- Football, Movement & Play (5-a-side tournament)
-- Create & Recover (Sip & Paint)
-- Event schedule with registration verification, route info, VR estate tours
-- 4 featured coaches (Steven, BiolaDance, Ennyfit, Teddy)
+**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
 
----
+## 2. Race Route Map: Replace Placeholder with Interactive Map
 
-## Plan: Integrate External Registration Link
+For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
 
-Since the Main Event registration lives on mooveexperience.ng/register, we need to update our site to **link out** to that external form instead of using our inline form for event registration.
+**Approach:** Use Google Maps Embed API with a directions embed:
+- **Origin:** Monastery Road, Sangotedo, Lagos
+- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
+- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
 
-### Changes
+However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
 
-**1. Update FinalCTASection.tsx — Split into two CTAs**
-- **Primary CTA**: Keep the inline Steps Challenge registration form (current behavior)
-- **Secondary CTA**: Add a prominent "Register for Main Event" button that links externally to `https://www.mooveexperience.ng/register` (opens in new tab)
-- Update the button text from "REGISTER FOR THE 2004 M00VE EXPERIENCE" to "REGISTER FOR STEPS CHALLENGE" for the inline form toggle
-- Add a visually distinct external link button below for the Main Event
+### Option A: Google My Maps (Recommended)
+1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
+2. You share the map publicly and give me the embed link
+3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
 
-**2. Update RaceSection.tsx — Add external registration link**
-- The 22K 4 Glory race CTA currently links to `/challenge#register`
-- Change it to link to `https://www.mooveexperience.ng/register` (external) since race registration is handled on the Main Event form (which asks "Would you like to participate in the 22km race?")
+### Option B: Static Route Image
+I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
 
-**3. Update DDayActivitiesSection.tsx — Add external registration CTA**
-- Any D-Day activity CTAs should point to the external registration
+**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
 
-**4. Update Register.tsx page — Add Main Event registration redirect**
-- Add a banner/card above or below the Steps Challenge form pointing users to `https://www.mooveexperience.ng/register` for Main Event registration
+## Files Changed
 
-**5. Update FAQSection.tsx — Clarify registration paths**
-- Update the FAQ answer about Main Event registration from "details will be announced separately" to include the actual link to mooveexperience.ng/register
-
-### Files to modify:
-- `src/components/sections/FinalCTASection.tsx` — split CTAs, rename Steps Challenge button
-- `src/components/sections/RaceSection.tsx` — external link for race registration
-- `src/components/sections/FAQSection.tsx` — add Main Event registration link
-- `src/pages/Register.tsx` — add Main Event registration card/banner
+| File | Action |
+|------|--------|
+| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
+| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
 
