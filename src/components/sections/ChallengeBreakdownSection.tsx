@@ -49,7 +49,7 @@ const ChallengeBreakdownSection = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-primary">
+    <section id="challenge" className="relative overflow-hidden bg-primary">
       {/* Top accent line */}
       <div className="h-1 bg-gradient-to-r from-secondary via-accent to-secondary" />
 
