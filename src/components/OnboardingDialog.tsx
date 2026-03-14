@@ -148,7 +148,7 @@ const OnboardingDialog = ({ open, onOpenChange }: OnboardingDialogProps) => {
                 📱 iOS (Apple)
               </a>
               <a
-                href="https://play.google.com/store/apps/details?id=co.stridekick.app"
+                href="https://play.google.com/store/apps/details?id=com.stridekick.Stridekick"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground text-sm font-semibold hover:bg-primary-foreground/15 transition-colors"
