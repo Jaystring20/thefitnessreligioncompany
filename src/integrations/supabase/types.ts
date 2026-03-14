@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       challenge_registrations: {
         Row: {
+          admin_notes: string | null
           age_group: string | null
           email: string
           emergency_contact_name: string | null
@@ -26,12 +27,14 @@ export type Database = {
           hub_location: string
           id: string
           includes_event_pass: boolean
+          onboarding_status: string
           phone: string
           registered_at: string
           tracking_device: string
           tshirt_size: string | null
         }
         Insert: {
+          admin_notes?: string | null
           age_group?: string | null
           email: string
           emergency_contact_name?: string | null
@@ -42,12 +45,14 @@ export type Database = {
           hub_location: string
           id?: string
           includes_event_pass?: boolean
+          onboarding_status?: string
           phone: string
           registered_at?: string
           tracking_device?: string
           tshirt_size?: string | null
         }
         Update: {
+          admin_notes?: string | null
           age_group?: string | null
           email?: string
           emergency_contact_name?: string | null
@@ -58,6 +63,7 @@ export type Database = {
           hub_location?: string
           id?: string
           includes_event_pass?: boolean
+          onboarding_status?: string
           phone?: string
           registered_at?: string
           tracking_device?: string
