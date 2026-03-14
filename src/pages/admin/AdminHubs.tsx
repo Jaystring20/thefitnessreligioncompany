@@ -73,7 +73,7 @@ const AdminHubs = () => {
             <TableBody>
               {hubs?.map((hub) => (
                 <TableRow key={hub.id}>
-                  <TableCell className="font-medium text-primary-foreground whitespace-nowrap">{hub.name}</TableCell>
+                  <TableCell className="font-medium text-foreground whitespace-nowrap">{hub.name}</TableCell>
                   <TableCell><Badge variant="outline" className="text-xs">{hub.category}</Badge></TableCell>
                   <TableCell className="text-muted-foreground">{hub.location ?? '–'}</TableCell>
                   <TableCell className="text-primary-foreground font-semibold">{memberCounts?.[hub.id] ?? 0}</TableCell>
