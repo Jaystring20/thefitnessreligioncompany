@@ -1,47 +1,38 @@
 
 
-## Plan: Progressive CTA Flow — Guide Users Through Sections Before Registration
+# Add Race Nav Link + Configure Race Route Map
 
-### The Idea
-Instead of every CTA jumping straight to `#register`, create a **guided scroll journey** where each button takes users to the **next section** in the funnel. Users absorb all the information progressively before reaching the final registration form.
+## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
 
-### Current Flow (all CTAs → #register)
-```text
-HeroSection          → "REGISTER NOW"        → jumps to #register
-ChallengeBreakdown   → "Register Now"        → jumps to #register
-PrizeSection         → "REGISTER & COMPETE"  → jumps to #register
-HowItWorksSection    → "BEGIN YOUR EVOLUTION" → jumps to #register
-ChallengeGuideSection→ "I'M READY — REGISTER"→ jumps to #register
-```
+Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
 
-### New Flow (each CTA → next section)
-```text
-HeroSection           → "JOIN THE MOVEMENT"       → scrolls to #prizes
-ChallengeBreakdown    → "SEE WHAT YOU CAN WIN"    → scrolls to #prizes
-PrizeSection          → "SEE HOW IT WORKS"        → scrolls to #how-it-works
-HowItWorksSection     → "VIEW SETUP GUIDE"        → scrolls to #challenge-guide
-ChallengeGuideSection → "I'M READY — REGISTER NOW"→ scrolls to #register (FINAL)
-```
+**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
 
-Only the **last CTA** (Challenge Guide) takes users to the registration form. Every other button guides them to the next piece of information.
+## 2. Race Route Map: Replace Placeholder with Interactive Map
 
-### Changes
+For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
 
-| File | Change |
+**Approach:** Use Google Maps Embed API with a directions embed:
+- **Origin:** Monastery Road, Sangotedo, Lagos
+- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
+- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
+
+However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
+
+### Option A: Google My Maps (Recommended)
+1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
+2. You share the map publicly and give me the embed link
+3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
+
+### Option B: Static Route Image
+I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
+
+**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
+
+## Files Changed
+
+| File | Action |
 |------|--------|
-| `src/pages/Challenge.tsx` | Add `id` attributes to sections: `id="prizes"` (already exists), `id="challenge-guide"` on the guide section wrapper |
-| `src/components/sections/HeroSection.tsx` | Change CTA href from `/#register` → `#prizes` and update label to "JOIN THE MOVEMENT" |
-| `src/components/sections/ChallengeBreakdownSection.tsx` | Change CTA href from `#register` → `#prizes`, update label to "SEE WHAT YOU CAN WIN →" |
-| `src/components/sections/PrizeSection.tsx` | Change CTA href from `/challenge#register` → `#how-it-works`, update label to "SEE HOW IT WORKS" |
-| `src/components/sections/HowItWorksSection.tsx` | Change CTA href from `/challenge#register` → `#challenge-guide`, update label to "VIEW SETUP GUIDE" |
-| `src/components/sections/ChallengeGuideSection.tsx` | Keep as-is — this is the **final gateway** to `#register` with "I'M READY — REGISTER NOW" |
-| `src/components/sections/ActivitiesSection.tsx` | Change CTA href from `/challenge#register` → `#how-it-works` |
-
-### Section IDs needed on Challenge.tsx
-- `#prizes` — already on PrizeSection
-- `#how-it-works` — already wrapped
-- `#challenge-guide` — needs adding around ChallengeGuideSection
-- `#register` — already wrapped
-
-This creates a clean funnel: **Learn → See Prizes → Understand How → Visual Guide → Register**.
+| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
+| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
 
