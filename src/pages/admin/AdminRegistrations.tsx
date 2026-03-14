@@ -41,6 +41,7 @@ const AdminRegistrations = () => {
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
         <h1 className="font-display text-2xl md:text-3xl font-bold text-primary-foreground mb-6">
+        <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
           Challenge Registrations ({registrations?.length ?? 0})
         </h1>
 
