@@ -173,7 +173,7 @@ const Header = () => {
               className="hidden md:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
               asChild
             >
-              <a href="/challenge#register">Register Now</a>
+              <a href="https://www.mooveexperience.ng/register" target="_blank" rel="noopener noreferrer">Register Now</a>
             </Button>
 
             <Button
