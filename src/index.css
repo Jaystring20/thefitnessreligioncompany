@@ -8,6 +8,10 @@
 /* Charcoal / Muted Gold / Energetic Orange / Off-White */
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   :root {
     /* COLOR HIERARCHY:
        Primary: Deep Charcoal (Base/Night - dominant backgrounds)
