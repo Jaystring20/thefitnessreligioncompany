@@ -93,6 +93,7 @@ const InlineRegistrationForm = () => {
         description: "Welcome to the 2004 Steps Challenge. Check your email for confirmation.",
       });
       setIsSuccess(true);
+      setShowOnboarding(true);
     } catch (err: any) {
       const message = err?.message || '';
       toast({
