@@ -56,12 +56,26 @@ const ManifestoSection = () => {
             <video
               ref={videoRef}
               loop
-              muted
+              muted={isMuted}
               playsInline
               preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
               src="/gallery/manifesto-video.mp4"
             />
+
+            {/* Mute/Unmute Toggle */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                const next = !isMuted;
+                setIsMuted(next);
+                if (videoRef.current) videoRef.current.muted = next;
+              }}
+              className="absolute bottom-3 right-3 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center transition-all duration-300 border border-secondary/20"
+              aria-label={isMuted ? 'Unmute' : 'Mute'}
+            >
+              <HugeiconsIcon icon={isMuted ? VolumeMute02Icon : VolumeHighIcon} size={18} className="text-primary-foreground" />
+            </button>
 
             {/* Overlay – fades out on hover */}
             <div className={`absolute inset-0 bg-black/50 group-hover:bg-transparent transition-all duration-500 flex items-center justify-center group-hover:opacity-0 pointer-events-none ${isPlaying ? 'opacity-0' : 'opacity-100'}`}>
