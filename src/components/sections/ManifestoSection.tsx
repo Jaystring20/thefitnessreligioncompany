@@ -6,6 +6,7 @@ import useScrollAnimation from '@/hooks/useScrollAnimation';
 const ManifestoSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
 
   const handleMouseEnter = useCallback(() => {
