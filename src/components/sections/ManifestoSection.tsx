@@ -1,6 +1,6 @@
 import { useRef, useCallback, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { PlayIcon } from '@hugeicons/core-free-icons';
+import { PlayIcon, VolumeHighIcon, VolumeMute02Icon } from '@hugeicons/core-free-icons';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
 const ManifestoSection = () => {
