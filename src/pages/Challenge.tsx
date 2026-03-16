@@ -50,6 +50,7 @@ const Challenge = () => {
       <section id="challenge-guide">
         <ChallengeGuideSection />
       </section>
+      <DownloadStridekickSection />
       <BenefitsSection />
       <EventSection />
       <DDayActivitiesSection />
