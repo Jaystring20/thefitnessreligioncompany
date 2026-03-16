@@ -10,6 +10,7 @@ import EventSection from '@/components/sections/PortfolioSection';
 import DDayActivitiesSection from '@/components/sections/DDayActivitiesSection';
 import RaceSection from '@/components/sections/RaceSection';
 import ChallengeGuideSection from '@/components/sections/ChallengeGuideSection';
+import DownloadStridekickSection from '@/components/sections/DownloadStridekickSection';
 import BenefitsSection from '@/components/sections/BenefitsSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CommunitySection from '@/components/sections/CommunitySection';
