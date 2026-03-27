@@ -30,8 +30,8 @@ const PostEventCTASection = () => {
 
           {/* Headline */}
           <h2 className="font-display text-4xl md:text-6xl text-primary-foreground tracking-tight mb-4">
-            D-Day Was Just The{' '}
-            <span className="text-accent italic">Beginning.</span>
+            You Made It.{' '}
+            <span className="text-accent italic">Now Keep Going.</span>
           </h2>
 
           <p className="text-lg md:text-xl text-primary-foreground/60 max-w-2xl mx-auto mb-10 leading-relaxed">
