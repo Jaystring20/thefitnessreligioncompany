@@ -49,7 +49,7 @@ const EventSection = () => {
         >
           <div className="inline-flex items-center gap-3 bg-secondary rounded-full px-5 py-3 mb-8 animate-bounce-in">
             <HugeiconsIcon icon={Calendar01Icon} size={20} className="text-secondary-foreground" />
-            <span className="text-lg font-bold text-secondary-foreground">APRIL 4TH, 2026</span>
+            <span className="text-lg font-bold text-secondary-foreground">APRIL 18TH, 2026</span>
             <span className="text-secondary-foreground/60">•</span>
             <HugeiconsIcon icon={Location01Icon} size={20} className="text-secondary-foreground" />
             <span className="text-lg font-bold text-secondary-foreground">NOVARE LEKKI MALL, LAGOS</span>
