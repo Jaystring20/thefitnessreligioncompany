@@ -112,7 +112,7 @@ const EventSection = () => {
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { edition: "Edition 1", quarter: "Q1", date: "April 4th, 2026", location: "Novare Lekki Mall, Lagos", active: true },
+              { edition: "Edition 1", quarter: "Q1", date: "April 18th, 2026", location: "Novare Lekki Mall, Lagos", active: true },
               { edition: "Edition 2", quarter: "Q2", date: "Coming Soon", location: "Location TBD", active: false },
               { edition: "Edition 3", quarter: "Q3", date: "Coming Soon", location: "Location TBD", active: false },
               { edition: "Edition 4", quarter: "Q4", date: "Coming Soon", location: "Location TBD", active: false },
