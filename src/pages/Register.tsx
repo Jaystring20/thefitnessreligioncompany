@@ -177,7 +177,7 @@ const Register = () => {
     <>
       <InnerPageHero
         title="JOIN THE M00VEMENT"
-        subtitle="Register for the 30-Day Steps Challenge"
+        subtitle="Register for the 21-Day Steps Challenge"
         accentWord="M00VEMENT"
       />
 
