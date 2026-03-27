@@ -45,7 +45,7 @@ const ChallengeGuideSection = () => {
             Your Step-by-Step <span className="text-secondary">Setup Guide</span>
           </h2>
           <p className="text-primary-foreground/60 mt-3 max-w-lg mx-auto text-sm">
-            Swipe through to see exactly how to get started with the 30-Day Challenge.
+            Swipe through to see exactly how to get started with the 21-Day Challenge.
           </p>
         </div>
 

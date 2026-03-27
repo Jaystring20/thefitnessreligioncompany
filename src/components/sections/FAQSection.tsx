@@ -36,12 +36,12 @@ const FAQSection = () => {
     {
       question: 'What do I get for registering?',
       answer:
-        'Access to the full 30-day challenge (March 22 – April 20), a digital certificate of evolution, leaderboard access, and community hub membership. The Main Event (April 4th) has a separate registration at mooveexperience.ng/register.',
+        'Access to the full 21-day challenge (March 29 – April 18), a digital certificate of evolution, leaderboard access, and community hub membership. The Main Event (April 18th) has a separate registration at mooveexperience.ng/register.',
     },
     {
       question: 'Is this really free?',
       answer:
-        'Yes. The 30-day steps challenge is 100% free. The Main Event on April 4th has its own registration — visit mooveexperience.ng/register for details.',
+        'Yes. The 21-day steps challenge is 100% free. The Main Event on April 18th has its own registration — visit mooveexperience.ng/register for details.',
     },
   ];
 

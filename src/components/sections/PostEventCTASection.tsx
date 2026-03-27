@@ -25,19 +25,19 @@ const PostEventCTASection = () => {
           {/* Phase badge */}
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-accent-foreground font-bold text-xs tracking-widest uppercase mb-8">
             <HugeiconsIcon icon={FlashIcon} size={16} />
-            <span>Post-Event Phase · Days 14–30</span>
+            <span>Grand Finale · Day 21</span>
           </div>
 
           {/* Headline */}
           <h2 className="font-display text-4xl md:text-6xl text-primary-foreground tracking-tight mb-4">
-            D-Day Was Just The{' '}
-            <span className="text-accent italic">Beginning.</span>
+            You Made It.{' '}
+            <span className="text-accent italic">Now Keep Going.</span>
           </h2>
 
           <p className="text-lg md:text-xl text-primary-foreground/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-            You showed up on April 4th. You felt the energy. Now keep that fire alive — 
+            You showed up on April 18th. You crushed 21 days. Now keep that fire alive — 
             join the <span className="font-bold text-secondary">Fitness Religion</span> community 
-            and turn 16 more days into a lifelong habit.
+            and turn this streak into a lifelong habit.
           </p>
 
           {/* Value props */}
@@ -55,8 +55,8 @@ const PostEventCTASection = () => {
               },
               {
                 icon: FlashIcon,
-                title: 'Keep Your Streak',
-                desc: 'The challenge doesn\'t end at D-Day. 16 days remain to lock in Ambassador status.',
+                title: 'You Earned It',
+                desc: '21 days complete. You\'ve unlocked Ambassador status. Now build on it.',
               },
             ].map((item) => (
               <div

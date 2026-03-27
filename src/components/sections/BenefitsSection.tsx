@@ -16,7 +16,7 @@ const BenefitsSection = () => {
   const perks = [
   '💰 Cash prizes: ₦1M (1st), ₦500K (2nd), ₦300K (3rd)',
   'Official 2004 Ambassador digital certificate',
-  'Physical event lanyard at April 4th Experience',
+  'Physical event lanyard at April 18th Experience',
   'FREE VIP access to the grand finale event',
   'Exclusive prizes: gym memberships & wearable tech',
   'Leaderboard recognition across all channels',
@@ -24,7 +24,7 @@ const BenefitsSection = () => {
 
 
   const requirements = [
-  'Commit to all 30 days of the 2004 challenge',
+  'Commit to all 21 days of the 2004 challenge',
   'Complete your daily 2004 (steps, seconds, or reps)',
   'Post your proof with #2004M00VE',
   'Tag @fitnessreligion on Instagram/TikTok',
@@ -52,7 +52,7 @@ const BenefitsSection = () => {
             <span>Become A 2004 Ambassador</span>
           </div>
           <h2 className="mb-4 text-accent">
-            Complete All 30 Days.{' '}
+            Complete All 21 Days.{' '}
             <span className="text-secondary">Become An Ambassador.</span>
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto my-6" />

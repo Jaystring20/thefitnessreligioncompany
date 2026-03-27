@@ -30,7 +30,7 @@ const slides = [
     badge: 'ONBOARDING',
     title: 'Your Challenge Is All Set! 🚶‍♂️🔥',
     description:
-      'Ready to move, sweat, and track your 2,004 steps daily for 30 days? Here\'s how to get started.',
+      'Ready to move, sweat, and track your 2,004 steps daily for 21 days? Here\'s how to get started.',
     icon: FlashIcon,
     accent: 'accent' as const,
   },
@@ -49,7 +49,7 @@ const slides = [
     badge: 'STEP 2',
     title: 'Create Your Account',
     description:
-      'Sign up and connect your device to start tracking your steps. This helps the app record your daily progress during the 30-day challenge.',
+      'Sign up and connect your device to start tracking your steps. This helps the app record your daily progress during the 21-day challenge.',
     icon: UserAdd01Icon,
     accent: 'accent' as const,
     extra: 'device-info',
@@ -68,7 +68,7 @@ const slides = [
     badge: "YOU'RE IN! 🎉",
     title: 'Start Walking. Stay Consistent.',
     description:
-      'March 22 – April 20. 30 days. 2,004 steps daily. Track your steps, climb the leaderboard, and let\'s hit those #2004StepsDaily together.',
+      'March 29 – April 18. 21 days. 2,004 steps daily. Track your steps, climb the leaderboard, and let\'s hit those #2004StepsDaily together.',
     icon: Tick02Icon,
     accent: 'accent' as const,
   },

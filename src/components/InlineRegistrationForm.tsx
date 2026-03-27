@@ -129,7 +129,7 @@ const InlineRegistrationForm = () => {
         </div>
         <div>
           <h3 className="text-primary-foreground text-2xl font-display mb-2">You're Registered! 🎉</h3>
-          <p className="text-primary-foreground/60">Your spot in the 30-Day Steps Challenge is secured. Set up your step tracking to get started:</p>
+          <p className="text-primary-foreground/60">Your spot in the 21-Day Steps Challenge is secured. Set up your step tracking to get started:</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button
@@ -253,7 +253,7 @@ const InlineRegistrationForm = () => {
             className="mt-0.5 border-primary-foreground/40 data-[state=checked]:bg-accent data-[state=checked]:border-accent"
           />
           <Label htmlFor="reg_terms" className="text-primary-foreground/80 text-sm leading-relaxed cursor-pointer">
-            I agree to the terms and conditions for the 30-Day Steps Challenge.
+            I agree to the terms and conditions for the 21-Day Steps Challenge.
           </Label>
         </div>
         {errors.terms_accepted && <p className="text-destructive text-xs">{errors.terms_accepted}</p>}

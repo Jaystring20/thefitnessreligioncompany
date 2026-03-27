@@ -24,9 +24,9 @@ const ChallengeBreakdownSection = () => {
     },
     {
       icon: Calendar03Icon,
-      title: '30 Days',
-      subtitle: 'March 22 — April 20',
-      description: 'Thirty days of consistent movement. No days off. No excuses.',
+      title: '21 Days',
+      subtitle: 'March 29 — April 18',
+      description: 'Twenty-one days of consistent movement. No days off. No excuses.',
     },
     {
       icon: SmartPhone01Icon,
@@ -38,14 +38,14 @@ const ChallengeBreakdownSection = () => {
       icon: Award01Icon,
       title: 'Ambassador',
       subtitle: 'Status Unlocked',
-      description: 'Complete all 30 days to earn your badge and Ambassador status.',
+      description: 'Complete all 21 days to earn your badge and Ambassador status.',
     },
   ];
 
   const milestones = [
-    { day: 13, label: 'Pre-Event Phase', position: '43%' },
-    { day: 14, label: '🔥 D-DAY (Apr 4)', position: '47%' },
-    { day: 30, label: 'Ambassador Unlocked', position: '100%' },
+    { day: 10, label: 'Halfway There', position: '48%' },
+    { day: 20, label: 'Pre-Finale', position: '95%' },
+    { day: 21, label: '🔥 D-DAY (Apr 18)', position: '100%' },
   ];
 
   return (
@@ -66,11 +66,11 @@ const ChallengeBreakdownSection = () => {
             <span>THE CHALLENGE</span>
           </div>
           <h2 className="mb-4 text-primary-foreground">
-            30 Days of <span className="text-secondary">Evolution</span>
+            21 Days of <span className="text-secondary">Evolution</span>
           </h2>
           <p className="text-lg text-primary-foreground/70">
-            From March 22 to April 20, 2026 — commit to 2,004 daily steps or seconds of movement.
-            Complete the streak. Earn your Ambassador status. Main event details coming soon.
+            From March 29 to April 18, 2026 — commit to 2,004 daily steps or seconds of movement.
+            Complete the streak. Earn your Ambassador status. The grand finale awaits on Day 21.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ const ChallengeBreakdownSection = () => {
           <div className="flex items-center justify-between px-4">
             <div className="text-center">
               <p className="text-xs text-primary-foreground/50 uppercase tracking-wider">Start</p>
-              <p className="font-display text-lg text-secondary">MAR 22</p>
+              <p className="font-display text-lg text-secondary">MAR 29</p>
             </div>
             <div className="flex-1 mx-4 relative">
               <div className="h-1 bg-primary-foreground/20 rounded-full overflow-hidden">
@@ -95,7 +95,7 @@ const ChallengeBreakdownSection = () => {
               </div>
               {/* Day markers */}
               <div className="absolute top-3 left-0 right-0 flex justify-between px-0">
-                {Array.from({ length: 30 }, (_, i) => (
+                {Array.from({ length: 21 }, (_, i) => (
                   <div
                     key={i}
                     className={`w-1 h-1 rounded-full transition-all duration-300 ${
@@ -108,7 +108,7 @@ const ChallengeBreakdownSection = () => {
             </div>
             <div className="text-center">
               <p className="text-xs text-primary-foreground/50 uppercase tracking-wider">Finish</p>
-              <p className="font-display text-lg text-secondary">APR 20</p>
+              <p className="font-display text-lg text-secondary">APR 18</p>
             </div>
           </div>
         </div>

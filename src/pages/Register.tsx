@@ -126,7 +126,7 @@ const Register = () => {
   };
 
   const perks = [
-    { icon: Tick02Icon, label: '30-Day Challenge Access', highlight: false },
+    { icon: Tick02Icon, label: '21-Day Challenge Access', highlight: false },
     { icon: Calendar01Icon, label: 'Stridekick Step Tracking', highlight: true },
     { icon: Award02Icon, label: 'Live Leaderboard Tracking', highlight: false },
     { icon: Award02Icon, label: 'Digital Trophies & Rewards', highlight: false },
@@ -138,7 +138,7 @@ const Register = () => {
       <>
         <InnerPageHero
           title="YOU'RE IN! 🎉"
-          subtitle="Welcome to the 30-Day Steps Challenge"
+          subtitle="Welcome to the 21-Day Steps Challenge"
           accentWord="IN!"
         />
         <section className="bg-background py-16 md:py-24">
@@ -177,7 +177,7 @@ const Register = () => {
     <>
       <InnerPageHero
         title="JOIN THE M00VEMENT"
-        subtitle="Register for the 30-Day Steps Challenge"
+        subtitle="Register for the 21-Day Steps Challenge"
         accentWord="M00VEMENT"
       />
 
@@ -187,7 +187,7 @@ const Register = () => {
           <div className="max-w-6xl mx-auto mb-10">
             <div className="rounded-2xl border-2 border-secondary/30 bg-secondary/5 p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
               <div className="flex-1">
-                <p className="text-xs uppercase tracking-widest text-secondary font-bold mb-1">Main Event — April 4th</p>
+                <p className="text-xs uppercase tracking-widest text-secondary font-bold mb-1">Main Event — April 18th</p>
                 <h3 className="text-foreground text-xl font-bold mb-1">Looking for Main Event Registration?</h3>
                 <p className="text-muted-foreground text-sm">
                   The 22K 4 Glory Race, Bootcamp, Vibe Village and all D-Day activities are registered separately on the official M00VE Experience website.
@@ -302,7 +302,7 @@ const Register = () => {
                     className="mt-0.5"
                   />
                   <Label htmlFor="terms" className="text-foreground text-sm leading-relaxed cursor-pointer">
-                    I agree to the terms and conditions for the 30-Day Steps Challenge.
+                    I agree to the terms and conditions for the 21-Day Steps Challenge.
                   </Label>
                 </div>
                 {errors.terms_accepted && <p className="text-destructive text-xs">{errors.terms_accepted}</p>}

@@ -49,7 +49,7 @@ const EventSection = () => {
         >
           <div className="inline-flex items-center gap-3 bg-secondary rounded-full px-5 py-3 mb-8 animate-bounce-in">
             <HugeiconsIcon icon={Calendar01Icon} size={20} className="text-secondary-foreground" />
-            <span className="text-lg font-bold text-secondary-foreground">APRIL 4TH, 2026</span>
+            <span className="text-lg font-bold text-secondary-foreground">APRIL 18TH, 2026</span>
             <span className="text-secondary-foreground/60">•</span>
             <HugeiconsIcon icon={Location01Icon} size={20} className="text-secondary-foreground" />
             <span className="text-lg font-bold text-secondary-foreground">NOVARE LEKKI MALL, LAGOS</span>
@@ -61,7 +61,7 @@ const EventSection = () => {
           <p className={`text-lg text-primary-foreground/70 transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100' : 'opacity-0'
           }`}>
-            On Day 14 of the challenge, we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event)—a massive celebration of movement and culture. Then we finish the final 16 days stronger than ever.
+            On Day 21 — the grand finale — we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event). A massive celebration of movement, culture, and everything you've built over 21 days.
           </p>
 
           {/* Venue Address Block */}
@@ -112,7 +112,7 @@ const EventSection = () => {
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { edition: "Edition 1", quarter: "Q1", date: "April 4th, 2026", location: "Novare Lekki Mall, Lagos", active: true },
+              { edition: "Edition 1", quarter: "Q1", date: "April 18th, 2026", location: "Novare Lekki Mall, Lagos", active: true },
               { edition: "Edition 2", quarter: "Q2", date: "Coming Soon", location: "Location TBD", active: false },
               { edition: "Edition 3", quarter: "Q3", date: "Coming Soon", location: "Location TBD", active: false },
               { edition: "Edition 4", quarter: "Q4", date: "Coming Soon", location: "Location TBD", active: false },
@@ -205,7 +205,7 @@ const EventSection = () => {
             className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group text-lg px-10 py-7 rounded-xl border-2 border-accent hover-lift"
           >
             <span className="flex items-center gap-2">
-              🎟️ REGISTER FOR APRIL 4TH
+              🎟️ REGISTER FOR APRIL 18TH
               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
             </span>
           </Button>

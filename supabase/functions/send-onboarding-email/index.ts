@@ -17,7 +17,7 @@ function buildOnboardingHtml(name: string, hubLocation: string): string {
     <!-- Header -->
     <div style="background:linear-gradient(135deg,#c4952a 0%,#a67c1e 100%);padding:32px 24px;text-align:center;">
       <h1 style="color:#1a1d24;font-size:26px;margin:0 0 8px;">Welcome to the 2004 Steps Challenge!</h1>
-      <p style="color:#1a1d24;font-size:14px;margin:0;opacity:0.85;">Your 30-Day Evolution Starts Now 🏃‍♂️</p>
+      <p style="color:#1a1d24;font-size:14px;margin:0;opacity:0.85;">Your 21-Day Evolution Starts Now 🏃‍♂️</p>
     </div>
 
     <!-- Body -->
