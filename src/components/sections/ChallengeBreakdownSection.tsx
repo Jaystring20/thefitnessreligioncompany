@@ -66,7 +66,7 @@ const ChallengeBreakdownSection = () => {
             <span>THE CHALLENGE</span>
           </div>
           <h2 className="mb-4 text-primary-foreground">
-            30 Days of <span className="text-secondary">Evolution</span>
+            21 Days of <span className="text-secondary">Evolution</span>
           </h2>
           <p className="text-lg text-primary-foreground/70">
             From March 22 to April 20, 2026 — commit to 2,004 daily steps or seconds of movement.
