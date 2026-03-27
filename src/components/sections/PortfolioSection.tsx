@@ -61,7 +61,7 @@ const EventSection = () => {
           <p className={`text-lg text-primary-foreground/70 transition-all duration-500 delay-200 ${
             headerVisible ? 'opacity-100' : 'opacity-0'
           }`}>
-            On Day 14 of the challenge, we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event)—a massive celebration of movement and culture. Then we finish the final 16 days stronger than ever.
+            On Day 21 — the grand finale — we gather for the <span className="font-bold text-secondary">FREE</span> (Fitness Religion Experiential Event). A massive celebration of movement, culture, and everything you've built over 21 days.
           </p>
 
           {/* Venue Address Block */}
