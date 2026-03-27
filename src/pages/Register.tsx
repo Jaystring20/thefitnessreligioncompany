@@ -138,7 +138,7 @@ const Register = () => {
       <>
         <InnerPageHero
           title="YOU'RE IN! 🎉"
-          subtitle="Welcome to the 30-Day Steps Challenge"
+          subtitle="Welcome to the 21-Day Steps Challenge"
           accentWord="IN!"
         />
         <section className="bg-background py-16 md:py-24">
