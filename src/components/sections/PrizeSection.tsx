@@ -73,7 +73,7 @@ const PrizeSection = () => {
           </h2>
           <div className="w-16 h-0.5 bg-secondary mx-auto my-6" />
           <p className="text-lg text-primary-foreground/60">
-            Complete the 30-day challenge. Top the leaderboard. Win life-changing prizes.
+            Complete the 21-day challenge. Top the leaderboard. Win life-changing prizes.
           </p>
         </div>
 
