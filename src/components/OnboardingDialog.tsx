@@ -68,7 +68,7 @@ const slides = [
     badge: "YOU'RE IN! 🎉",
     title: 'Start Walking. Stay Consistent.',
     description:
-      'March 22 – April 20. 30 days. 2,004 steps daily. Track your steps, climb the leaderboard, and let\'s hit those #2004StepsDaily together.',
+      'March 29 – April 18. 21 days. 2,004 steps daily. Track your steps, climb the leaderboard, and let\'s hit those #2004StepsDaily together.',
     icon: Tick02Icon,
     accent: 'accent' as const,
   },

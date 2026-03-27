@@ -126,7 +126,7 @@ const PrizeSection = () => {
             </a>
           </Button>
           <p className="text-primary-foreground/30 text-xs mt-4">
-            30 days · 2,004 daily steps · March 22 – April 20, 2026
+            21 days · 2,004 daily steps · March 29 – April 18, 2026
           </p>
           <a
             href="#race"

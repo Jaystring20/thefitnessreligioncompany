@@ -41,7 +41,7 @@ const FAQSection = () => {
     {
       question: 'Is this really free?',
       answer:
-        'Yes. The 30-day steps challenge is 100% free. The Main Event on April 4th has its own registration — visit mooveexperience.ng/register for details.',
+        'Yes. The 21-day steps challenge is 100% free. The Main Event on April 18th has its own registration — visit mooveexperience.ng/register for details.',
     },
   ];
 

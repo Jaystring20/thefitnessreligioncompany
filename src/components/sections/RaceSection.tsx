@@ -137,7 +137,7 @@ const RaceSection = () => {
             </div>
             <div className="flex items-center gap-2">
               <HugeiconsIcon icon={Calendar03Icon} size={20} className="text-accent" />
-              <span className="text-sm font-bold">April 4, 2026</span>
+              <span className="text-sm font-bold">April 18, 2026</span>
             </div>
             <div className="flex items-center gap-2">
               <HugeiconsIcon icon={Timer01Icon} size={20} className="text-accent" />

@@ -205,7 +205,7 @@ const EventSection = () => {
             className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group text-lg px-10 py-7 rounded-xl border-2 border-accent hover-lift"
           >
             <span className="flex items-center gap-2">
-              🎟️ REGISTER FOR APRIL 4TH
+              🎟️ REGISTER FOR APRIL 18TH
               <HugeiconsIcon icon={ArrowRight02Icon} size={20} className="transition-transform group-hover:translate-x-2" />
             </span>
           </Button>

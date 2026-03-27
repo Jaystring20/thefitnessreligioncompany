@@ -55,8 +55,8 @@ const PostEventCTASection = () => {
               },
               {
                 icon: FlashIcon,
-                title: 'Keep Your Streak',
-                desc: 'The challenge doesn\'t end at D-Day. 16 days remain to lock in Ambassador status.',
+                title: 'You Earned It',
+                desc: '21 days complete. You\'ve unlocked Ambassador status. Now build on it.',
               },
             ].map((item) => (
               <div

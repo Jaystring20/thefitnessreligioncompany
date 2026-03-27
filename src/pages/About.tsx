@@ -46,7 +46,7 @@ const keyFacts = [
   { value: '10,000+', label: 'Target Participants' },
   { value: '21', label: 'Day Challenge' },
   { value: '100%', label: 'Free Entry' },
-  { value: 'Apr 4', label: 'Grand Finale' },
+  { value: 'Apr 18', label: 'Grand Finale' },
 ];
 
 const About = () => {
