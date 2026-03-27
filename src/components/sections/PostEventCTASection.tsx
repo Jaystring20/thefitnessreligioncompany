@@ -35,9 +35,9 @@ const PostEventCTASection = () => {
           </h2>
 
           <p className="text-lg md:text-xl text-primary-foreground/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-            You showed up on April 4th. You felt the energy. Now keep that fire alive — 
+            You showed up on April 18th. You crushed 21 days. Now keep that fire alive — 
             join the <span className="font-bold text-secondary">Fitness Religion</span> community 
-            and turn 16 more days into a lifelong habit.
+            and turn this streak into a lifelong habit.
           </p>
 
           {/* Value props */}
