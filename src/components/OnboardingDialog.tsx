@@ -30,7 +30,7 @@ const slides = [
     badge: 'ONBOARDING',
     title: 'Your Challenge Is All Set! 🚶‍♂️🔥',
     description:
-      'Ready to move, sweat, and track your 2,004 steps daily for 30 days? Here\'s how to get started.',
+      'Ready to move, sweat, and track your 2,004 steps daily for 21 days? Here\'s how to get started.',
     icon: FlashIcon,
     accent: 'accent' as const,
   },
