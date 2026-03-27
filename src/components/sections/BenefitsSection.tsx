@@ -24,7 +24,7 @@ const BenefitsSection = () => {
 
 
   const requirements = [
-  'Commit to all 30 days of the 2004 challenge',
+  'Commit to all 21 days of the 2004 challenge',
   'Complete your daily 2004 (steps, seconds, or reps)',
   'Post your proof with #2004M00VE',
   'Tag @fitnessreligion on Instagram/TikTok',
