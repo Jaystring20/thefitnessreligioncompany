@@ -176,7 +176,7 @@ const FinalCTASection = () => {
               contentVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <<CountdownTimer targetDate="2026-04-18T00:00:00" label="MAIN EVENT IN" /> />
+            <CountdownTimer targetDate="2026-04-18T00:00:00" label="MAIN EVENT IN" />
           </div>
 
           {/* CTA Button */}
