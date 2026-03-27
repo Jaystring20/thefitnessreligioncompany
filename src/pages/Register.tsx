@@ -187,7 +187,7 @@ const Register = () => {
           <div className="max-w-6xl mx-auto mb-10">
             <div className="rounded-2xl border-2 border-secondary/30 bg-secondary/5 p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
               <div className="flex-1">
-                <p className="text-xs uppercase tracking-widest text-secondary font-bold mb-1">Main Event — April 4th</p>
+                <p className="text-xs uppercase tracking-widest text-secondary font-bold mb-1">Main Event — April 18th</p>
                 <h3 className="text-foreground text-xl font-bold mb-1">Looking for Main Event Registration?</h3>
                 <p className="text-muted-foreground text-sm">
                   The 22K 4 Glory Race, Bootcamp, Vibe Village and all D-Day activities are registered separately on the official M00VE Experience website.
