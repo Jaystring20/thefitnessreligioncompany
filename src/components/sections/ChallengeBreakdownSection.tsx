@@ -24,9 +24,9 @@ const ChallengeBreakdownSection = () => {
     },
     {
       icon: Calendar03Icon,
-      title: '30 Days',
-      subtitle: 'March 22 — April 20',
-      description: 'Thirty days of consistent movement. No days off. No excuses.',
+      title: '21 Days',
+      subtitle: 'March 29 — April 18',
+      description: 'Twenty-one days of consistent movement. No days off. No excuses.',
     },
     {
       icon: SmartPhone01Icon,
