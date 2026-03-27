@@ -69,8 +69,8 @@ const ChallengeBreakdownSection = () => {
             21 Days of <span className="text-secondary">Evolution</span>
           </h2>
           <p className="text-lg text-primary-foreground/70">
-            From March 22 to April 20, 2026 — commit to 2,004 daily steps or seconds of movement.
-            Complete the streak. Earn your Ambassador status. Main event details coming soon.
+            From March 29 to April 18, 2026 — commit to 2,004 daily steps or seconds of movement.
+            Complete the streak. Earn your Ambassador status. The grand finale awaits on Day 21.
           </p>
         </div>
 
