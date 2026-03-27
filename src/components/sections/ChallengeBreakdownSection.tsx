@@ -38,7 +38,7 @@ const ChallengeBreakdownSection = () => {
       icon: Award01Icon,
       title: 'Ambassador',
       subtitle: 'Status Unlocked',
-      description: 'Complete all 30 days to earn your badge and Ambassador status.',
+      description: 'Complete all 21 days to earn your badge and Ambassador status.',
     },
   ];
 
