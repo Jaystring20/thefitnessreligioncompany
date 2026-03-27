@@ -65,7 +65,7 @@ const PrizeSection = () => {
             <span>Cash Prizes</span>
           </div>
           <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/40 font-bold mb-2">
-            30-Day Steps Challenge
+            21-Day Steps Challenge
           </p>
           <h2 className="mb-4 text-primary-foreground">
             Walk Your Way To{' '}
