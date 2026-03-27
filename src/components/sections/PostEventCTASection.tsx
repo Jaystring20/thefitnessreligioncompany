@@ -25,7 +25,7 @@ const PostEventCTASection = () => {
           {/* Phase badge */}
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-accent-foreground font-bold text-xs tracking-widest uppercase mb-8">
             <HugeiconsIcon icon={FlashIcon} size={16} />
-            <span>Post-Event Phase · Days 14–30</span>
+            <span>Grand Finale · Day 21</span>
           </div>
 
           {/* Headline */}
