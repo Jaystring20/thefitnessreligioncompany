@@ -1,38 +1,75 @@
 
 
-# Add Race Nav Link + Configure Race Route Map
+## Date Update Plan: Challenge March 29 – April 18, D-Day April 18th
 
-## 1. Navigation: Add "20K 4 GLORY Race" to Events Dropdown
+The challenge has been restructured: 21 days instead of 30, with D-Day as the grand finale on the last day (no post-event phase).
 
-Add a new entry in the `navItems` array in `src/components/Header.tsx` under the Events dropdown children, linking to `/challenge#race`. This will appear in both desktop dropdown and mobile accordion.
+### Summary of Changes
 
-**File:** `src/components/Header.tsx` — add `{ label: '20K 4 GLORY Race', href: '/challenge#race' }` to the Events dropdown children array.
+**Old dates:** Challenge March 22 – April 20 (30 days), D-Day April 4th (Day 14)
+**New dates:** Challenge March 29 – April 18 (21 days), D-Day April 18th (Day 21, final day)
 
-## 2. Race Route Map: Replace Placeholder with Interactive Map
+### Files to Update
 
-For the 22km route starting at Monastery Road, Sangotedo, passing through neighboring villages, coastal roads, and finishing at Novare Lekki Mall, the best approach is an **embedded Google Maps route** using a static directions URL in an iframe. This requires no API key for basic embed usage.
+**1. HeroSection.tsx** — Countdown timer target date
+- `2026-03-22T00:00:00` → `2026-03-29T00:00:00`
 
-**Approach:** Use Google Maps Embed API with a directions embed:
-- **Origin:** Monastery Road, Sangotedo, Lagos
-- **Destination:** Novare Lekki Mall, Sangotedo, Lagos
-- **Waypoints:** Coastal road points and village landmarks along the route to shape it into a ~22km loop
+**2. FinalCTASection.tsx** — Event countdown timer
+- `2026-04-04T00:00:00` → `2026-04-18T00:00:00`
 
-However, Google Maps directions will auto-optimize the shortest path, which won't give us precise control over the exact 22km course. Two better options:
+**3. ChallengeBreakdownSection.tsx** — Multiple changes
+- "30 Days" → "21 Days", "March 22 — April 20" → "March 29 — April 18"
+- "Thirty days" → "Twenty-one days"
+- "Complete all 30 days" → "Complete all 21 days"
+- "30 Days of Evolution" heading → "21 Days of Evolution"
+- "From March 22 to April 20, 2026" → "From March 29 to April 18, 2026"
+- Milestones: remove Day 13/14 split, update to Day 20 Pre-Finale + Day 21 D-DAY (Apr 18)
 
-### Option A: Google My Maps (Recommended)
-1. You create a custom map at [Google My Maps](https://www.google.com/maps/d/) with the exact 22km route drawn manually — Monastery Road → surrounding villages → coastal roads → Novare Mall
-2. You share the map publicly and give me the embed link
-3. I replace the placeholder with the iframe embed — zero API key needed, fully interactive, shows the exact race course
+**4. PortfolioSection.tsx (EventSection)** — Multiple changes
+- "APRIL 4TH, 2026" → "APRIL 18TH, 2026"
+- "April 4th, 2026" in quarterly grid → "April 18th, 2026"
+- "Day 14" / "16 days" description → "Day 21" / grand finale framing
+- "REGISTER FOR APRIL 4TH" → "REGISTER FOR APRIL 18TH"
 
-### Option B: Static Route Image
-I design a stylized SVG/visual route map showing the key landmarks and terrain segments along the course, with distance markers. Less interactive but fully self-contained.
+**5. DDayActivitiesSection.tsx**
+- "April 4th" → "April 18th"
 
-**My recommendation is Option A** — you draw the precise route in Google My Maps (takes ~10 minutes), share the link, and I embed it. This gives runners an accurate, zoomable, interactive map of the exact 22km course.
+**6. RaceSection.tsx**
+- "April 4, 2026" → "April 18, 2026"
 
-## Files Changed
+**7. PostEventCTASection.tsx** — Rework messaging
+- Remove "16 days remain" language since D-Day is the finale
+- "Days 14–30" → reframe as celebration/completion messaging
+- "April 4th" → "April 18th"
 
-| File | Action |
-|------|--------|
-| `src/components/Header.tsx` | Edit — add "20K 4 GLORY Race" entry to Events dropdown |
-| `src/components/sections/RaceSection.tsx` | Edit — replace route placeholder with embed or styled route visual (pending your choice) |
+**8. FAQSection.tsx**
+- "March 22 – April 20" → "March 29 – April 18"
+- "30-day challenge" → "21-day challenge"
+- "April 4th" → "April 18th"
+
+**9. OnboardingDialog.tsx**
+- "March 22 – April 20. 30 days" → "March 29 – April 18. 21 days"
+- "30 days" → "21 days"
+
+**10. PrizeSection.tsx**
+- "30 days · 2,004 daily steps · March 22 – April 20, 2026" → "21 days · ... · March 29 – April 18, 2026"
+
+**11. BenefitsSection.tsx**
+- "all 30 days" → "all 21 days"
+- "Complete All 30 Days" → "Complete All 21 Days"
+
+**12. Register.tsx**
+- "April 4th" → "April 18th"
+
+**13. Events.tsx**
+- "April 4th, 2026" → "April 18th, 2026" in quarterly grid
+
+**14. Sponsors.tsx**
+- "30 Days" → "21 Days"
+
+**15. About.tsx**
+- "Over 30 days" → "Over 21 days"
+
+**16. Leaderboard.tsx**
+- "MARCH 22, 2026" → "MARCH 29, 2026"
 
