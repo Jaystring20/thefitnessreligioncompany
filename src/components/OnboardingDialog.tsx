@@ -49,7 +49,7 @@ const slides = [
     badge: 'STEP 2',
     title: 'Create Your Account',
     description:
-      'Sign up and connect your device to start tracking your steps. This helps the app record your daily progress during the 30-day challenge.',
+      'Sign up and connect your device to start tracking your steps. This helps the app record your daily progress during the 21-day challenge.',
     icon: UserAdd01Icon,
     accent: 'accent' as const,
     extra: 'device-info',
