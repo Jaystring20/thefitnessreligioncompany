@@ -78,7 +78,7 @@ const About = () => {
               The 2004 M00VE Experience is more than a fitness challenge — it's a cultural movement. Born from the vision of 2004 Estate and powered by Fitness Religion, this campaign brings together thousands of participants to push their limits, build healthy habits, and create lasting community impact.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Over 30 days, participants commit to daily movement — walking, running, cycling — while tracking their progress, competing on the leaderboard, and earning rewards. It's fitness meets community, powered by purpose.
+              Over 21 days, participants commit to daily movement — walking, running, cycling — while tracking their progress, competing on the leaderboard, and earning rewards. It's fitness meets community, powered by purpose.
             </p>
           </div>
         </div>
