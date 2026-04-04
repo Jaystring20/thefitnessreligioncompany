@@ -18,9 +18,6 @@ const DownloadStridekickSection = () => {
       /* fallback */
     }
   };
-      /* fallback */
-    }
-  };
 
   return (
     <section id="download-app" className="py-16 md:py-24 bg-primary relative overflow-hidden">
