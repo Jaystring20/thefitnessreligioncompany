@@ -55,11 +55,12 @@ const ChallengeBreakdownSection = () => {
             <span>THE CHALLENGE</span>
           </div>
           <h2 className="mb-4 text-primary-foreground">
-            21 Days of <span className="text-secondary">Evolution</span>
+            {content.header_title.includes('Evolution') ? (
+              <>21 Days of <span className="text-secondary">Evolution</span></>
+            ) : content.header_title}
           </h2>
           <p className="text-lg text-primary-foreground/70">
-            From March 29 to April 18, 2026 — commit to 2,004 daily steps or seconds of movement.
-            Complete the streak. Earn your Ambassador status. The grand finale awaits on Day 21.
+            {content.header_description}
           </p>
         </div>
 
