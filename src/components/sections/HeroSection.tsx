@@ -202,7 +202,7 @@ const HeroSection = () => {
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full border-2 border-accent hover-lift w-full sm:w-auto" asChild>
             <a href="#prizes" className="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2">
               <HugeiconsIcon icon={FlashIcon} size={16} className="shrink-0" />
-              <span className="whitespace-normal sm:whitespace-nowrap text-center">JOIN THE MOVEMENT</span>
+              <span className="whitespace-normal sm:whitespace-nowrap text-center">{content.cta_primary}</span>
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform group-hover:translate-x-2" />
             </a>
           </Button>
