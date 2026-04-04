@@ -2,6 +2,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '@/components/ui/carousel';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 import sprintImg from '@/assets/activities/sprint.jpg';
 import boxerImg from '@/assets/activities/boxer.jpg';
@@ -14,17 +15,25 @@ import medicineBallImg from '@/assets/activities/medicine-ball.jpg';
 import femaleSprintImg from '@/assets/activities/female-sprint.jpg';
 import deadliftImg from '@/assets/activities/deadlift.jpg';
 
-const activities = [
-{ name: 'RUN', metric: '2004 METERS', tagline: 'Cover the distance. No shortcuts.', image: sprintImg },
-{ name: 'BOX', metric: '2004 PUNCHES', tagline: 'Strike with purpose. Every combo counts.', image: boxerImg },
-{ name: 'LIFT', metric: '2004 REPS', tagline: 'Stack the iron. Build the legacy.', image: kettlebellImg },
-{ name: 'JUMP', metric: '2004 JUMPS', tagline: 'Defy gravity. Elevate everything.', image: boxJumpImg },
-{ name: 'TRAIN', metric: '2004 SECONDS', tagline: 'Every second is earned, not given.', image: battleRopesImg },
-{ name: 'MOVE', metric: '2004 STEPS', tagline: 'Your body was built to move. Use it.', image: parkourImg },
-{ name: 'SPRINT', metric: '2004 METERS', tagline: 'Explode off the line. Leave nothing.', image: maleSprintImg },
-{ name: 'SLAM', metric: '2004 SLAMS', tagline: 'Channel the fury. Unleash power.', image: medicineBallImg },
-{ name: 'DASH', metric: '2004 METERS', tagline: 'Speed is a choice. Choose violence.', image: femaleSprintImg },
-{ name: 'PULL', metric: '2004 KG', tagline: 'Grip it. Rip it. Repeat.', image: deadliftImg }];
+const IMAGE_MAP: Record<string, string> = {
+  'sprint.jpg': sprintImg, 'boxer.jpg': boxerImg, 'kettlebell.jpg': kettlebellImg,
+  'box-jump.jpg': boxJumpImg, 'battle-ropes.jpg': battleRopesImg, 'parkour.jpg': parkourImg,
+  'male-sprint.jpg': maleSprintImg, 'medicine-ball.jpg': medicineBallImg,
+  'female-sprint.jpg': femaleSprintImg, 'deadlift.jpg': deadliftImg,
+};
+
+const DEFAULT_ACTIVITIES = [
+  { name: 'RUN', metric: '2004 METERS', tagline: 'Cover the distance. No shortcuts.', image: sprintImg },
+  { name: 'BOX', metric: '2004 PUNCHES', tagline: 'Strike with purpose. Every combo counts.', image: boxerImg },
+  { name: 'LIFT', metric: '2004 REPS', tagline: 'Stack the iron. Build the legacy.', image: kettlebellImg },
+  { name: 'JUMP', metric: '2004 JUMPS', tagline: 'Defy gravity. Elevate everything.', image: boxJumpImg },
+  { name: 'TRAIN', metric: '2004 SECONDS', tagline: 'Every second is earned, not given.', image: battleRopesImg },
+  { name: 'MOVE', metric: '2004 STEPS', tagline: 'Your body was built to move. Use it.', image: parkourImg },
+  { name: 'SPRINT', metric: '2004 METERS', tagline: 'Explode off the line. Leave nothing.', image: maleSprintImg },
+  { name: 'SLAM', metric: '2004 SLAMS', tagline: 'Channel the fury. Unleash power.', image: medicineBallImg },
+  { name: 'DASH', metric: '2004 METERS', tagline: 'Speed is a choice. Choose violence.', image: femaleSprintImg },
+  { name: 'PULL', metric: '2004 KG', tagline: 'Grip it. Rip it. Repeat.', image: deadliftImg },
+];
 
 
 const ActivitiesSection = () => {
