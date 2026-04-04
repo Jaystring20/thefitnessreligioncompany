@@ -39,6 +39,8 @@ const DEFAULT_ACTIVITIES = [
 const ActivitiesSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: proverbRef, isVisible: proverbVisible } = useScrollAnimation();
+  const { content } = useSiteContent('activities', { items: DEFAULT_ACTIVITIES });
+  const activities = content.items || DEFAULT_ACTIVITIES;
 
   return (
     <section className="relative bg-background overflow-hidden py-24 md:py-32">
