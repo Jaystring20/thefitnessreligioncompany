@@ -49,7 +49,7 @@ const DownloadStridekickSection = () => {
         <div className="grid md:grid-cols-3 gap-4 max-w-3xl mx-auto">
           {/* iOS Card */}
           <a
-            href={IOS_LINK}
+            href={content.ios_link}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-primary-foreground/5 border border-primary-foreground/10 hover:border-secondary/40 hover:bg-secondary/5 transition-all duration-300"
