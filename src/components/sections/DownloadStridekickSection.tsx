@@ -64,7 +64,7 @@ const DownloadStridekickSection = () => {
 
           {/* Android Card */}
           <a
-            href={ANDROID_LINK}
+            href={content.android_link}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-primary-foreground/5 border border-primary-foreground/10 hover:border-accent/40 hover:bg-accent/5 transition-all duration-300"
