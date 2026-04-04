@@ -70,20 +70,33 @@ const AdminDashboard = () => {
         <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">Super Admin</h1>
         <p className="text-muted-foreground mb-8">Manage all platform activity from one place.</p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {cards.map((card) => (
-            <Link key={card.href} to={card.href}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {cards.map((card) => {
+            const cardContent = (
               <Card className="bg-card border-border hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/10 cursor-pointer">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">{card.title}</CardTitle>
                   <card.icon className={`h-5 w-5 ${card.color}`} />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-foreground">{card.count !== null ? (card.count ?? '–') : 'Edit →'}</div>
+                  <div className="text-3xl font-bold text-foreground">
+                    {card.external ? 'Open →' : card.count !== null ? (card.count ?? '–') : 'Edit →'}
+                  </div>
+                  {card.external && <p className="text-xs text-muted-foreground mt-1">Sanity Studio (new tab)</p>}
                 </CardContent>
               </Card>
-            </Link>
-          ))}
+            );
+
+            return card.external ? (
+              <a key={card.href} href={card.href} target="_blank" rel="noopener noreferrer">
+                {cardContent}
+              </a>
+            ) : (
+              <Link key={card.href} to={card.href}>
+                {cardContent}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>
