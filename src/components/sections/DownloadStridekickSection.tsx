@@ -1,12 +1,16 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { SmartPhone01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
-const IOS_LINK = 'https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218';
-const ANDROID_LINK = 'https://play.google.com/store/apps/details?id=com.stridekick.Stridekick';
-const CHALLENGE_CODE = 'J5WOPZ';
-const CHALLENGE_LINK = 'https://link.stridekick.com/join?groupCode=J5WOPZ';
+const DOWNLOAD_DEFAULTS = {
+  ios_link: 'https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218',
+  android_link: 'https://play.google.com/store/apps/details?id=com.stridekick.Stridekick',
+  challenge_code: 'J5WOPZ',
+  challenge_link: 'https://link.stridekick.com/join?groupCode=J5WOPZ',
+};
 
 const DownloadStridekickSection = () => {
+  const { content } = useSiteContent('download_app', DOWNLOAD_DEFAULTS);
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(CHALLENGE_CODE);
