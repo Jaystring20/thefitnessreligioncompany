@@ -84,6 +84,7 @@ const GalleryTile = ({ photo }: { photo: GalleryPhoto }) => (
 
 const CommunitySection = () => {
   const { content } = useSiteContent('community', COMMUNITY_DEFAULTS);
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
 
   return (
     <section className="relative bg-primary overflow-hidden py-24 md:py-32">
