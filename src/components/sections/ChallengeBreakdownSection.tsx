@@ -9,37 +9,26 @@ import {
 } from '@hugeicons/core-free-icons';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import type { IconSvgElement } from '@hugeicons/react';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const BREAKDOWN_DEFAULTS = {
+  header_title: '21 Days of Evolution',
+  header_description: 'From March 29 to April 18, 2026 — commit to 2,004 daily steps or seconds of movement. Complete the streak. Earn your Ambassador status. The grand finale awaits on Day 21.',
+  start_date: 'MAR 29',
+  end_date: 'APR 18',
+};
 
 const ChallengeBreakdownSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: cardsRef, isVisible: cardsVisible, getDelay } = useStaggerAnimation(4, 120);
   const { ref: milestoneRef, isVisible: milestoneVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { content } = useSiteContent('challenge_breakdown', BREAKDOWN_DEFAULTS);
 
   const infoCards = [
-    {
-      icon: Target01Icon,
-      title: '2,004',
-      subtitle: 'Steps / Seconds',
-      description: 'Your non-negotiable daily floor. Anything extra is your personal bonus.',
-    },
-    {
-      icon: Calendar03Icon,
-      title: '21 Days',
-      subtitle: 'March 29 — April 18',
-      description: 'Twenty-one days of consistent movement. No days off. No excuses.',
-    },
-    {
-      icon: SmartPhone01Icon,
-      title: 'Log via App',
-      subtitle: 'Track Daily',
-      description: 'Track your daily activity and stay accountable with your tribe.',
-    },
-    {
-      icon: Award01Icon,
-      title: 'Ambassador',
-      subtitle: 'Status Unlocked',
-      description: 'Complete all 21 days to earn your badge and Ambassador status.',
-    },
+    { icon: Target01Icon, title: '2,004', subtitle: 'Steps / Seconds', description: 'Your non-negotiable daily floor. Anything extra is your personal bonus.' },
+    { icon: Calendar03Icon, title: '21 Days', subtitle: 'March 29 — April 18', description: 'Twenty-one days of consistent movement. No days off. No excuses.' },
+    { icon: SmartPhone01Icon, title: 'Log via App', subtitle: 'Track Daily', description: 'Track your daily activity and stay accountable with your tribe.' },
+    { icon: Award01Icon, title: 'Ambassador', subtitle: 'Status Unlocked', description: 'Complete all 21 days to earn your badge and Ambassador status.' },
   ];
 
   const milestones = [
