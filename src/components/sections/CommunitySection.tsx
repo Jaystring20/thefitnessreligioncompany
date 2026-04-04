@@ -151,7 +151,7 @@ const CommunitySection = () => {
           }`}
         >
           <p className="font-display italic text-2xl md:text-3xl text-secondary/80 max-w-2xl mx-auto leading-snug">
-            "Strength is not given. It's built — together."
+            {content.quote}
           </p>
           <p className="text-primary-foreground/30 text-xs tracking-widest uppercase mt-3">Fitness Religion, Lagos</p>
         </div>
