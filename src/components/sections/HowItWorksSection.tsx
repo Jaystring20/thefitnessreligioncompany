@@ -102,7 +102,7 @@ const HowItWorksSection = () => {
                       }`}
                     >
                       <HugeiconsIcon
-                        icon={step.icon as IconSvgElement}
+                        icon={(STEP_ICONS[index] || STEP_ICONS[0]) as IconSvgElement}
                         size={22}
                         className={`transition-colors duration-300 ${
                           isAccent

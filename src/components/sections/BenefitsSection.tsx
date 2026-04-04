@@ -7,29 +7,34 @@ import {
   ArrowRight02Icon } from
 '@hugeicons/core-free-icons';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
-const BenefitsSection = () => {
-  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
-  const { ref: perksRef, isVisible: perksVisible } = useScrollAnimation();
-  const { ref: reqRef, isVisible: reqVisible } = useScrollAnimation();
-
-  const perks = [
+const DEFAULT_PERKS = [
   '💰 Cash prizes: ₦1M (1st), ₦500K (2nd), ₦300K (3rd)',
   'Official 2004 Ambassador digital certificate',
   'Physical event lanyard at April 18th Experience',
   'FREE VIP access to the grand finale event',
   'Exclusive prizes: gym memberships & wearable tech',
   'Leaderboard recognition across all channels',
-  'Lifetime access to the 2004 Ambassador community'];
+  'Lifetime access to the 2004 Ambassador community',
+];
 
-
-  const requirements = [
+const DEFAULT_REQUIREMENTS = [
   'Commit to all 21 days of the 2004 challenge',
   'Complete your daily 2004 (steps, seconds, or reps)',
   'Post your proof with #2004M00VE',
   'Tag @fitnessreligion on Instagram/TikTok',
   'Nominate two friends to join the movement',
-  'Stay consistent — Streak Insurance available'];
+  'Stay consistent — Streak Insurance available',
+];
+
+const BenefitsSection = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { ref: perksRef, isVisible: perksVisible } = useScrollAnimation();
+  const { ref: reqRef, isVisible: reqVisible } = useScrollAnimation();
+  const { content } = useSiteContent('benefits', { perks: DEFAULT_PERKS, requirements: DEFAULT_REQUIREMENTS });
+  const perks = content.perks || DEFAULT_PERKS;
+  const requirements = content.requirements || DEFAULT_REQUIREMENTS;
 
 
   return (

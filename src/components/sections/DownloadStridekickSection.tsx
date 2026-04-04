@@ -85,11 +85,11 @@ const DownloadStridekickSection = () => {
               onClick={handleCopy}
               className="px-4 py-1.5 rounded-lg bg-secondary/15 border border-secondary/30 text-secondary font-mono font-bold text-lg tracking-widest hover:bg-secondary/25 transition-colors cursor-pointer"
             >
-              {CHALLENGE_CODE}
+              {content.challenge_code}
             </button>
             <span className="text-primary-foreground/30 text-[10px]">Tap to copy code</span>
             <a
-              href={CHALLENGE_LINK}
+              href={content.challenge_link}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-accent text-xs font-semibold hover:underline"

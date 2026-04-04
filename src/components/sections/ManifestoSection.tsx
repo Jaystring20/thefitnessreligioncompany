@@ -70,7 +70,7 @@ const ManifestoSection = () => {
               playsInline
               preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
-              src="/gallery/manifesto-video.mp4"
+              src={content.video_url}
             />
 
             {/* Mute/Unmute Toggle */}
