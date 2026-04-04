@@ -1,62 +1,72 @@
 
 
-# Separate Admin Login + Integrate Sanity CMS
+# Sanity Studio Access & Content Management
 
-## Overview
+## How Sanity Studio Works
 
-Two changes: (1) Create a hidden `/admin-login` route for admin access, keeping the regular `/auth` for community users only. (2) Replace the current basic content manager with Sanity CMS for a professional editing experience with media uploads, drag-and-drop, live preview, and visual block editing.
+Sanity Studio is a **separate web application** — it's not something you embed inside your React app. It runs at its own URL (either hosted by Sanity or self-hosted). Think of it like WordPress's admin panel, but for your site's content.
 
-## Part 1: Separate Admin vs Community Auth
+**Your site** (thefitnessreligioncompany.lovable.app) fetches content FROM Sanity via API. **Sanity Studio** is where you and your client log in to edit that content visually.
 
-### What changes
-- **Remove** the "Sign In" button from the header — community users sign in via `/auth` (linked from Community page CTAs)
-- **Create `/admin-login`** — a dedicated, unlisted route with admin-branded login form
-- After admin login, auto-redirect to `/admin` dashboard
-- After community login, redirect to `/community` as it does now
-- The `/admin-login` URL is shared privately with admin team only — not linked anywhere on the site
+## Access Options
 
-### Files affected
-- `src/pages/AdminLogin.tsx` — new page, same `AuthForm` but with admin branding and redirect to `/admin`
-- `src/components/Header.tsx` — remove the Sign In/Sign Out buttons added previously; keep the admin shield icon for logged-in admins
-- `src/App.tsx` — add `/admin-login` route
+There are **two ways** to access Sanity Studio:
 
-## Part 2: Sanity CMS Integration
+### Option A: Sanity-Hosted Studio (Recommended)
+- Sanity automatically provides a hosted studio at: `https://4r26covg.sanity.studio`
+- You deploy your studio config there (schemas are already deployed)
+- Your client gets a Sanity account and you invite them to the project
+- No code changes needed in your app
 
-### Prerequisites
-- You need a Sanity account and project (free tier available at sanity.io)
-- Sanity is a hosted, external CMS — you manage content at `your-project.sanity.studio` (a separate web app with full visual editing, media library, drag-and-drop, etc.)
-- Your site fetches content from Sanity's API at runtime
+### Option B: Link from Your Admin Dashboard
+- Add a button/card in your `/admin` dashboard that opens the Sanity Studio URL in a new tab
+- This gives admins a convenient shortcut without embedding anything
+- You can NOT embed Sanity Studio inside an iframe (security restrictions)
 
-### What changes
-- **Connect Sanity MCP** to retrieve your project ID and configure CORS
-- **Install** `@sanity/client` and `@sanity/image-url` packages
-- **Create** `src/integrations/sanity/client.ts` — Sanity client config
-- **Update site sections** (Hero, FAQs, Testimonials, Prizes, etc.) to fetch from Sanity instead of the current `site_content` database table
-- **Keep the current DB CMS as fallback** — if Sanity content isn't available, fall back to existing database content so nothing breaks during transition
+## How to Give Your Client Access
 
-### How Sanity works vs current CMS
-| Feature | Current (DB-based) | Sanity |
-|---|---|---|
-| Editing UI | Basic form fields at `/admin/content` | Full visual studio with rich text, media uploads, live preview |
-| Media | Paste URLs manually | Built-in media library with drag-and-drop |
-| Non-technical editors | Need admin account on your site | Separate Sanity Studio login, purpose-built for editors |
-| Content structure | Fixed JSON fields | Flexible schema with blocks, references, arrays |
-| Cost | Free (uses your database) | Free tier (3 users, 500K API requests/month) |
+1. **Go to** [sanity.io/manage](https://sanity.io/manage) → select project `4r26covg`
+2. **Members** → **Invite member** → enter your client's email
+3. **Choose role**:
+   - **Editor** — can create, edit, and publish content (recommended for clients)
+   - **Viewer** — read-only access
+   - **Admin** — full access including schema and settings
+4. Your client creates a free Sanity account and accepts the invite
+5. They access the studio at `https://4r26covg.sanity.studio` to manage content
 
-### Setup flow
-1. I connect the Sanity MCP connector to get your project details
-2. Install SDK packages
-3. Create the Sanity client
-4. Add CORS origins for your preview and published URLs
-5. Gradually migrate sections to pull from Sanity, starting with FAQs and Hero
+## What I'll Build
 
-## Steps Summary
+1. **Add a "Content Studio" card** to your `/admin` dashboard that links to the Sanity Studio URL (opens in new tab)
+2. **Optionally add a "Content Studio" link** in your admin sidebar/header for quick access
+3. This keeps your admin area as the central hub — admins click through to Sanity for content editing
 
-1. Create `/admin-login` page with admin branding
-2. Update Header to remove public sign-in buttons
-3. Add route in App.tsx
-4. Connect Sanity MCP connector
-5. Install Sanity packages and create client
-6. Configure CORS for your domains
-7. Update content-fetching hooks to query Sanity with DB fallback
+## Content Management Workflow
+
+```text
+Your Client (Editor)              Your Site
+┌─────────────────────┐          ┌──────────────────┐
+│  Sanity Studio      │          │  Lovable App     │
+│  ─────────────────  │  API     │  ──────────────  │
+│  Edit Hero text     │ ──────►  │  HeroSection     │
+│  Add FAQ items      │          │  FAQSection      │
+│  Upload images      │          │  PrizeSection    │
+│  Drag & drop blocks │          │  etc.            │
+└─────────────────────┘          └──────────────────┘
+```
+
+- Client edits content in Sanity Studio (rich text, images, drag-and-drop)
+- Your site automatically picks up changes (via the `useSanityContent` hook already built)
+- No code deployments needed for content updates
+
+## Files to Change
+
+- `src/pages/admin/AdminDashboard.tsx` — add "Content Studio" card linking to Sanity Studio URL
+- Optionally update Header admin dropdown to include a "Content Studio" link
+
+## Summary
+
+- Sanity Studio is a separate app, not embedded in yours
+- Invite your client as an **Editor** on sanity.io/manage
+- Add a convenient link from your admin dashboard to the studio
+- Content changes in Sanity automatically appear on your site
 
