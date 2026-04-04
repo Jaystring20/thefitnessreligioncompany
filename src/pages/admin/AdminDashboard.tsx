@@ -56,11 +56,12 @@ const AdminDashboard = () => {
   if (!isAdmin) return null;
 
   const cards = [
-    { title: 'Challenge Registrations', count: regCount, icon: ClipboardList, href: '/admin/registrations', color: 'text-accent' },
-    { title: 'Community Hubs', count: hubCount, icon: Building2, href: '/admin/hubs', color: 'text-secondary' },
-    { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-foreground' },
-    { title: 'Contact Messages', count: contactCount, icon: Mail, href: '/admin/contacts', color: 'text-accent' },
-    { title: 'Content Manager', count: null, icon: FileText, href: '/admin/content', color: 'text-secondary' },
+    { title: 'Challenge Registrations', count: regCount, icon: ClipboardList, href: '/admin/registrations', color: 'text-accent', external: false },
+    { title: 'Community Hubs', count: hubCount, icon: Building2, href: '/admin/hubs', color: 'text-secondary', external: false },
+    { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-foreground', external: false },
+    { title: 'Contact Messages', count: contactCount, icon: Mail, href: '/admin/contacts', color: 'text-accent', external: false },
+    { title: 'Content Manager', count: null, icon: FileText, href: '/admin/content', color: 'text-secondary', external: false },
+    { title: 'Content Studio', count: null, icon: ExternalLink, href: 'https://4r26covg.sanity.studio', color: 'text-primary', external: true },
   ];
 
   return (
