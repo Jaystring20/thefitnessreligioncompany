@@ -10,45 +10,29 @@ import {
   Award01Icon,
 } from '@hugeicons/core-free-icons';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const ICON_MAP: Record<string, IconSvgElement> = {
+  UserAdd01Icon: UserAdd01Icon as unknown as IconSvgElement,
+  RunningShoesIcon: RunningShoesIcon as unknown as IconSvgElement,
+  BarChartIcon: BarChartIcon as unknown as IconSvgElement,
+  Award01Icon: Award01Icon as unknown as IconSvgElement,
+};
+
+const DEFAULT_STEPS = [
+  { number: '01', title: 'REGISTER', description: 'Sign up and join a Hub near you. Your journey starts with one decision — say yes to the movement.', accent: 'accent' },
+  { number: '02', title: 'M00VE', description: 'Commit to 2,004 steps or 2,004 seconds of activity daily. Walk it, run it, dance it — just move.', accent: 'secondary' },
+  { number: '03', title: 'TRACK', description: 'Sync your device and watch your name climb the leaderboard. Every step counts, every second matters.', accent: 'accent' },
+  { number: '04', title: 'WIN', description: 'Top the leaderboard and win ₦1,000,000 (1st), ₦500,000 (2nd), or ₦300,000 (3rd). Plus digital trophies and exclusive rewards.', accent: 'secondary' },
+];
+
+const STEP_ICONS = [UserAdd01Icon, RunningShoesIcon, BarChartIcon, Award01Icon];
 
 const HowItWorksSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: stepsRef, isVisible: stepsVisible, getDelay } = useStaggerAnimation(4, 150);
-
-  const steps = [
-    {
-      number: '01',
-      title: 'REGISTER',
-      description:
-        'Sign up and join a Hub near you. Your journey starts with one decision — say yes to the movement.',
-      icon: UserAdd01Icon,
-      accent: 'accent',
-    },
-    {
-      number: '02',
-      title: 'M00VE',
-      description:
-        'Commit to 2,004 steps or 2,004 seconds of activity daily. Walk it, run it, dance it — just move.',
-      icon: RunningShoesIcon,
-      accent: 'secondary',
-    },
-    {
-      number: '03',
-      title: 'TRACK',
-      description:
-        'Sync your device and watch your name climb the leaderboard. Every step counts, every second matters.',
-      icon: BarChartIcon,
-      accent: 'accent',
-    },
-    {
-      number: '04',
-      title: 'WIN',
-      description:
-        'Top the leaderboard and win ₦1,000,000 (1st), ₦500,000 (2nd), or ₦300,000 (3rd). Plus digital trophies and exclusive rewards.',
-      icon: Award01Icon,
-      accent: 'secondary',
-    },
-  ];
+  const { content } = useSiteContent('how_it_works', { steps: DEFAULT_STEPS });
+  const steps = content.steps || DEFAULT_STEPS;
 
   return (
     <section id="how-it-works" className="relative bg-primary overflow-hidden py-24 md:py-32">
