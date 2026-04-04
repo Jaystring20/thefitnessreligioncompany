@@ -1,25 +1,30 @@
 
 
-# Set Up Super Admin Account
+# Add Sign In Access to the Site
 
-## What We're Doing
+## Problem
+The `/auth` page exists but is completely hidden — no navigation link points to it. Users must manually type the URL to sign in.
 
-Create an admin account with `info@thefitnessreligioncompany.com.ng` as the super admin for the platform — granting access to the full admin dashboard (registrations, CMS content, hubs, users, contacts).
+## Solution
+Add a "Sign In" link/button to the header navigation so admins (and community members) can access the login page naturally.
 
 ## Steps
 
-### 1. Create the account
-- The client needs to sign up at `/auth` using email `info@thefitnessreligioncompany.com.ng` with a password of their choice
-- The `handle_new_user` trigger will auto-create a profile entry
+### 1. Add "Sign In" button to Header
+- In `src/components/Header.tsx`, add a "Sign In" link that appears when the user is NOT logged in
+- When the user IS logged in, show their name or a "My Account" dropdown with a "Sign Out" option
+- On desktop: place it next to the "Register Now" CTA button
+- On mobile: add it to the slide-out menu
 
-### 2. Assign admin role
-- Once the account exists, insert a row into `user_roles` table: `(user_id, role) = (<new_user_id>, 'admin')`
-- This grants access to all `/admin/*` routes including the CMS at `/admin/content`
+### 2. Immediate action for admin setup
+Once the plan is implemented:
+- Navigate to `/auth` (or click the new "Sign In" button)
+- Sign up with `info@thefitnessreligioncompany.com.ng` and a password
+- Confirm the email if required
+- I then assign the `admin` role to that account via a database insert
 
-### 3. Verify access
-- Log in with the new credentials and confirm `/admin` dashboard loads with all cards (Registrations, Hubs, Users, Contacts, Content Manager)
-
-## Important Note
-
-The account must be created first (sign up via `/auth`) before the admin role can be assigned — the `user_roles` table references `auth.users`. I'll handle the role assignment via a database insert after signup.
+## Technical Details
+- Uses the existing `useAuth()` hook to check login state
+- Shows "Sign In" when `user` is null, shows user info + "Sign Out" when authenticated
+- The admin link in the header already exists conditionally via `useAdmin()` — no changes needed there
 
