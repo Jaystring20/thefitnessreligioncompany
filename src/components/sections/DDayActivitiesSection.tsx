@@ -71,15 +71,6 @@ const DDayActivitiesSection = () => {
     },
   ];
 
-  const schedule = [
-    { time: '7 AM', event: 'Gates Open', active: false },
-    { time: '8 AM', event: 'Race Start', active: true },
-    { time: '10 AM', event: 'Bootcamp', active: true },
-    { time: '12 PM', event: 'Masterclasses', active: true },
-    { time: '2 PM', event: 'Vibe Village', active: true },
-    { time: '5 PM', event: 'Awards', active: true },
-  ];
-
   return (
     <section className="relative overflow-hidden bg-primary">
       {/* Top accent */}
