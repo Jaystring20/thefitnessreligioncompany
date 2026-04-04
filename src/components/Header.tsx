@@ -171,7 +171,7 @@ const Header = () => {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-3">
-            {user ? (
+            {user && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
@@ -199,18 +199,6 @@ const Header = () => {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-            ) : (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="hidden md:flex text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/10 font-medium"
-                asChild
-              >
-                <Link to="/auth">
-                  <SignIn size={18} weight="duotone" />
-                  Sign In
-                </Link>
-              </Button>
             )}
 
             <Button
