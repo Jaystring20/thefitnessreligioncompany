@@ -113,7 +113,7 @@ const HeroSection = () => {
             {/* Badge */}
             <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-3 sm:px-5 py-2 sm:py-2.5 mx-auto md:mx-0">
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
-              <span className="text-xs sm:text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest text-accent-foreground">{content.badge_text}</span>
             </div>
 
             {/* Headline */}
