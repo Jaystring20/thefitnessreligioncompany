@@ -21,21 +21,6 @@ const TestimonialsSection = () => {
   const { ref: testimonialsRef, isVisible: testimonialsVisible, getDelay } = useStaggerAnimation(4, 150);
   const { content } = useSiteContent('testimonials', { items: DEFAULT_TESTIMONIALS });
   const testimonials = content.items || DEFAULT_TESTIMONIALS;
-    {
-      quote:
-        'I used to be the person who quit everything by week two. Then I joined #2004M00VE. By day 20, something clicked. I\'m on a 47-day streak now—I\'m no longer the person who quits.',
-      author: 'Chioma A.',
-      role: 'UNILAG Student',
-      location: 'Lagos',
-    },
-    {
-      quote:
-        'I started for the rewards, but I stayed for the energy. Reclaiming my morning walk was the best thing I did this year.',
-      author: 'Funke D.',
-      role: 'Past Participant',
-      location: 'Lagos',
-    },
-  ];
 
   return (
     <section className="relative overflow-hidden bg-background py-24 md:py-32">
