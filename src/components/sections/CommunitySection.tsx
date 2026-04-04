@@ -23,6 +23,13 @@ import strikerPose from '@/assets/gallery/striker-pose.jpg';
 import duoStance from '@/assets/gallery/duo-stance.jpg';
 
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const COMMUNITY_DEFAULTS = {
+  header_title: 'THIS IS YOUR COMMUNITY.',
+  header_subtitle: 'Real people. Real streets. Real movement. 2,000+ builders already inside.',
+  quote: '"Strength is not given. It\'s built — together."',
+};
 
 interface GalleryPhoto {
   src: string;
