@@ -11,11 +11,27 @@ import {
 } from '@hugeicons/core-free-icons';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
 import type { IconSvgElement } from '@hugeicons/react';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const DDAY_DEFAULTS = {
+  header_title: 'April 18th — The Grand Finale',
+  header_description: 'Here\'s what\'s going down. Five pillars of energy, competition, and community — all in one epic day.',
+  schedule: [
+    { time: '7 AM', event: 'Gates Open' },
+    { time: '8 AM', event: 'Race Start' },
+    { time: '10 AM', event: 'Bootcamp' },
+    { time: '12 PM', event: 'Masterclasses' },
+    { time: '2 PM', event: 'Vibe Village' },
+    { time: '5 PM', event: 'Awards' },
+  ],
+};
 
 const DDayActivitiesSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: cardsRef, isVisible: cardsVisible, getDelay } = useStaggerAnimation(5, 120);
   const { ref: scheduleRef, isVisible: scheduleVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { content } = useSiteContent('dday', DDAY_DEFAULTS);
+  const schedule = (content.schedule || DDAY_DEFAULTS.schedule).map((item: any, i: number) => ({ ...item, active: i > 0 }));
 
   const activities = [
     {
