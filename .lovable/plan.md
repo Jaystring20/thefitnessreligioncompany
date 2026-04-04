@@ -1,72 +1,66 @@
 
 
-# Sanity Studio Access & Content Management
+# Move Hosting to Vercel via GitHub Repo
 
-## How Sanity Studio Works
+This is a configuration guide — no code changes are needed in the Lovable project itself.
 
-Sanity Studio is a **separate web application** — it's not something you embed inside your React app. It runs at its own URL (either hosted by Sanity or self-hosted). Think of it like WordPress's admin panel, but for your site's content.
+## Steps to Deploy on Vercel
 
-**Your site** (thefitnessreligioncompany.lovable.app) fetches content FROM Sanity via API. **Sanity Studio** is where you and your client log in to edit that content visually.
+### 1. Ensure GitHub Repo is Synced
+Your repo at `https://github.com/Jaystring20/thefitnessreligioncompany` should already have the latest code from Lovable's GitHub sync.
 
-## Access Options
+### 2. Import Project on Vercel
+1. Go to [vercel.com](https://vercel.com) and sign in with your GitHub account.
+2. Click **"Add New → Project"**.
+3. Select the `thefitnessreligioncompany` repository.
+4. Vercel will auto-detect **Vite** as the framework.
+5. Set these build settings (Vercel usually auto-detects them):
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - **Install Command**: `npm install`
 
-There are **two ways** to access Sanity Studio:
+### 3. Add Environment Variables
+In the Vercel project settings → **Environment Variables**, add:
 
-### Option A: Sanity-Hosted Studio (Recommended)
-- Sanity automatically provides a hosted studio at: `https://4r26covg.sanity.studio`
-- You deploy your studio config there (schemas are already deployed)
-- Your client gets a Sanity account and you invite them to the project
-- No code changes needed in your app
+| Variable | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | `https://kmdsgyzgyfagkevrhtof.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Your anon key (the one in your `.env`) |
+| `VITE_SUPABASE_PROJECT_ID` | `kmdsgyzgyfagkevrhtof` |
 
-### Option B: Link from Your Admin Dashboard
-- Add a button/card in your `/admin` dashboard that opens the Sanity Studio URL in a new tab
-- This gives admins a convenient shortcut without embedding anything
-- You can NOT embed Sanity Studio inside an iframe (security restrictions)
+### 4. Configure SPA Routing
+Create a `vercel.json` file in the project root so client-side routes (like `/admin-login`, `/challenge`) work on page refresh:
 
-## How to Give Your Client Access
-
-1. **Go to** [sanity.io/manage](https://sanity.io/manage) → select project `4r26covg`
-2. **Members** → **Invite member** → enter your client's email
-3. **Choose role**:
-   - **Editor** — can create, edit, and publish content (recommended for clients)
-   - **Viewer** — read-only access
-   - **Admin** — full access including schema and settings
-4. Your client creates a free Sanity account and accepts the invite
-5. They access the studio at `https://4r26covg.sanity.studio` to manage content
-
-## What I'll Build
-
-1. **Add a "Content Studio" card** to your `/admin` dashboard that links to the Sanity Studio URL (opens in new tab)
-2. **Optionally add a "Content Studio" link** in your admin sidebar/header for quick access
-3. This keeps your admin area as the central hub — admins click through to Sanity for content editing
-
-## Content Management Workflow
-
-```text
-Your Client (Editor)              Your Site
-┌─────────────────────┐          ┌──────────────────┐
-│  Sanity Studio      │          │  Lovable App     │
-│  ─────────────────  │  API     │  ──────────────  │
-│  Edit Hero text     │ ──────►  │  HeroSection     │
-│  Add FAQ items      │          │  FAQSection      │
-│  Upload images      │          │  PrizeSection    │
-│  Drag & drop blocks │          │  etc.            │
-└─────────────────────┘          └──────────────────┘
+```json
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
 ```
 
-- Client edits content in Sanity Studio (rich text, images, drag-and-drop)
-- Your site automatically picks up changes (via the `useSanityContent` hook already built)
-- No code deployments needed for content updates
+This is the **one file change** needed in the codebase.
 
-## Files to Change
+### 5. Connect Custom Domain on Vercel
+1. In your Vercel project → **Settings → Domains**.
+2. Add `thefitnessreligioncompany.com.ng` and `www.thefitnessreligioncompany.com.ng`.
+3. Update DNS at your registrar:
+   - **A Record** `@` → `76.76.21.21` (Vercel's IP)
+   - **CNAME** `www` → `cname.vercel-dns.com`
+4. Remove the old Lovable A records pointing to `185.158.133.1`.
+5. Vercel will auto-provision SSL.
 
-- `src/pages/admin/AdminDashboard.tsx` — add "Content Studio" card linking to Sanity Studio URL
-- Optionally update Header admin dropdown to include a "Content Studio" link
+### 6. Remove Domain from Lovable
+In Lovable **Project Settings → Domains**, remove the custom domain entry (if not already removed) to avoid conflicts.
 
-## Summary
+## Summary of Changes
 
-- Sanity Studio is a separate app, not embedded in yours
-- Invite your client as an **Editor** on sanity.io/manage
-- Add a convenient link from your admin dashboard to the studio
-- Content changes in Sanity automatically appear on your site
+| What | Action |
+|---|---|
+| **New file**: `vercel.json` | SPA rewrite rule for client-side routing |
+| **Vercel dashboard** | Import repo, add env vars, connect domain |
+| **DNS registrar** | Update A/CNAME records to point to Vercel |
+| **Lovable** | Remove custom domain from project settings |
+
+After deployment, every push to your GitHub repo will auto-deploy on Vercel.
 
