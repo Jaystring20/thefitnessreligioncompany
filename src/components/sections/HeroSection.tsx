@@ -150,7 +150,7 @@ const HeroSection = () => {
 
             {/* Subtitle */}
             <p className="text-sm sm:text-base md:text-xl text-primary-foreground/80 max-w-[85%] sm:max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle mx-auto md:mx-0">
-              Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.
+              {content.subtitle}
             </p>
 
             {/* Countdown */}
