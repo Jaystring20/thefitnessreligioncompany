@@ -191,7 +191,7 @@ const HeroSection = () => {
                 alt="Community member leaping with fist raised in triumph"
                 className="relative z-10 w-full max-w-xs md:max-w-sm lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image"
 
-                style={{ objectPosition: 'center top' }} src="/lovable-uploads/hero-athlete.png" />
+                style={{ objectPosition: 'center top' }} src={content.hero_image_url} />
 
             </div>
           </div>
