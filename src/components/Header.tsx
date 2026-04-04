@@ -1,11 +1,12 @@
-import { Moon, Sun, List, CaretDown, CaretUp, ShieldCheck } from '@phosphor-icons/react';
+import { Moon, Sun, List, CaretDown, CaretUp, ShieldCheck, SignIn, SignOut, UserCircle } from '@phosphor-icons/react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import mooveLogo from '@/assets/logos/2004-moove-logo.png';
 import fitnessReligionLogo from '@/assets/logos/fitness-religion-logo-new.png';
 import { useAdmin } from '@/hooks/useAdmin';
+import { useAuth } from '@/hooks/useAuth';
 import {
   Sheet,
   SheetContent,
