@@ -60,6 +60,7 @@ const AdminDashboard = () => {
     { title: 'Community Hubs', count: hubCount, icon: Building2, href: '/admin/hubs', color: 'text-secondary' },
     { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-foreground' },
     { title: 'Contact Messages', count: contactCount, icon: Mail, href: '/admin/contacts', color: 'text-accent' },
+    { title: 'Content Manager', count: null, icon: FileText, href: '/admin/content', color: 'text-secondary' },
   ];
 
   return (
