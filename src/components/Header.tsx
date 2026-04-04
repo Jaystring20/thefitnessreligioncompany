@@ -311,20 +311,40 @@ const Header = () => {
                       </Link>
                     );
                   })}
-                  {isAdmin && (
-                    <Link
-                      to="/admin"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 ${
-                        location.pathname.startsWith('/admin')
-                          ? 'text-accent bg-primary-foreground/5'
-                          : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
-                      }`}
-                    >
-                      <ShieldCheck size={18} weight="duotone" />
-                      Admin
-                    </Link>
-                  )}
+                    {isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 ${
+                          location.pathname.startsWith('/admin')
+                            ? 'text-accent bg-primary-foreground/5'
+                            : 'text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5'
+                        }`}
+                      >
+                        <ShieldCheck size={18} weight="duotone" />
+                        Admin
+                      </Link>
+                    )}
+                    <div className="border-t border-secondary/20 mt-2 pt-2">
+                      {user ? (
+                        <button
+                          onClick={async () => { setMobileMenuOpen(false); await signOut(); navigate('/'); }}
+                          className="w-full text-left px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5"
+                        >
+                          <SignOut size={18} weight="duotone" />
+                          Sign Out
+                        </button>
+                      ) : (
+                        <Link
+                          to="/auth"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200 flex items-center gap-2 text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5"
+                        >
+                          <SignIn size={18} weight="duotone" />
+                          Sign In
+                        </Link>
+                      )}
+                    </div>
                 </nav>
               </SheetContent>
             </Sheet>
