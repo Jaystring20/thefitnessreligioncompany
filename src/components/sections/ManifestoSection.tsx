@@ -47,10 +47,12 @@ const ManifestoSection = () => {
         <div className="text-center mb-8">
           <span className="text-xs font-bold tracking-[0.3em] text-secondary/70 uppercase">Now Playing</span>
           <h2 className="text-3xl md:text-5xl font-black text-primary-foreground mt-2">
-            The <span className="text-accent">Manifesto</span>
+            {content.title?.includes('Manifesto') ? (
+              <>The <span className="text-accent">Manifesto</span></>
+            ) : content.title}
           </h2>
           <p className="text-primary-foreground/60 mt-3 max-w-lg mx-auto text-sm md:text-base">
-            This is more than a challenge. Watch the film that started the movement.
+            {content.description}
           </p>
         </div>
 
