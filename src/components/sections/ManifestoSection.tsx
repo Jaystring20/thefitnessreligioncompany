@@ -2,12 +2,20 @@ import { useRef, useCallback, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { PlayIcon, VolumeHighIcon, VolumeMute02Icon } from '@hugeicons/core-free-icons';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const MANIFESTO_DEFAULTS = {
+  video_url: '/gallery/manifesto-video.mp4',
+  title: 'The Manifesto',
+  description: 'This is more than a challenge. Watch the film that started the movement.',
+};
 
 const ManifestoSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
+  const { content } = useSiteContent('manifesto', MANIFESTO_DEFAULTS);
 
   const handleMouseEnter = useCallback(() => {
     videoRef.current?.play();
