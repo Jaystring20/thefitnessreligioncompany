@@ -5,6 +5,17 @@ import { ArrowRight02Icon, FlashIcon, UserGroupIcon, Calendar01Icon, Tick02Icon,
 import { Button } from '@/components/ui/button';
 import CountdownTimer from '@/components/CountdownTimer';
 import ManifestoVideoDialog from '@/components/ManifestoVideoDialog';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const HERO_DEFAULTS = {
+  badge_text: 'THE 2004 M00VE EXPERIENCE',
+  subtitle: 'Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.',
+  countdown_date: '2026-03-29T00:00:00',
+  registered_count: '2,000+',
+  day_count: '30',
+  cta_primary: 'JOIN THE MOVEMENT',
+  hero_image_url: '/lovable-uploads/hero-athlete.png',
+};
 
 const HeroSection = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -12,6 +23,7 @@ const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const shakeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [manifestoOpen, setManifestoOpen] = useState(false);
+  const { content } = useSiteContent('hero', HERO_DEFAULTS);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
