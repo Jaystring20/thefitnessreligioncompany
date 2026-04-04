@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAdmin } from '@/hooks/useAdmin';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Users, ClipboardList, Building2, Mail } from 'lucide-react';
+import { Users, ClipboardList, Building2, Mail, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const AdminDashboard = () => {
@@ -60,6 +60,7 @@ const AdminDashboard = () => {
     { title: 'Community Hubs', count: hubCount, icon: Building2, href: '/admin/hubs', color: 'text-secondary' },
     { title: 'Users', count: profileCount, icon: Users, href: '/admin/users', color: 'text-foreground' },
     { title: 'Contact Messages', count: contactCount, icon: Mail, href: '/admin/contacts', color: 'text-accent' },
+    { title: 'Content Manager', count: null, icon: FileText, href: '/admin/content', color: 'text-secondary' },
   ];
 
   return (
@@ -77,7 +78,7 @@ const AdminDashboard = () => {
                   <card.icon className={`h-5 w-5 ${card.color}`} />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-foreground">{card.count ?? '–'}</div>
+                  <div className="text-3xl font-bold text-foreground">{card.count !== null ? (card.count ?? '–') : 'Edit →'}</div>
                 </CardContent>
               </Card>
             </Link>

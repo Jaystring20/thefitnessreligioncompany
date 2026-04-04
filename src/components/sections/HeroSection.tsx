@@ -5,6 +5,17 @@ import { ArrowRight02Icon, FlashIcon, UserGroupIcon, Calendar01Icon, Tick02Icon,
 import { Button } from '@/components/ui/button';
 import CountdownTimer from '@/components/CountdownTimer';
 import ManifestoVideoDialog from '@/components/ManifestoVideoDialog';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const HERO_DEFAULTS = {
+  badge_text: 'THE 2004 M00VE EXPERIENCE',
+  subtitle: 'Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.',
+  countdown_date: '2026-03-29T00:00:00',
+  registered_count: '2,000+',
+  day_count: '30',
+  cta_primary: 'JOIN THE MOVEMENT',
+  hero_image_url: '/lovable-uploads/hero-athlete.png',
+};
 
 const HeroSection = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -12,6 +23,7 @@ const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const shakeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [manifestoOpen, setManifestoOpen] = useState(false);
+  const { content } = useSiteContent('hero', HERO_DEFAULTS);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -101,7 +113,7 @@ const HeroSection = () => {
             {/* Badge */}
             <div className="hero-el hero-el-badge inline-flex items-center gap-2 bg-accent rounded-full px-3 sm:px-5 py-2 sm:py-2.5 mx-auto md:mx-0">
               <HugeiconsIcon icon={FlashIcon} size={18} className="text-accent-foreground" />
-              <span className="text-xs sm:text-sm font-bold tracking-widest text-accent-foreground">THE 2004 M00VE EXPERIENCE</span>
+              <span className="text-xs sm:text-sm font-bold tracking-widest text-accent-foreground">{content.badge_text}</span>
             </div>
 
             {/* Headline */}
@@ -138,14 +150,14 @@ const HeroSection = () => {
 
             {/* Subtitle */}
             <p className="text-sm sm:text-base md:text-xl text-primary-foreground/80 max-w-[85%] sm:max-w-[90%] md:max-w-md leading-relaxed italic font-light hero-el hero-el-subtitle mx-auto md:mx-0">
-              Reclaim your vitality. Join the cultural movement that turns 2,004 steps into a lifestyle of strength.
+              {content.subtitle}
             </p>
 
             {/* Countdown */}
             <div className="hero-el hero-el-countdown relative">
               <div className="ripple-ring hero-el-ripple-1" />
               <div className="ripple-ring hero-el-ripple-2" />
-              <CountdownTimer targetDate="2026-03-29T00:00:00" label="CHALLENGE STARTS IN" />
+              <CountdownTimer targetDate={content.countdown_date} label="CHALLENGE STARTS IN" />
             </div>
           </div>
 
@@ -179,7 +191,7 @@ const HeroSection = () => {
                 alt="Community member leaping with fist raised in triumph"
                 className="relative z-10 w-full max-w-xs md:max-w-sm lg:max-w-xl h-auto object-cover rounded-2xl hero-el hero-el-image"
 
-                style={{ objectPosition: 'center top' }} src="/lovable-uploads/hero-athlete.png" />
+                style={{ objectPosition: 'center top' }} src={content.hero_image_url} />
 
             </div>
           </div>
@@ -190,7 +202,7 @@ const HeroSection = () => {
           <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-black group relative overflow-hidden text-xs sm:text-base md:text-lg px-4 sm:px-8 py-4 sm:py-6 rounded-full border-2 border-accent hover-lift w-full sm:w-auto" asChild>
             <a href="#prizes" className="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2">
               <HugeiconsIcon icon={FlashIcon} size={16} className="shrink-0" />
-              <span className="whitespace-normal sm:whitespace-nowrap text-center">JOIN THE MOVEMENT</span>
+              <span className="whitespace-normal sm:whitespace-nowrap text-center">{content.cta_primary}</span>
               <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="transition-transform group-hover:translate-x-2" />
             </a>
           </Button>
@@ -204,12 +216,12 @@ const HeroSection = () => {
         <div className="flex flex-wrap gap-4 sm:gap-6 justify-center mt-6 md:mt-8 hero-el hero-el-stats">
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={UserGroupIcon} size={16} className="text-secondary" />
-            <span className="font-bold">2,000+</span>
+            <span className="font-bold">{content.registered_count}</span>
             <span className="text-primary-foreground/60 text-xs sm:text-sm">Registered</span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">
             <HugeiconsIcon icon={Calendar01Icon} size={16} className="text-secondary" />
-            <span className="font-bold">30</span>
+            <span className="font-bold">{content.day_count}</span>
             <span className="text-primary-foreground/60 text-xs sm:text-sm">Day Challenge</span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 text-primary-foreground/90 text-sm sm:text-base">

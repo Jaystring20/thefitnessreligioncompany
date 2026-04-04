@@ -26,6 +26,7 @@ import AdminRegistrations from "./pages/admin/AdminRegistrations";
 import AdminHubs from "./pages/admin/AdminHubs";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminContacts from "./pages/admin/AdminContacts";
+import AdminContent from "./pages/admin/AdminContent";
 
 const queryClient = new QueryClient();
 
@@ -56,6 +57,7 @@ const App = () => (
           <Route path="/admin/hubs" element={<Layout><AdminHubs /></Layout>} />
           <Route path="/admin/users" element={<Layout><AdminUsers /></Layout>} />
           <Route path="/admin/contacts" element={<Layout><AdminContacts /></Layout>} />
+          <Route path="/admin/content" element={<Layout><AdminContent /></Layout>} />
           <Route path="/project-report" element={<Layout><ProjectReport /></Layout>} />
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>

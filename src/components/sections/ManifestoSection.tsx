@@ -2,12 +2,20 @@ import { useRef, useCallback, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { PlayIcon, VolumeHighIcon, VolumeMute02Icon } from '@hugeicons/core-free-icons';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const MANIFESTO_DEFAULTS = {
+  video_url: '/gallery/manifesto-video.mp4',
+  title: 'The Manifesto',
+  description: 'This is more than a challenge. Watch the film that started the movement.',
+};
 
 const ManifestoSection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.15 });
+  const { content } = useSiteContent('manifesto', MANIFESTO_DEFAULTS);
 
   const handleMouseEnter = useCallback(() => {
     videoRef.current?.play();
@@ -39,10 +47,12 @@ const ManifestoSection = () => {
         <div className="text-center mb-8">
           <span className="text-xs font-bold tracking-[0.3em] text-secondary/70 uppercase">Now Playing</span>
           <h2 className="text-3xl md:text-5xl font-black text-primary-foreground mt-2">
-            The <span className="text-accent">Manifesto</span>
+            {content.title?.includes('Manifesto') ? (
+              <>The <span className="text-accent">Manifesto</span></>
+            ) : content.title}
           </h2>
           <p className="text-primary-foreground/60 mt-3 max-w-lg mx-auto text-sm md:text-base">
-            This is more than a challenge. Watch the film that started the movement.
+            {content.description}
           </p>
         </div>
 
@@ -60,7 +70,7 @@ const ManifestoSection = () => {
               playsInline
               preload="auto"
               className="absolute inset-0 w-full h-full object-cover"
-              src="/gallery/manifesto-video.mp4"
+              src={content.video_url}
             />
 
             {/* Mute/Unmute Toggle */}

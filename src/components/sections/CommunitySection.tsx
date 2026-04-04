@@ -23,6 +23,13 @@ import strikerPose from '@/assets/gallery/striker-pose.jpg';
 import duoStance from '@/assets/gallery/duo-stance.jpg';
 
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const COMMUNITY_DEFAULTS = {
+  header_title: 'THIS IS YOUR COMMUNITY.',
+  header_subtitle: 'Real people. Real streets. Real movement. 2,000+ builders already inside.',
+  quote: '"Strength is not given. It\'s built — together."',
+};
 
 interface GalleryPhoto {
   src: string;
@@ -76,6 +83,7 @@ const GalleryTile = ({ photo }: { photo: GalleryPhoto }) => (
 );
 
 const CommunitySection = () => {
+  const { content } = useSiteContent('community', COMMUNITY_DEFAULTS);
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
 
   return (
@@ -96,12 +104,11 @@ const CommunitySection = () => {
             <div className="h-px w-8 bg-secondary" />
           </div>
           <h2 className="text-primary-foreground mb-4">
-            THIS IS YOUR{' '}
-            <span className="text-secondary italic">COMMUNITY.</span>
+            {content.header_title}
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto mt-4 mb-4" />
           <p className="text-primary-foreground/55 text-base md:text-lg max-w-xl mx-auto">
-            Real people. Real streets. Real movement. 2,000+ builders already inside.
+            {content.header_subtitle}
           </p>
         </div>
 
@@ -144,7 +151,7 @@ const CommunitySection = () => {
           }`}
         >
           <p className="font-display italic text-2xl md:text-3xl text-secondary/80 max-w-2xl mx-auto leading-snug">
-            "Strength is not given. It's built — together."
+            {content.quote}
           </p>
           <p className="text-primary-foreground/30 text-xs tracking-widest uppercase mt-3">Fitness Religion, Lagos</p>
         </div>

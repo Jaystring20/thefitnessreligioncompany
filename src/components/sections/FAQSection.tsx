@@ -7,43 +7,22 @@ import {
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { HelpCircleIcon } from '@hugeicons/core-free-icons';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const DEFAULT_FAQS = [
+  { question: 'Do I need a smartwatch?', answer: 'No! Any smartphone with a tracking app works.' },
+  { question: 'Is it only for athletes?', answer: 'Absolutely not. It\'s for anyone with a pulse and a desire to move.' },
+  { question: 'What if I miss a day?', answer: 'Use Streak Insurance. Invite two people, and your streak gets saved.' },
+  { question: 'Where is the main event?', answer: 'The Main Event takes place in Lagos, Nigeria.' },
+  { question: 'What do I get for registering?', answer: 'Access to the full 21-day challenge, a digital certificate, leaderboard access, and community hub membership.' },
+  { question: 'Is this really free?', answer: 'Yes. The 21-day steps challenge is 100% free.' },
+];
 
 const FAQSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: accordionRef, isVisible: accordionVisible } = useScrollAnimation();
-
-  const faqs = [
-    {
-      question: 'Do I need a smartwatch?',
-      answer:
-        'No! Any smartphone with a tracking app works. Whether you use Google Fit, Apple Health, or any step counter—you\'re good to go.',
-    },
-    {
-      question: 'Is it only for athletes?',
-      answer:
-        'Absolutely not. It\'s for anyone with a pulse and a desire to move. Start with 2,004 steps—that\'s just a 20-minute walk. Builders come in all shapes and sizes.',
-    },
-    {
-      question: 'What if I miss a day?',
-      answer:
-        'Use Streak Insurance. Invite two people, and your streak gets saved. Life dey happen. We\'ve built resilience into the system.',
-    },
-    {
-      question: 'Where is the main event?',
-      answer:
-        'The Main Event takes place in Lagos, Nigeria. Register for the Main Event at mooveexperience.ng/register — venue details will be shared with registered participants.',
-    },
-    {
-      question: 'What do I get for registering?',
-      answer:
-        'Access to the full 21-day challenge (March 29 – April 18), a digital certificate of evolution, leaderboard access, and community hub membership. The Main Event (April 18th) has a separate registration at mooveexperience.ng/register.',
-    },
-    {
-      question: 'Is this really free?',
-      answer:
-        'Yes. The 21-day steps challenge is 100% free. The Main Event on April 18th has its own registration — visit mooveexperience.ng/register for details.',
-    },
-  ];
+  const { content } = useSiteContent('faqs', { items: DEFAULT_FAQS });
+  const faqs = content.items || DEFAULT_FAQS;
 
   return (
     <section className="relative bg-primary overflow-hidden py-24 md:py-32">

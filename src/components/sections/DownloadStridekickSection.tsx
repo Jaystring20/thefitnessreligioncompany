@@ -1,15 +1,19 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { SmartPhone01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
-const IOS_LINK = 'https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218';
-const ANDROID_LINK = 'https://play.google.com/store/apps/details?id=com.stridekick.Stridekick';
-const CHALLENGE_CODE = 'J5WOPZ';
-const CHALLENGE_LINK = 'https://link.stridekick.com/join?groupCode=J5WOPZ';
+const DOWNLOAD_DEFAULTS = {
+  ios_link: 'https://apps.apple.com/us/app/stridekick-activity-challenges/id1484402218',
+  android_link: 'https://play.google.com/store/apps/details?id=com.stridekick.Stridekick',
+  challenge_code: 'J5WOPZ',
+  challenge_link: 'https://link.stridekick.com/join?groupCode=J5WOPZ',
+};
 
 const DownloadStridekickSection = () => {
+  const { content } = useSiteContent('download_app', DOWNLOAD_DEFAULTS);
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(CHALLENGE_CODE);
+      await navigator.clipboard.writeText(content.challenge_code);
     } catch {
       /* fallback */
     }
@@ -42,7 +46,7 @@ const DownloadStridekickSection = () => {
         <div className="grid md:grid-cols-3 gap-4 max-w-3xl mx-auto">
           {/* iOS Card */}
           <a
-            href={IOS_LINK}
+            href={content.ios_link}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-primary-foreground/5 border border-primary-foreground/10 hover:border-secondary/40 hover:bg-secondary/5 transition-all duration-300"
@@ -57,7 +61,7 @@ const DownloadStridekickSection = () => {
 
           {/* Android Card */}
           <a
-            href={ANDROID_LINK}
+            href={content.android_link}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex flex-col items-center gap-3 p-6 rounded-2xl bg-primary-foreground/5 border border-primary-foreground/10 hover:border-accent/40 hover:bg-accent/5 transition-all duration-300"
@@ -78,11 +82,11 @@ const DownloadStridekickSection = () => {
               onClick={handleCopy}
               className="px-4 py-1.5 rounded-lg bg-secondary/15 border border-secondary/30 text-secondary font-mono font-bold text-lg tracking-widest hover:bg-secondary/25 transition-colors cursor-pointer"
             >
-              {CHALLENGE_CODE}
+              {content.challenge_code}
             </button>
             <span className="text-primary-foreground/30 text-[10px]">Tap to copy code</span>
             <a
-              href={CHALLENGE_LINK}
+              href={content.challenge_link}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-accent text-xs font-semibold hover:underline"
