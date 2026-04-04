@@ -30,27 +30,6 @@ const TestimonialsSection = () => {
     },
     {
       quote:
-        '2004 steps felt impossible at first. I work 12-hour days. But I learned that 2004 isn\'t one more thing—it\'s the thing that makes everything else work. I\'ve lost 7kg but the real win? I\'ve gained a community.',
-      author: 'Tunde O.',
-      role: 'Entrepreneur',
-      location: 'Lagos',
-    },
-    {
-      quote:
-        'My 8-year-old son now asks me every evening, \'Daddy, you do your 2004 today?\' That question alone is worth more than any weight I could lose. I\'m modeling discipline for my children.',
-      author: 'Amaka N.',
-      role: 'Civil Servant',
-      location: 'Abuja',
-    },
-    {
-      quote:
-        'When you show up for 2004 every day, discipline spreads. I started showing up differently at work, for my marriage, for my family. This thing pass gym.',
-      author: 'Emeka K.',
-      role: 'Business Owner',
-      location: 'Ibadan',
-    },
-    {
-      quote:
         'I started for the rewards, but I stayed for the energy. Reclaiming my morning walk was the best thing I did this year.',
       author: 'Funke D.',
       role: 'Past Participant',

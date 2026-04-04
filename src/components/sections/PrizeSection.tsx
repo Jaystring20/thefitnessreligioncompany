@@ -61,15 +61,17 @@ const PrizeSection = () => {
           ref={cardsRef}
           className="flex flex-col md:flex-row items-center md:items-end justify-center gap-6 max-w-4xl mx-auto mt-16"
         >
-          {prizes.map((prize, index) => (
+          {prizes.map((prize, index) => {
+            const style = prizeStyles[index] || prizeStyles[0];
+            return (
             <div
               key={prize.place}
-              className={`w-full md:w-1/3 rounded-2xl p-8 border-2 ${prize.border} ${prize.bg} ${prize.glow} text-center transition-all duration-500 ${prize.scale} ${
+              className={`w-full md:w-1/3 rounded-2xl p-8 border-2 ${style.border} ${style.bg} ${style.glow} text-center transition-all duration-500 ${style.scale} ${
                 cardsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
               }`}
               style={getDelay(index)}
             >
-              <p className="text-5xl mb-3">{prize.emoji}</p>
+              <p className="text-5xl mb-3">{style.emoji}</p>
               <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/40 font-bold mb-1">
                 {prize.place} Place
               </p>
@@ -81,7 +83,8 @@ const PrizeSection = () => {
               </p>
               <p className="text-primary-foreground/60 text-sm font-medium">{prize.label}</p>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA */}
