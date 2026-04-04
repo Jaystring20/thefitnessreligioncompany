@@ -2,46 +2,25 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { Award01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
 import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimation';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
-const prizes = [
-  {
-    place: '1st',
-    amount: '₦1,000,000',
-    label: 'Grand Champion',
-    emoji: '🥇',
-    accent: 'secondary',
-    glow: 'shadow-[0_0_40px_hsl(42_70%_55%/0.25)]',
-    border: 'border-secondary',
-    bg: 'bg-secondary/10',
-    scale: 'md:scale-110 md:order-2 order-1',
-  },
-  {
-    place: '2nd',
-    amount: '₦500,000',
-    label: 'Elite Performer',
-    emoji: '🥈',
-    accent: 'primary-foreground/80',
-    glow: 'shadow-[0_0_25px_hsl(220_10%_60%/0.15)]',
-    border: 'border-primary-foreground/30',
-    bg: 'bg-primary-foreground/5',
-    scale: 'md:order-1 order-2',
-  },
-  {
-    place: '3rd',
-    amount: '₦300,000',
-    label: 'Rising Star',
-    emoji: '🥉',
-    accent: '[hsl(25_60%_55%)]',
-    glow: 'shadow-[0_0_25px_hsl(25_60%_55%/0.15)]',
-    border: 'border-[hsl(25_60%_55%)]/30',
-    bg: 'bg-[hsl(25_60%_55%)]/5',
-    scale: 'md:order-3 order-3',
-  },
+const DEFAULT_PRIZES = [
+  { place: '1st', amount: '₦1,000,000', label: 'Grand Champion' },
+  { place: '2nd', amount: '₦500,000', label: 'Elite Performer' },
+  { place: '3rd', amount: '₦300,000', label: 'Rising Star' },
+];
+
+const prizeStyles = [
+  { emoji: '🥇', glow: 'shadow-[0_0_40px_hsl(42_70%_55%/0.25)]', border: 'border-secondary', bg: 'bg-secondary/10', scale: 'md:scale-110 md:order-2 order-1' },
+  { emoji: '🥈', glow: 'shadow-[0_0_25px_hsl(220_10%_60%/0.15)]', border: 'border-primary-foreground/30', bg: 'bg-primary-foreground/5', scale: 'md:order-1 order-2' },
+  { emoji: '🥉', glow: 'shadow-[0_0_25px_hsl(25_60%_55%/0.15)]', border: 'border-[hsl(25_60%_55%)]/30', bg: 'bg-[hsl(25_60%_55%)]/5', scale: 'md:order-3 order-3' },
 ];
 
 const PrizeSection = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: cardsRef, isVisible: cardsVisible, getDelay } = useStaggerAnimation(3, 200);
+  const { content } = useSiteContent('prizes', { items: DEFAULT_PRIZES });
+  const prizes = content.items || DEFAULT_PRIZES;
 
   return (
     <section id="prizes" className="relative bg-primary overflow-hidden py-24 md:py-32">
