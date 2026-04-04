@@ -171,6 +171,48 @@ const Header = () => {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-3">
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="hidden md:flex items-center gap-2 text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/10"
+                  >
+                    <UserCircle size={20} weight="duotone" />
+                    <span className="text-sm font-medium max-w-[120px] truncate">
+                      {user.user_metadata?.display_name || user.email?.split('@')[0]}
+                    </span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  sideOffset={12}
+                  className="bg-primary border border-secondary/20 rounded-xl p-1.5 min-w-[160px] shadow-xl z-[100]"
+                >
+                  <DropdownMenuItem
+                    onClick={async () => { await signOut(); navigate('/'); }}
+                    className="rounded-lg focus:bg-secondary/10 focus:text-accent cursor-pointer px-4 py-2.5 text-sm font-medium text-primary-foreground/80 hover:text-accent flex items-center gap-2"
+                  >
+                    <SignOut size={16} weight="duotone" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="hidden md:flex text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/10 font-medium"
+                asChild
+              >
+                <Link to="/auth">
+                  <SignIn size={18} weight="duotone" />
+                  Sign In
+                </Link>
+              </Button>
+            )}
+
             <Button
               size="sm"
               className="hidden md:flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold border-2 border-accent"
