@@ -104,12 +104,11 @@ const CommunitySection = () => {
             <div className="h-px w-8 bg-secondary" />
           </div>
           <h2 className="text-primary-foreground mb-4">
-            THIS IS YOUR{' '}
-            <span className="text-secondary italic">COMMUNITY.</span>
+            {content.header_title}
           </h2>
           <div className="w-16 h-0.5 bg-accent mx-auto mt-4 mb-4" />
           <p className="text-primary-foreground/55 text-base md:text-lg max-w-xl mx-auto">
-            Real people. Real streets. Real movement. 2,000+ builders already inside.
+            {content.header_subtitle}
           </p>
         </div>
 
