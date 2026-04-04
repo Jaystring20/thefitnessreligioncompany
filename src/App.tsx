@@ -26,6 +26,7 @@ import AdminRegistrations from "./pages/admin/AdminRegistrations";
 import AdminHubs from "./pages/admin/AdminHubs";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminContacts from "./pages/admin/AdminContacts";
+import AdminContent from "./pages/admin/AdminContent";
 
 const queryClient = new QueryClient();
 
