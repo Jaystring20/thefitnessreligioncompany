@@ -98,7 +98,7 @@ const ChallengeBreakdownSection = () => {
             </div>
             <div className="text-center">
               <p className="text-xs text-primary-foreground/50 uppercase tracking-wider">Finish</p>
-              <p className="font-display text-lg text-secondary">APR 18</p>
+              <p className="font-display text-lg text-secondary">{content.end_date}</p>
             </div>
           </div>
         </div>

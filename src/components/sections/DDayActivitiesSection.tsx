@@ -89,10 +89,10 @@ const DDayActivitiesSection = () => {
             <span>D-DAY</span>
           </div>
           <h2 className="mb-4 text-primary-foreground">
-            April 18th — <span className="text-secondary">The Grand Finale</span>
+            {content.header_title}
           </h2>
           <p className="text-lg text-primary-foreground/70">
-            Here's what's going down. Five pillars of energy, competition, and community — all in one epic day.
+            {content.header_description}
           </p>
         </div>
 
