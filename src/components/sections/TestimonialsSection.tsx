@@ -5,13 +5,22 @@ import { useScrollAnimation, useStaggerAnimation } from '@/hooks/useScrollAnimat
 import communityConnectImg from '@/assets/community/community-connect.jpg';
 import communitySmileImg from '@/assets/community/community-smile.jpg';
 import communityCrewImg from '@/assets/community/community-crew.jpg';
+import { useSiteContent } from '@/hooks/useSiteContent';
+
+const DEFAULT_TESTIMONIALS = [
+  { quote: 'I used to be the person who quit everything by week two. Then I joined #2004M00VE. By day 20, something clicked. I\'m on a 47-day streak now—I\'m no longer the person who quits.', author: 'Chioma A.', role: 'UNILAG Student', location: 'Lagos' },
+  { quote: '2004 steps felt impossible at first. I work 12-hour days. But I learned that 2004 isn\'t one more thing—it\'s the thing that makes everything else work. I\'ve lost 7kg but the real win? I\'ve gained a community.', author: 'Tunde O.', role: 'Entrepreneur', location: 'Lagos' },
+  { quote: 'My 8-year-old son now asks me every evening, \'Daddy, you do your 2004 today?\' That question alone is worth more than any weight I could lose. I\'m modeling discipline for my children.', author: 'Amaka N.', role: 'Civil Servant', location: 'Abuja' },
+  { quote: 'When you show up for 2004 every day, discipline spreads. I started showing up differently at work, for my marriage, for my family. This thing pass gym.', author: 'Emeka K.', role: 'Business Owner', location: 'Ibadan' },
+  { quote: 'I started for the rewards, but I stayed for the energy. Reclaiming my morning walk was the best thing I did this year.', author: 'Funke D.', role: 'Past Participant', location: 'Lagos' },
+];
 
 const TestimonialsSection = () => {
   const { ref: statsRef, isVisible: statsVisible } = useScrollAnimation();
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation();
   const { ref: testimonialsRef, isVisible: testimonialsVisible, getDelay } = useStaggerAnimation(4, 150);
-
-  const testimonials = [
+  const { content } = useSiteContent('testimonials', { items: DEFAULT_TESTIMONIALS });
+  const testimonials = content.items || DEFAULT_TESTIMONIALS;
     {
       quote:
         'I used to be the person who quit everything by week two. Then I joined #2004M00VE. By day 20, something clicked. I\'m on a 47-day streak now—I\'m no longer the person who quits.',
