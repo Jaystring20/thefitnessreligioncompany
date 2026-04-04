@@ -73,7 +73,7 @@ const ChallengeBreakdownSection = () => {
           <div className="flex items-center justify-between px-4">
             <div className="text-center">
               <p className="text-xs text-primary-foreground/50 uppercase tracking-wider">Start</p>
-              <p className="font-display text-lg text-secondary">MAR 29</p>
+              <p className="font-display text-lg text-secondary">{content.start_date}</p>
             </div>
             <div className="flex-1 mx-4 relative">
               <div className="h-1 bg-primary-foreground/20 rounded-full overflow-hidden">
