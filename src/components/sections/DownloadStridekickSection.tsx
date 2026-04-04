@@ -13,8 +13,11 @@ const DownloadStridekickSection = () => {
   const { content } = useSiteContent('download_app', DOWNLOAD_DEFAULTS);
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(CHALLENGE_CODE);
+      await navigator.clipboard.writeText(content.challenge_code);
     } catch {
+      /* fallback */
+    }
+  };
       /* fallback */
     }
   };
