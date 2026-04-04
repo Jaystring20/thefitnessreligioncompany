@@ -1,30 +1,62 @@
 
 
-# Add Sign In Access to the Site
+# Separate Admin Login + Integrate Sanity CMS
 
-## Problem
-The `/auth` page exists but is completely hidden — no navigation link points to it. Users must manually type the URL to sign in.
+## Overview
 
-## Solution
-Add a "Sign In" link/button to the header navigation so admins (and community members) can access the login page naturally.
+Two changes: (1) Create a hidden `/admin-login` route for admin access, keeping the regular `/auth` for community users only. (2) Replace the current basic content manager with Sanity CMS for a professional editing experience with media uploads, drag-and-drop, live preview, and visual block editing.
 
-## Steps
+## Part 1: Separate Admin vs Community Auth
 
-### 1. Add "Sign In" button to Header
-- In `src/components/Header.tsx`, add a "Sign In" link that appears when the user is NOT logged in
-- When the user IS logged in, show their name or a "My Account" dropdown with a "Sign Out" option
-- On desktop: place it next to the "Register Now" CTA button
-- On mobile: add it to the slide-out menu
+### What changes
+- **Remove** the "Sign In" button from the header — community users sign in via `/auth` (linked from Community page CTAs)
+- **Create `/admin-login`** — a dedicated, unlisted route with admin-branded login form
+- After admin login, auto-redirect to `/admin` dashboard
+- After community login, redirect to `/community` as it does now
+- The `/admin-login` URL is shared privately with admin team only — not linked anywhere on the site
 
-### 2. Immediate action for admin setup
-Once the plan is implemented:
-- Navigate to `/auth` (or click the new "Sign In" button)
-- Sign up with `info@thefitnessreligioncompany.com.ng` and a password
-- Confirm the email if required
-- I then assign the `admin` role to that account via a database insert
+### Files affected
+- `src/pages/AdminLogin.tsx` — new page, same `AuthForm` but with admin branding and redirect to `/admin`
+- `src/components/Header.tsx` — remove the Sign In/Sign Out buttons added previously; keep the admin shield icon for logged-in admins
+- `src/App.tsx` — add `/admin-login` route
 
-## Technical Details
-- Uses the existing `useAuth()` hook to check login state
-- Shows "Sign In" when `user` is null, shows user info + "Sign Out" when authenticated
-- The admin link in the header already exists conditionally via `useAdmin()` — no changes needed there
+## Part 2: Sanity CMS Integration
+
+### Prerequisites
+- You need a Sanity account and project (free tier available at sanity.io)
+- Sanity is a hosted, external CMS — you manage content at `your-project.sanity.studio` (a separate web app with full visual editing, media library, drag-and-drop, etc.)
+- Your site fetches content from Sanity's API at runtime
+
+### What changes
+- **Connect Sanity MCP** to retrieve your project ID and configure CORS
+- **Install** `@sanity/client` and `@sanity/image-url` packages
+- **Create** `src/integrations/sanity/client.ts` — Sanity client config
+- **Update site sections** (Hero, FAQs, Testimonials, Prizes, etc.) to fetch from Sanity instead of the current `site_content` database table
+- **Keep the current DB CMS as fallback** — if Sanity content isn't available, fall back to existing database content so nothing breaks during transition
+
+### How Sanity works vs current CMS
+| Feature | Current (DB-based) | Sanity |
+|---|---|---|
+| Editing UI | Basic form fields at `/admin/content` | Full visual studio with rich text, media uploads, live preview |
+| Media | Paste URLs manually | Built-in media library with drag-and-drop |
+| Non-technical editors | Need admin account on your site | Separate Sanity Studio login, purpose-built for editors |
+| Content structure | Fixed JSON fields | Flexible schema with blocks, references, arrays |
+| Cost | Free (uses your database) | Free tier (3 users, 500K API requests/month) |
+
+### Setup flow
+1. I connect the Sanity MCP connector to get your project details
+2. Install SDK packages
+3. Create the Sanity client
+4. Add CORS origins for your preview and published URLs
+5. Gradually migrate sections to pull from Sanity, starting with FAQs and Hero
+
+## Steps Summary
+
+1. Create `/admin-login` page with admin branding
+2. Update Header to remove public sign-in buttons
+3. Add route in App.tsx
+4. Connect Sanity MCP connector
+5. Install Sanity packages and create client
+6. Configure CORS for your domains
+7. Update content-fetching hooks to query Sanity with DB fallback
 
